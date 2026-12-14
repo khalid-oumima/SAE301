@@ -25,7 +25,41 @@ button { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-.logo { font: 400 26px/1 var(--f-main); color: var(--ivoire); text-decoration: none; white-space: nowrap; padding-top: 6px; }
+/* ---------- Logo (version A : tulipe-pinceau + « Giverny » + baseline manuscrite) ----------
+   Tout se règle avec --logo-h (hauteur du symbole) : le texte suit en proportion.
+   HTML :
+   <a class="logo" href="index.html">
+     <img class="logo-symbole" src="assets/img/logo/logo-symbole-clair.svg" alt="" width="30" height="40">
+     <span class="logo-texte">Giverny <span class="logo-baseline">le jardin-tableau</span></span>
+   </a>
+   Variantes : .logo-empile (baseline sous le nom) · .logo-sombre (sur fond clair,
+   avec logo-symbole.svg) · .logo-seul (symbole seul : mettre alt="Giverny, accueil" sur l'image) */
+.logo {
+  --logo-h: 52px;
+  display: inline-flex; align-items: center; gap: calc(var(--logo-h) * .22);
+  color: var(--ivoire); text-decoration: none; white-space: nowrap;
+  font: 600 calc(var(--logo-h) * .54)/1 var(--f-titre); letter-spacing: .01em;
+}
+.logo-symbole { display: block; flex-shrink: 0; height: var(--logo-h); width: auto; aspect-ratio: 3 / 4; }
+.logo-texte { display: flex; align-items: baseline; gap: .35em; padding-top: .12em; }
+.logo-baseline { font: 400 .42em/1.6 var(--f-main); letter-spacing: 0; color: #e4b3aa; }
+.logo:hover .logo-symbole { transform: rotate(-4deg); }
+.logo-symbole { transition: transform .3s ease; transform-origin: 50% 90%; }
+.logo:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+
+.logo-empile { --logo-h: 72px; }
+.logo-empile .logo-texte { flex-direction: column; align-items: flex-start; gap: .1em; }
+.logo-empile .logo-baseline { padding-left: .1em; }
+
+.logo-sombre { color: var(--vert); }
+.logo-sombre .logo-baseline { color: #b9746a; }
+
+.logo-seul .logo-texte { display: none; }
+
+@media (max-width: 600px) {
+  .logo:not(.logo-empile) { --logo-h: 44px; }
+  .logo:not(.logo-empile) .logo-baseline { display: none; }
+}
 
 .label { font: 700 13px/1.3 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; margin: 0; }
 .label-rose { color: var(--rose); }
@@ -84,7 +118,6 @@ button { font: inherit; color: inherit; }
 /* pied de page */
 .site-footer { background: var(--vert); color: var(--ivoire); padding: 56px 0 28px; }
 .site-footer .colonnes { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 40px; }
-.site-footer .logo { font-size: 44px; }
 .site-footer h2 { font: 700 12px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mousse); margin: 8px 0 20px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
 .site-footer li a { color: var(--ivoire); text-decoration: none; line-height: 2; }
