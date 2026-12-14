@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!--
+  SAÉ 301 · Giverny, le jardin-tableau · page d'accueil (maquette V1)
+
+  Qui touche à quoi (rôles du Trello) :
+  - HTML · Mélanie : structure des pages, arborescence, balises <template>
+  - CSS · Antoine  : un seul fichier, assets/css/style.css (pas de <style> ni de style="" dans le HTML)
+  - JS · Youness   : assets/js/ (module fetch commun, quiz, fiches, comparateur)
+  - BACK · Khalid  : api/*.php qui renvoient du JSON, admin/
+  - 3D · Joris     : visite.html et assets/js/visite/
+
+  Repères : les blocs marqués « À FAIRE » sont vides pour l'instant.
+  Les attributs data-* et les id servent au JS : ne pas les renommer sans prévenir Youness.
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giverny, le jardin-tableau · visite virtuelle</title>
+  <meta name="description" content="Visite virtuelle en 3D de la maison et des jardins de Claude Monet à Giverny, pour le centenaire de sa mort.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Polices de la charte (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Work+Sans:wght@400;500&family=Courier+Prime:wght@400;700&display=swap">
+
+  <!-- Fichier CSS unique du site (Antoine) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- ===================== EN-TÊTE (identique sur toutes les pages) =====================
+       Sur les autres pages : <header class="site-header plein">
+       et aria-current="page" sur le lien de la page en cours. -->
+  <header class="site-header">
+    <a class="logo" href="index.html">Giverny</a>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-principale">Menu</button>
+    <nav class="nav-principale" id="nav-principale" aria-label="Navigation principale">
+      <ul>
+        <li><a href="visite.html">La visite</a></li>
+        <li><a href="monet.html">Claude Monet</a></li>
+        <li><a href="oeuvres.html">Les œuvres</a></li>
+        <li><a href="contributions.html">Contributions</a></li>
+        <li><a href="reprendre.html">Reprendre</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn-ivoire" href="quiz.html">Visiter <span aria-hidden="true">→</span></a>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ===================== HÉROS ===================== -->
+    <section class="hero" aria-labelledby="titre-site">
+      <p class="label">1926 – 2026 · Centenaire de Claude Monet</p>
+      <h1 id="titre-site">Le jardin-tableau</h1>
+      <p class="hero-sous-titre">Entrez dans la maison et les jardins que Claude Monet a créés, puis peints, pendant plus de quarante ans.</p>
+      <div class="hero-actions">
+        <a class="btn btn-ivoire" href="quiz.html">Commencer la visite <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline-light" href="reprendre.html">Reprendre ma visite</a>
+      </div>
+      <a class="link-mono hero-2d" href="visite.html#mode2d">Ou visitez en mode 2D, sans 3D →</a>
+      <p class="hero-credit">Claude Monet, Le Bassin aux nymphéas, 1899</p>
+    </section>
+
+    <!-- ===================== TROIS LIEUX À EXPLORER =====================
+         À FAIRE : 3 cartes (la maison, le Clos normand, le jardin d'eau).
+         Données : table lieu (Khalid) · gabarit : #tpl-lieu (Mélanie) · remplissage : JS (Youness)
+         Bouton « Visiter ce lieu » → visite.html?lieu=ID (Joris) -->
+    <section class="section" id="lieux" aria-labelledby="titre-lieux">
+      <div class="conteneur">
+        <h2 class="titre-duo" id="titre-lieux"><span class="petit">Trois</span> <span class="grand">lieux à explorer</span></h2>
+        <p class="chapo">Choisissez par où entrer. Comme sur place, un passage souterrain relie le jardin de fleurs au jardin d'eau.</p>
+        <div class="grille-lieux" data-liste="lieux"></div>
+      </div>
+    </section>
+
+    <!-- ===================== UNE VISITE QUI VOUS RESSEMBLE =====================
+         À FAIRE (Mélanie) : les 4 étapes en liste ordonnée (quiz, parcours, saisons et époques,
+         contributions) et la toile « Saule pleureur ». Contenu fixe, pas d'API. -->
+    <section class="section section-sombre" id="parcours" aria-labelledby="titre-parcours">
+      <div class="conteneur">
+        <h2 class="titre-duo" id="titre-parcours"><span class="petit">Une visite qui</span> <span class="grand">vous ressemble</span></h2>
+      </div>
+    </section>
+
+    <!-- ===================== LE LIEU & L'ŒUVRE =====================
+         À FAIRE : comparateur tableau ⇄ 3D (Youness) avec une capture de la scène (Joris),
+         et la fiche de l'étape « Le pont japonais » (api/etapes.php, Khalid). -->
+    <section class="section" id="oeuvre" aria-labelledby="titre-oeuvre">
+      <div class="conteneur">
+        <h2 class="titre-duo" id="titre-oeuvre"><span class="petit">Le lieu &amp;</span> <span class="grand">l'œuvre</span></h2>
+        <p class="chapo">À chaque point interactif, faites glisser le curseur pour passer du tableau au lieu tel qu'il est modélisé en 3D.</p>
+        <div class="comparateur" data-comparateur></div>
+      </div>
+    </section>
+
+    <!-- ===================== REGARDS DES VISITEURS =====================
+         À FAIRE : 3 contributions validées.
+         Données : api/contributions.php (Khalid) · gabarit : #tpl-contribution (Mélanie) · remplissage : JS (Youness) -->
+    <section class="section" id="regards" aria-labelledby="titre-regards">
+      <div class="conteneur">
+        <h2 class="titre-duo" id="titre-regards"><span class="petit">Regards des</span> <span class="grand">visiteurs</span></h2>
+        <div class="liste-contributions" data-liste="contributions" aria-live="polite"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== PIED DE PAGE (identique sur toutes les pages) ===================== -->
+  <footer class="site-footer">
+    <div class="conteneur">
+      <div class="colonnes">
+        <div>
+          <a class="logo" href="index.html">Giverny</a>
+          <p>Une visite virtuelle de la maison et des jardins de Claude Monet, pour le centenaire de sa mort (1926-2026).</p>
+        </div>
+        <nav aria-labelledby="pied-visite">
+          <h2 id="pied-visite">La visite</h2>
+          <ul>
+            <li><a href="quiz.html">Commencer</a></li>
+            <li><a href="parcours.html">Les parcours</a></li>
+            <li><a href="visite.html#mode2d">Plan du domaine</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="pied-decouvrir">
+          <h2 id="pied-decouvrir">Découvrir</h2>
+          <ul>
+            <li><a href="monet.html">Claude Monet</a></li>
+            <li><a href="oeuvres.html">Les œuvres</a></li>
+            <li><a href="contributions.html">Regards des visiteurs</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="pied-site">
+          <h2 id="pied-site">Le site</h2>
+          <ul>
+            <li><a href="accessibilite.html">Accessibilité</a></li>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="credits.html">Crédits des images</a></li>
+            <li><a href="admin/">Administration</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="bas">Projet étudiant · SAÉ 301 · BUT MMI Le Puy-en-Velay · Œuvres de Claude Monet, domaine public</p>
+    </div>
+  </footer>
+
+  <!-- ===================== GABARITS (Mélanie) =====================
+       Le JS (Youness) les clone et les remplit avec les données de l'API.
+       Les noms data-champ correspondent aux colonnes de la BDD (Khalid). -->
+  <template id="tpl-lieu">
+    <article class="carte-lieu">
+      <img data-champ="image" src="" alt="">
+      <h3 data-champ="nom"></h3>
+      <p data-champ="description"></p>
+      <a class="btn btn-outline-dark" data-champ="lien" href="visite.html">Visiter ce lieu</a>
+    </article>
+  </template>
+
+  <template id="tpl-contribution">
+    <article class="carte-contribution">
+      <blockquote data-champ="contenu"></blockquote>
+      <p><strong data-champ="pseudo"></strong> · <span data-champ="etape"></span></p>
+    </article>
+  </template>
+
+  <!-- ===================== SCRIPTS (Youness) ===================== -->
+  <!-- Décommenter quand le fichier existera :
+  <script type="module" src="assets/js/main.js"></script> -->
+  <script>
+    // Menu mobile (à déplacer dans assets/js/main.js)
+    const menuBtn = document.querySelector('.menu-btn');
+    const nav = document.getElementById('nav-principale');
+    menuBtn.addEventListener('click', () => {
+      const ouvert = nav.classList.toggle('ouvert');
+      menuBtn.setAttribute('aria-expanded', ouvert);
+    });
+  </script>
+</body>
+</html>
