@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Giverny, le jardin-tableau — styles communs (charte Figma, page 01)
+   Vert nymphéa #0A3323 · Vert mousse #839958 · Ivoire du Clos #F9F6EC
+   Rose glycine #D3968C · Bleu de l'étang #105666
+   Homemade Apple (titres manuscrits) · Cormorant Garamond (titres, citations)
+   Work Sans (texte, interface) · Courier Prime (étiquettes, boutons)
+   ========================================================================== */
+:root {
+  --vert: #0a3323;
+  --mousse: #839958;
+  --ivoire: #f9f6ec;
+  --rose: #d3968c;
+  --bleu: #105666;
+  --panel: rgba(10, 51, 35, 0.9);
+  --f-main: 'Homemade Apple', cursive;
+  --f-titre: 'Cormorant Garamond', Garamond, Georgia, serif;
+  --f-texte: 'Work Sans', system-ui, sans-serif;
+  --f-mono: 'Courier Prime', 'Courier New', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font: 400 16px/1.6 var(--f-texte); color: var(--vert); background: var(--ivoire); }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.logo { font: 400 26px/1 var(--f-main); color: var(--ivoire); text-decoration: none; white-space: nowrap; padding-top: 6px; }
+
+.label { font: 700 13px/1.3 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; margin: 0; }
+.label-rose { color: var(--rose); }
+.label-mousse { color: var(--mousse); }
+.label-muted { color: rgba(249, 246, 236, 0.7); font-weight: 400; }
+.label-vert { color: var(--vert); }
+.label-meta { color: var(--vert); font-weight: 400; text-transform: none; letter-spacing: 0.02em; }
+
+/* boutons (charte page 01 · 05) */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 48px; padding: 14px 26px; border-radius: 2px; cursor: pointer;
+  font: 700 13px/1 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none;
+  border: 1.5px solid transparent; transition: background-color .2s, color .2s, transform .2s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-rose { background: var(--rose); color: var(--vert); }
+.btn-rose:hover { background: #dda79e; }
+.btn-ivoire { background: var(--ivoire); color: var(--vert); }
+.btn-outline-light { background: transparent; color: var(--ivoire); border-color: var(--ivoire); min-height: 40px; padding: 10px 18px; }
+.btn-outline-light:hover { background: rgba(249, 246, 236, 0.1); }
+.btn-outline-dark { background: transparent; color: var(--vert); border-color: var(--vert); }
+.btn-dark { background: var(--vert); color: var(--ivoire); }
+.link-mono { background: none; border: 0; padding: 8px 6px; min-height: 44px; cursor: pointer; font: 400 13px/1 var(--f-mono); letter-spacing: 0.06em; color: var(--ivoire); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.link-mono:hover { color: var(--rose); }
+.link-blue { background: none; border: 0; padding: 4px 0; cursor: pointer; color: var(--bleu); font: 500 16px/1.4 var(--f-texte); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; min-height: 44px; }
+
+/* focus : contour 2 px, ivoire sur fond sombre, bleu étang sur fond clair, décalé de 3 px */
+:focus-visible { outline: 2px solid var(--bleu); outline-offset: 3px; }
+.panel :focus-visible, .intro :focus-visible, .hotspot:focus-visible { outline-color: var(--ivoire); }
+
+/* ==========================================================================
+   Gabarit commun à toutes les pages : en-tête, sections, pied de page
+   ========================================================================== */
+.skip-link { position: absolute; left: 16px; top: -60px; z-index: 100; padding: 12px 18px; background: var(--ivoire); color: var(--vert); font: 700 13px/1 var(--f-mono); }
+.skip-link:focus { top: 16px; }
+.conteneur { width: min(1200px, 100% - 48px); margin-inline: auto; }
+
+/* en-tête : transparent sur le héros de l'accueil, vert plein sur les autres pages */
+.site-header { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 40px; color: var(--ivoire); }
+.site-header.plein { position: sticky; top: 0; background: var(--vert); }
+.nav-principale ul { display: flex; gap: 40px; list-style: none; margin: 0; padding: 0; }
+.nav-principale a { font: 400 12px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ivoire); text-decoration: none; padding: 10px 0; border-bottom: 1.5px solid transparent; }
+.nav-principale a:hover, .nav-principale a[aria-current="page"] { border-color: var(--ivoire); }
+.menu-btn { display: none; background: none; border: 1.5px solid var(--ivoire); color: var(--ivoire); min-height: 44px; padding: 0 14px; font: 700 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.site-header :focus-visible, .site-footer :focus-visible, .hero :focus-visible { outline-color: var(--ivoire); }
+
+/* sections de page */
+.section { padding: 120px 0; }
+.section-sombre { background: var(--vert); color: var(--ivoire); }
+.titre-duo { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 24px; margin: 0 0 32px; font-weight: 400; }
+.titre-duo .petit { font: italic 500 32px/1.2 var(--f-titre); }
+.titre-duo .grand { font: 400 clamp(40px, 6vw, 64px)/1.6 var(--f-main); }
+.chapo { max-width: 620px; font-size: 18px; line-height: 1.65; margin: 0 0 40px; }
+
+/* pied de page */
+.site-footer { background: var(--vert); color: var(--ivoire); padding: 56px 0 28px; }
+.site-footer .colonnes { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 40px; }
+.site-footer .logo { font-size: 44px; }
+.site-footer h2 { font: 700 12px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mousse); margin: 8px 0 20px; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li a { color: var(--ivoire); text-decoration: none; line-height: 2; }
+.site-footer li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.site-footer .bas { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(249, 246, 236, .25); font: 400 12px/1.5 var(--f-mono); }
+
+@media (max-width: 900px) {
+  .site-header { padding: 16px 20px; }
+  .menu-btn { display: inline-flex; align-items: center; }
+  .nav-principale { position: absolute; top: 100%; left: 0; right: 0; background: var(--vert); padding: 8px 20px 24px; }
+  .nav-principale:not(.ouvert) { display: none; }
+  .nav-principale ul { flex-direction: column; gap: 4px; }
+  .nav-principale a { display: block; padding: 14px 0; }
+  .site-header .btn { display: none; }
+  .section { padding: 72px 0; }
+  .site-footer .colonnes { grid-template-columns: 1fr 1fr; }
+}
+
+/* ==========================================================================
+   Accueil (V1)
+   ========================================================================== */
+.hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 80px; color: var(--ivoire); background: var(--vert) url("../img/monet-bassin-nympheas-1899.jpg") center / cover; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(10, 51, 35, .5), rgba(10, 51, 35, .2) 40%, rgba(10, 51, 35, .55)); }
+.hero > * { position: relative; }
+.hero h1 { font: 400 clamp(52px, 9vw, 120px)/1.35 var(--f-main); margin: 16px 0 8px; }
+.hero-sous-titre { font: italic 500 clamp(20px, 2.2vw, 28px)/1.45 var(--f-titre); max-width: 34ch; margin: 0 0 36px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
+.hero-2d { margin-top: 24px; }
+.hero-credit { position: absolute; left: 48px; bottom: 24px; margin: 0; font: 400 12px/1 var(--f-mono); }
+@media (max-width: 600px) { .hero-credit { left: 20px; right: 20px; } }
