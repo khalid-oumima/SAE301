@@ -159,6 +159,17 @@
     </footer>
 
     <script src="assets/js/main.js" defer></script>
+
+    <!-- Scène 3D (Joris) : Three.js copié en local dans assets/vendor, pas de CDN -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "./assets/vendor/three/build/three.module.js",
+                "three/addons/": "./assets/vendor/three/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="assets/js/visite.js"></script>
 </body>
 
 </html>
