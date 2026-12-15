@@ -416,3 +416,250 @@ button { font: inherit; color: inherit; }
         width: 100%;
     }
 }
+/* --- Résultat et choix du parcours (V3) --- */
+
+.page-parcours {
+    background: var(--ivoire);
+    color: var(--vert);
+    min-height: 100vh;
+}
+
+.page-parcours .quiz-header a {
+    color: var(--ivoire);
+}
+
+/* Conteneur principal */
+
+.parcours-conteneur {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 48px 40px;
+}
+
+/* Résultat du quiz */
+
+.parcours-resultat {
+    margin-bottom: 40px;
+}
+
+.parcours-resultat h1 {
+    font-family: var(--f-titre);
+    font-size: clamp(36px, 5vw, 56px);
+    margin: 12px 0;
+}
+
+#resultat-score {
+    font-family: var(--f-mono);
+    font-size: 15px;
+    color: var(--vert);
+}
+
+/* Disposition en deux colonnes */
+
+.parcours-grille {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+}
+
+.parcours-grille h2 {
+    font-family: var(--f-titre);
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+/* Parcours recommandé */
+
+#parcours-recommande {
+    background: var(--vert);
+    color: var(--ivoire);
+    padding: 30px;
+    margin-bottom: 32px;
+    border-radius: 3px;
+}
+
+#parcours-recommande h3 {
+    color: var(--ivoire);
+    font-family: var(--f-titre);
+    font-size: 32px;
+}
+
+/* Liste des parcours */
+
+#liste-parcours {
+    display: grid;
+    gap: 16px;
+}
+
+.carte-parcours {
+    border: 1px solid var(--mousse);
+    padding: 24px;
+    border-radius: 3px;
+    background: var(--ivoire);
+}
+
+.carte-parcours h3 {
+    font-family: var(--f-titre);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.carte-parcours.selectionne {
+    border: 2px solid var(--vert);
+    background: #e1ead5;
+}
+
+.parcours-infos {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+/* Bouton de sélection */
+
+.choisir-parcours {
+    min-height: 44px;
+    padding: 12px 20px;
+    border: 1px solid var(--vert);
+    background: transparent;
+    color: var(--vert);
+    cursor: pointer;
+}
+
+.choisir-parcours:hover,
+.choisir-parcours[aria-pressed="true"] {
+    background: var(--vert);
+    color: var(--ivoire);
+}
+
+#parcours-recommande .choisir-parcours {
+    border-color: var(--ivoire);
+    color: var(--ivoire);
+}
+
+#parcours-recommande .choisir-parcours:hover,
+#parcours-recommande .choisir-parcours[aria-pressed="true"] {
+    background: var(--ivoire);
+    color: var(--vert);
+}
+
+/* Panneau des filtres */
+
+.parcours-filtres {
+    padding: 28px;
+    border: 1px solid var(--mousse);
+    background: var(--ivoire);
+}
+
+.filtre-groupe {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.filtre-groupe label {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.filtre-groupe select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    border: 1px solid var(--mousse);
+    background: var(--ivoire);
+    color: var(--vert);
+    font-family: var(--f-texte);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Mode de visite */
+
+.parcours-mode {
+    border: none;
+    padding: 0;
+    margin: 24px 0;
+}
+
+.parcours-mode legend {
+    font-family: var(--f-mono);
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.parcours-mode label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.parcours-mode input {
+    accent-color: var(--vert);
+    width: 18px;
+    height: 18px;
+}
+
+/* Lancement de la visite */
+
+#lancer-visite {
+    width: 100%;
+    min-height: 48px;
+    background: var(--vert);
+    color: var(--ivoire);
+    cursor: pointer;
+}
+
+#lancer-visite:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#parcours-message {
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+/* Version responsive */
+
+@media (max-width: 768px) {
+
+    .parcours-conteneur {
+        padding: 24px 20px 40px;
+    }
+
+    .parcours-grille {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .parcours-resultat {
+        margin-bottom: 24px;
+    }
+
+    .parcours-resultat h1 {
+        font-size: 36px;
+    }
+
+    #parcours-recommande {
+        padding: 20px;
+    }
+
+    .parcours-filtres {
+        padding: 20px;
+    }
+
+    .carte-parcours {
+        padding: 18px;
+    }
+
+    .choisir-parcours {
+        width: 100%;
+    }
+}
