@@ -13,17 +13,20 @@
   Les attributs data-* et les id servent au JS : ne pas les renommer sans prévenir Youness.
 -->
 <html lang="fr">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Giverny, le jardin-tableau · visite virtuelle</title>
-  <meta name="description" content="Visite virtuelle en 3D de la maison et des jardins de Claude Monet à Giverny, pour le centenaire de sa mort.">
+  <meta name="description"
+    content="Visite virtuelle en 3D de la maison et des jardins de Claude Monet à Giverny, pour le centenaire de sa mort.">
   <meta name="robots" content="noindex, nofollow">
 
   <!-- Polices de la charte (Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500&family=Courier+Prime:wght@400;700&display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500&family=Courier+Prime:wght@400;700&display=swap">
 
   <!-- Icônes du site (logo version A) -->
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -66,12 +69,13 @@
     <section class="hero" aria-labelledby="titre-site">
       <p class="label">1926 – 2026 · Centenaire de Claude Monet</p>
       <h1 id="titre-site">Le jardin-tableau</h1>
-      <p class="hero-sous-titre">Entrez dans la maison et les jardins que Claude Monet a créés, puis peints, pendant plus de quarante ans.</p>
+      <p class="hero-sous-titre">Entrez dans la maison et les jardins que Claude Monet a créés, puis peints, pendant
+        plus de quarante ans.</p>
       <div class="hero-actions">
         <a class="btn btn-ivoire" href="quiz.html">Commencer la visite <span aria-hidden="true">→</span></a>
         <a class="btn btn-outline-light" href="reprendre.html">Reprendre ma visite</a>
       </div>
-      <a class="link-mono hero-2d" href="visite.html#mode2d">Ou visitez en mode 2D, sans 3D →</a>
+      <a class="link-mono hero-2d" href="plan.html">Ou visitez en mode 2D, sans 3D →</a>
       <p class="hero-credit">Claude Monet, Le Bassin aux nymphéas, 1899</p>
     </section>
 
@@ -81,19 +85,46 @@
          Bouton « Visiter ce lieu » → visite.html?lieu=ID (Joris) -->
     <section class="section" id="lieux" aria-labelledby="titre-lieux">
       <div class="conteneur">
-        <h2 class="titre-duo" id="titre-lieux"><span class="petit">Trois</span> <span class="grand">lieux à explorer</span></h2>
-        <p class="chapo">Choisissez par où entrer. Comme sur place, un passage souterrain relie le jardin de fleurs au jardin d'eau.</p>
+        <h2 class="titre-duo" id="titre-lieux"><span class="petit">Trois</span> <span class="grand">lieux à
+            explorer</span></h2>
+        <p class="chapo">Choisissez par où entrer. Comme sur place, un passage souterrain relie le jardin de fleurs au
+          jardin d'eau.</p>
         <div class="grille-lieux" data-liste="lieux"></div>
       </div>
     </section>
 
     <!-- ===================== UNE VISITE QUI VOUS RESSEMBLE =====================
-         À FAIRE (Mélanie) : les 4 étapes en liste ordonnée (quiz, parcours, saisons et époques,
-         contributions) et la toile « Saule pleureur ». Contenu fixe, pas d'API. -->
+         Contenu fixe, pas d'API (Mélanie). -->
     <section class="section section-sombre" id="parcours" aria-labelledby="titre-parcours">
       <div class="conteneur">
-        <h2 class="titre-duo" id="titre-parcours"><span class="petit">Une visite qui</span> <span class="grand">vous ressemble</span></h2>
+        <h2 class="titre-duo" id="titre-parcours"><span class="petit">Une visite qui</span> <span class="grand">vous
+            ressemble</span></h2>
+
+        <ol class="etapes">
+          <li>
+            <h3>Le quiz</h3>
+            <p>Cinq questions sur Monet : votre score donne votre niveau.</p>
+          </li>
+          <li>
+            <h3>Votre parcours</h3>
+            <p>10, 20 ou 40 minutes, et le thème qui vous attire.</p>
+          </li>
+          <li>
+            <h3>Les saisons et le temps</h3>
+            <p>Faites fleurir le jardin, remontez à 1893 ou à 1926.</p>
+          </li>
+          <li>
+            <h3>Vos contributions</h3>
+            <p>Une interprétation ou une image de votre création, publiée après validation.</p>
+          </li>
+        </ol>
       </div>
+
+      <figure class="toile-parcours">
+        <img src="assets/img/oeuvres/saule-pleureur.webp" alt="Le Saule pleureur, Claude Monet" width="1200"
+          height="1000" loading="lazy">
+        <figcaption>Claude Monet, Saule pleureur, 1918</figcaption>
+      </figure>
     </section>
 
     <!-- ===================== LE LIEU & L'ŒUVRE =====================
@@ -101,8 +132,10 @@
          et la fiche de l'étape « Le pont japonais » (api/etapes.php, Khalid). -->
     <section class="section" id="oeuvre" aria-labelledby="titre-oeuvre">
       <div class="conteneur">
-        <h2 class="titre-duo" id="titre-oeuvre"><span class="petit">Le lieu &amp;</span> <span class="grand">l'œuvre</span></h2>
-        <p class="chapo">À chaque point interactif, faites glisser le curseur pour passer du tableau au lieu tel qu'il est modélisé en 3D.</p>
+        <h2 class="titre-duo" id="titre-oeuvre"><span class="petit">Le lieu &amp;</span> <span
+            class="grand">l'œuvre</span></h2>
+        <p class="chapo">À chaque point interactif, faites glisser le curseur pour passer du tableau au lieu tel qu'il
+          est modélisé en 3D.</p>
         <div class="comparateur" data-comparateur></div>
       </div>
     </section>
@@ -112,7 +145,8 @@
          Données : api/contributions.php (Khalid) · gabarit : #tpl-contribution (Mélanie) · remplissage : JS (Youness) -->
     <section class="section" id="regards" aria-labelledby="titre-regards">
       <div class="conteneur">
-        <h2 class="titre-duo" id="titre-regards"><span class="petit">Regards des</span> <span class="grand">visiteurs</span></h2>
+        <h2 class="titre-duo" id="titre-regards"><span class="petit">Regards des</span> <span
+            class="grand">visiteurs</span></h2>
         <div class="liste-contributions" data-liste="contributions" aria-live="polite"></div>
       </div>
     </section>
@@ -128,14 +162,15 @@
             <img class="logo-symbole" src="assets/img/logo/logo-symbole-clair.svg" alt="" width="30" height="40">
             <span class="logo-texte">Giverny <span class="logo-baseline">le jardin-tableau</span></span>
           </a>
-          <p>Une visite virtuelle de la maison et des jardins de Claude Monet, pour le centenaire de sa mort (1926-2026).</p>
+          <p>Une visite virtuelle de la maison et des jardins de Claude Monet, pour le centenaire de sa mort
+            (1926-2026).</p>
         </div>
         <nav aria-labelledby="pied-visite">
           <h2 id="pied-visite">La visite</h2>
           <ul>
             <li><a href="quiz.html">Commencer</a></li>
             <li><a href="parcours.html">Les parcours</a></li>
-            <li><a href="visite.html#mode2d">Plan du domaine</a></li>
+            <li><a href="plan.html">Plan du domaine</a></li>
           </ul>
         </nav>
         <nav aria-labelledby="pied-decouvrir">
@@ -192,4 +227,5 @@
     });
   </script>
 </body>
+
 </html>
