@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz d'arrivée · Giverny</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" href="assets/img/favicon.svg">
+
+    <!-- Polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500&family=Courier+Prime:wght@400;700&display=swap">
+
+    <!-- Fichier CSS commun -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="page-quiz">
+
+    <!-- En-tête -->
+    <header class="quiz-header">
+        <a href="index.html" class="logo">
+            <img src="assets/img/logo/logo-symbole-clair.svg"
+                 alt="" width="30" height="40">
+            <span>Giverny</span>
+        </a>
+
+        <button type="button" id="passer-quiz">
+            Passer le quiz →
+        </button>
+    </header>
+
+    <main class="quiz-conteneur">
+
+        <!-- Illustration -->
+        <section class="quiz-illustration"
+                 aria-label="Illustration du quiz">
+            <img id="quiz-image" alt="" hidden>
+            <p id="quiz-credit"></p>
+        </section>
+
+        <!-- Partie interactive -->
+        <section class="quiz-contenu">
+
+            <p class="quiz-label">Avant de commencer</p>
+
+            <!-- Progression -->
+            <div class="quiz-progression">
+                <p id="quiz-compteur">Question 1 sur 5</p>
+                <progress id="quiz-progression"
+                          value="1" max="5"></progress>
+            </div>
+
+            <!-- Question -->
+            <h1 id="quiz-question" tabindex="-1">
+                Chargement de la question...
+            </h1>
+
+            <!-- Réponses générées en JavaScript -->
+            <div id="quiz-reponses"
+                 class="quiz-reponses"></div>
+
+            <!-- Correction et explication -->
+            <div id="quiz-explication"
+                 class="quiz-explication"
+                 aria-live="polite"></div>
+
+            <!-- Score et navigation -->
+            <div class="quiz-actions">
+
+                <p id="quiz-score" aria-live="polite">
+                    Score : 0/5
+                </p>
+
+                <button type="button"
+                        id="quiz-suivant"
+                        class="btn btn-ivoire"
+                        disabled>
+                    Question suivante →
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+    <script type="module" src="assets/js/quiz.js"></script>
+</body>
+</html>
