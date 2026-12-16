@@ -9,7 +9,6 @@
   - BACK · Khalid  : api/*.php qui renvoient du JSON, admin/
   - 3D · Joris     : visite.html et assets/js/visite/
 
-  Repères : les blocs marqués « À FAIRE » sont vides pour l'instant.
   Les attributs data-* et les id servent au JS : ne pas les renommer sans prévenir Youness.
 -->
 <html lang="fr">
@@ -80,16 +79,18 @@
     </section>
 
     <!-- ===================== TROIS LIEUX À EXPLORER =====================
-         À FAIRE : 3 cartes (la maison, le Clos normand, le jardin d'eau).
-         Données : table lieu (Khalid) · gabarit : #tpl-lieu (Mélanie) · remplissage : JS (Youness)
-         Bouton « Visiter ce lieu » → visite.html?lieu=ID (Joris) -->
+         Cartes remplies par assets/js/accueil.js (gabarit #tpl-lieu, données des lieux).
+         Bouton « Visiter ce lieu » → visite.html?lieu=ID -->
     <section class="section" id="lieux" aria-labelledby="titre-lieux">
       <div class="conteneur">
         <h2 class="titre-duo" id="titre-lieux"><span class="petit">Trois</span> <span class="grand">lieux à
             explorer</span></h2>
-        <p class="chapo">Choisissez par où entrer. Comme sur place, un passage souterrain relie le jardin de fleurs au
-          jardin d'eau.</p>
-        <div class="grille-lieux" data-liste="lieux"></div>
+        <div class="entete-section">
+          <p class="chapo">Choisissez par où entrer. Comme sur place, un passage souterrain relie le jardin de fleurs au
+            jardin d'eau.</p>
+          <a class="link-mono" href="plan.html">Voir le plan du domaine →</a>
+        </div>
+        <div class="grille-lieux" data-liste="lieux" aria-live="polite"></div>
       </div>
     </section>
 
@@ -128,25 +129,40 @@
     </section>
 
     <!-- ===================== LE LIEU & L'ŒUVRE =====================
-         À FAIRE : comparateur tableau ⇄ 3D (Youness) avec une capture de la scène (Joris),
-         et la fiche de l'étape « Le pont japonais » (api/etapes.php, Khalid). -->
+         Le bloc [data-comparateur] montre le tableau seul pour l'instant : le comparateur de Mélanie
+         (comparateur.js) viendra s'y brancher, avec une capture de la scène 3D de Joris. -->
     <section class="section" id="oeuvre" aria-labelledby="titre-oeuvre">
       <div class="conteneur">
         <h2 class="titre-duo" id="titre-oeuvre"><span class="petit">Le lieu &amp;</span> <span
             class="grand">l'œuvre</span></h2>
         <p class="chapo">À chaque point interactif, faites glisser le curseur pour passer du tableau au lieu tel qu'il
           est modélisé en 3D.</p>
-        <div class="comparateur" data-comparateur></div>
+        <div class="oeuvre-accueil">
+          <div class="comparateur" data-comparateur data-etape="7">
+            <figure class="comparateur-tableau">
+              <img src="assets/img/oeuvres/pont-japonais-1899.webp" alt="Le pont japonais vert enjambe l'étang couvert de nymphéas, peint par Claude Monet en 1899" width="760" height="480" loading="lazy" decoding="async">
+              <figcaption class="label">Tableau · 1899</figcaption>
+            </figure>
+          </div>
+          <div class="oeuvre-accueil-fiche">
+            <p class="label label-rose">Étape 7 · jardin d'eau</p>
+            <h3>Le pont japonais</h3>
+            <p>En 1893, Monet fait détourner un bras de rivière pour creuser un étang. Il y installe un pont vert « à la japonaise », qu'il peindra des dizaines de fois, de plus en plus envahi par les glycines.</p>
+            <a class="btn btn-dark" href="visite.html?etape=7">Voir ce point en 3D <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ===================== REGARDS DES VISITEURS =====================
-         À FAIRE : 3 contributions validées.
-         Données : api/contributions.php (Khalid) · gabarit : #tpl-contribution (Mélanie) · remplissage : JS (Youness) -->
+         3 dernières contributions validées, remplies par assets/js/accueil.js (gabarit #tpl-contribution). -->
     <section class="section" id="regards" aria-labelledby="titre-regards">
       <div class="conteneur">
-        <h2 class="titre-duo" id="titre-regards"><span class="petit">Regards des</span> <span
-            class="grand">visiteurs</span></h2>
+        <div class="entete-section">
+          <h2 class="titre-duo" id="titre-regards"><span class="petit">Regards des</span> <span
+              class="grand">visiteurs</span></h2>
+          <a class="link-mono" href="contributions.html">Toutes les contributions →</a>
+        </div>
         <div class="liste-contributions" data-liste="contributions" aria-live="polite"></div>
       </div>
     </section>
@@ -215,7 +231,8 @@
   </template>
 
   <!-- Scripts JavaScript du site -->
-<script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/accueil.js"></script>
 </body>
 
 </html>
