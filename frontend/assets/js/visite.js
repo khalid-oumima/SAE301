@@ -22,6 +22,7 @@ const btnPrecedente = document.querySelector('#etape-precedente');
 const btnSuivante = document.querySelector('#etape-suivante');
 const btnEnsemble = document.querySelector('#vue-ensemble');
 const groupeSaisons = document.querySelector('#saisons');
+const btnFiche = document.querySelector('#voir-fiche');
 
 const reduireAnimations = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -175,6 +176,11 @@ async function demarrer() {
         });
         if (btnPrecedente) btnPrecedente.disabled = courante <= 0;
         if (btnSuivante) btnSuivante.disabled = courante >= etapes.length - 1;
+        if (btnFiche) {
+            btnFiche.hidden = !etape;
+            const aOeuvre = etape && oeuvres.some((o) => o.etape_id === etape.id);
+            btnFiche.textContent = aOeuvre ? 'Voir l\'œuvre' : 'Voir la fiche';
+        }
         listeEtapes?.querySelectorAll('button').forEach((b, i) => {
             if (i === courante) b.setAttribute('aria-current', 'step');
             else b.removeAttribute('aria-current');
@@ -212,10 +218,15 @@ async function demarrer() {
     btnPrecedente?.addEventListener('click', () => allerAEtape(courante - 1));
     btnSuivante?.addEventListener('click', () => allerAEtape(courante + 1));
     btnEnsemble?.addEventListener('click', vueEnsemble);
+    // Fiche de l'œuvre (V7, fiche.js de Mélanie) : ouverte sur demande pour l'étape en cours.
+    btnFiche?.addEventListener('click', () => {
+        if (courante >= 0 && window.ouvrirFiche) window.ouvrirFiche(etapes[courante].id);
+    });
 
     // Flèches du clavier (sauf si on écrit dans un champ).
     document.addEventListener('keydown', (e) => {
         if (chargement && !chargement.hidden) return;
+        if (document.body.classList.contains('fiche-ouverte')) return; // la fiche gère son clavier
         if (e.target.closest('input, textarea, select, [contenteditable]')) return;
         if (e.key === 'ArrowRight') allerAEtape(courante + 1);
         if (e.key === 'ArrowLeft') allerAEtape(courante - 1);
