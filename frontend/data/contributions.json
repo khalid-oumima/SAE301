@@ -1,0 +1,36 @@
+
+[
+  {
+    "id": 1,
+    "user_id": 1,
+    "lieu_id": 3,
+    "etape_id": 8,
+    "title": "Une anecdote sur les Nymphéas",
+    "content": "Monet a peint de nombreuses versions de son étang aux nymphéas.",
+    "type": "anecdote",
+    "status": "en_attente",
+    "created_at": "2026-12-10T14:30:00"
+  },
+  {
+    "id": 2,
+    "user_id": 2,
+    "lieu_id": 1,
+    "etape_id": 2,
+    "title": "Les estampes japonaises",
+    "content": "Monet possédait une importante collection d'estampes japonaises.",
+    "type": "information",
+    "status": "approuvee",
+    "created_at": "2026-12-11T10:15:00"
+  },
+  {
+    "id": 3,
+    "user_id": 3,
+    "lieu_id": 2,
+    "etape_id": 5,
+    "title": "Information incorrecte",
+    "content": "Une information à vérifier concernant les fleurs du jardin.",
+    "type": "information",
+    "status": "refusee",
+    "created_at": "2026-12-12T09:00:00"
+  }
+]
