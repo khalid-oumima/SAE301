@@ -48,39 +48,47 @@
 
     <main id="contenu">
 
-        <!-- V10 : page Claude Monet (contenu : Antoine) -->
-        <section class="section" aria-labelledby="titre-monet">
-            <div class="conteneur">
-                <h1 id="titre-monet">Claude Monet</h1>
-                <p>À compléter avec notre recherche documentaire.</p>
+        <!-- ===================== V10 · PAGE CLAUDE MONET (Antoine) =====================
+             La biographie est écrite ici, en HTML (lisible sans JS et sans 3D).
+             La frise est construite par assets/js/frise.js à partir de data/frise.json. -->
+        <section class="section monet-intro" aria-labelledby="titre-monet">
+            <div class="conteneur monet-intro-grille">
+                <div class="monet-bio">
+                    <p class="label label-rose">Le peintre de Giverny</p>
+                    <h1 id="titre-monet">Claude Monet <span class="monet-dates">(1840–1926)</span></h1>
+                    <p class="monet-sous-titre">Le chef de file de l'impressionnisme</p>
+
+                    <p>Né à Paris en 1840, Claude Monet grandit au Havre, en Normandie. Adolescent, il vend des caricatures. Le peintre Eugène Boudin lui apprend alors à peindre <strong>en plein air</strong>, face au paysage plutôt qu'en atelier : cette idée guidera toute sa carrière.</p>
+                    <p>Avec Renoir, Pissarro, Sisley, Degas ou Berthe Morisot, il refuse les scènes historiques au fini lisse. Ils peignent <strong>ce que l'œil perçoit à un instant précis</strong> : la lumière qui change, les reflets, la brume, par petites touches visibles et en couleurs vives.</p>
+                    <p>En 1883, il s'installe à <strong>Giverny</strong>. Il y crée deux jardins, le Clos normand et le jardin d'eau, qu'il conçoit comme des tableaux avant d'en faire ses principaux modèles. Pendant plus de quarante ans, le lieu et la peinture se répondent : c'est ce dialogue que notre visite vous invite à parcourir.</p>
+                </div>
+                <figure class="monet-portrait">
+                    <img src="assets/img/oeuvres/autoportrait-beret-1886.webp" alt="Claude Monet de trois quarts, barbe sombre et béret noir" width="400" height="500">
+                    <figcaption>Claude Monet, Autoportrait au béret, 1886, collection particulière</figcaption>
+                </figure>
             </div>
         </section>
 
-        <section class="section" aria-labelledby="titre-vie">
+        <section class="section section-claire" aria-labelledby="titre-frise">
             <div class="conteneur">
-                <h2 id="titre-vie">Sa vie</h2>
-                <p>À compléter.</p>
-            </div>
-        </section>
+                <h2 class="titre-duo" id="titre-frise"><span class="petit">Les</span> <span class="grand">dates clés</span></h2>
+                <p class="chapo">Choisissez une date pour découvrir la toile qui lui est liée, puis voyez le lieu en 3D.</p>
 
-        <section class="section" aria-labelledby="titre-giverny">
-            <div class="conteneur">
-                <h2 id="titre-giverny">Les années Giverny</h2>
-                <p>À compléter.</p>
-            </div>
-        </section>
+                <ol class="frise" data-frise aria-label="Dates clés de la vie de Claude Monet"></ol>
 
-        <section class="section" aria-labelledby="titre-frise">
-            <div class="conteneur">
-                <h2 id="titre-frise">Frise chronologique</h2>
-                <ol class="frise">
-                    <li><button type="button"><span class="frise-date">1840</span> Naissance à Paris</button></li>
-                    <li><button type="button"><span class="frise-date">1883</span> Installation à Giverny</button></li>
-                    <li><button type="button"><span class="frise-date">1890</span> Achat de la maison</button></li>
-                    <li><button type="button"><span class="frise-date">1893</span> Création du jardin d'eau</button>
-                    </li>
-                    <li><button type="button"><span class="frise-date">1926</span> Mort à Giverny</button></li>
-                </ol>
+                <article class="frise-panneau" id="frise-panneau" aria-labelledby="frise-panneau-titre" hidden>
+                    <figure class="frise-toile">
+                        <img src="" alt="" width="560" height="420">
+                        <figcaption class="frise-credit"></figcaption>
+                    </figure>
+                    <div class="frise-texte">
+                        <h3 id="frise-panneau-titre"></h3>
+                        <p></p>
+                        <a class="btn btn-dark" href="visite.html">Voir ce lieu en 3D <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+
+                <noscript><p>La frise interactive a besoin de JavaScript. Les grandes dates sont aussi racontées dans la biographie ci-dessus.</p></noscript>
             </div>
         </section>
 
@@ -130,6 +138,7 @@
     </footer>
 
     <script src="assets/js/main.js" defer></script>
+    <script type="module" src="assets/js/frise.js"></script>
 </body>
 
 </html>

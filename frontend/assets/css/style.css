@@ -1580,3 +1580,232 @@ button {
   }
 }
 
+
+/* === Page Monet · Antoine === */
+.monet-intro {
+  padding-top: 72px;
+}
+
+.monet-intro-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 48px 80px;
+  align-items: start;
+}
+
+.monet-bio h1 {
+  margin: 12px 0 4px;
+  font: 500 clamp(40px, 5vw, 64px)/1.1 var(--f-titre);
+}
+
+.monet-dates {
+  white-space: nowrap;
+}
+
+.monet-sous-titre {
+  margin: 0 0 32px;
+  font: italic 500 24px/1.4 var(--f-titre);
+  color: var(--bleu);
+}
+
+.monet-bio p:not(.label):not(.monet-sous-titre) {
+  max-width: 62ch;
+  margin: 0 0 18px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.monet-portrait {
+  margin: 0;
+}
+
+.monet-portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.monet-portrait figcaption,
+.frise-credit {
+  margin-top: 10px;
+  font: 400 12px/1.5 var(--f-mono);
+  color: #4a5a50;
+}
+
+/* Frise : une ligne avec un point par date */
+.frise {
+  list-style: none;
+  margin: 0 0 40px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  position: relative;
+}
+
+.frise::before {
+  content: "";
+  position: absolute;
+  top: 21px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--vert);
+}
+
+.frise-date {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 44px 12px 12px 0;
+  text-align: left;
+  color: var(--vert);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* le point sur la ligne */
+.frise-date::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ivoire);
+  border: 2px solid var(--vert);
+  transition: transform .2s, background-color .2s;
+}
+
+.frise-annee {
+  font: 600 28px/1 var(--f-titre);
+}
+
+.frise-titre {
+  font: 400 14px/1.4 var(--f-texte);
+}
+
+.frise-date:hover::before {
+  transform: scale(1.2);
+}
+
+.frise-date[aria-expanded="true"]::before {
+  background: var(--rose);
+  border-color: var(--vert);
+  transform: scale(1.3);
+}
+
+.frise-date[aria-expanded="true"] .frise-annee {
+  color: var(--bleu);
+}
+
+.frise-date:focus-visible {
+  outline: 2px solid var(--bleu);
+  outline-offset: 2px;
+}
+
+.frise-erreur {
+  padding: 20px;
+}
+
+/* Panneau de la date ouverte : toile à côté du texte */
+.frise-panneau {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: #fffdf7;
+  border: 1px solid rgba(10, 51, 35, .15);
+}
+
+.frise-panneau[hidden] {
+  display: none;
+}
+
+.frise-toile {
+  margin: 0;
+  padding: 24px;
+  background: #e6e0cf;
+}
+
+.frise-toile img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+}
+
+.frise-texte {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.frise-texte h3 {
+  margin: 0 0 16px;
+  font: 500 34px/1.2 var(--f-titre);
+}
+
+.frise-texte p {
+  margin: 0 0 32px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.frise-texte .btn {
+  margin-top: auto;
+}
+
+@media (max-width: 900px) {
+  .monet-intro-grille,
+  .frise-panneau {
+    grid-template-columns: 1fr;
+  }
+
+  .monet-portrait {
+    max-width: 360px;
+  }
+}
+
+/* Mobile : la frise devient verticale, la toile passe sous la date */
+@media (max-width: 600px) {
+  .frise {
+    grid-template-columns: 1fr;
+    padding-left: 34px;
+  }
+
+  .frise::before {
+    top: 0;
+    bottom: 0;
+    left: 9px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .frise-date {
+    padding: 12px 0;
+  }
+
+  .frise .frise-panneau {
+    margin: 4px 0 20px;
+  }
+
+  .frise-date::before {
+    top: 16px;
+    left: -34px;
+  }
+
+  .frise-texte {
+    padding: 24px 20px;
+  }
+
+  .frise-texte h3 {
+    font-size: 28px;
+  }
+
+  .frise-texte .btn {
+    width: 100%;
+  }
+}
