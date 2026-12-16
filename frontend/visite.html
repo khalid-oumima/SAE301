@@ -60,10 +60,22 @@
         <section class="visite" aria-label="Visite en 3D">
             <div id="scene-3d"></div>
             <div class="barre-visite">
-                <p>Étape <span data-champ="numero_etape"></span> / <span data-champ="nb_etapes"></span></p>
+                <p aria-live="polite">Étape <span data-champ="numero_etape"></span> / <span data-champ="nb_etapes"></span> :
+                    <strong data-champ="titre_etape"></strong></p>
+                <button class="btn btn-outline-dark" type="button" id="etape-precedente">
+                    <span aria-hidden="true">←</span> Étape précédente</button>
+                <button class="btn btn-outline-dark" type="button" id="etape-suivante">
+                    Étape suivante <span aria-hidden="true">→</span></button>
+                <button class="btn btn-outline-dark" type="button" id="vue-ensemble">Vue d'ensemble</button>
                 <a href="plan.html">Passer en mode 2D</a>
                 <a href="bilan.html">Terminer la visite</a>
             </div>
+            <!-- Liste des étapes du parcours (remplie par le JS) : accès au clavier aux points de la 3D -->
+            <nav class="etapes-visite" aria-label="Étapes du parcours">
+                <ol data-liste="etapes"></ol>
+            </nav>
+            <p class="aide-visite">Glisser pour regarder autour, molette ou pincement pour zoomer.
+                Cliquez sur un repère numéroté pour vous y rendre (ou flèches ← → du clavier).</p>
         </section>
 
         <!-- V7 : fiche de l'œuvre (panneau latéral) -->
@@ -104,8 +116,13 @@
     <!-- Moules remplis par le JS -->
     <template id="tpl-carte-recit">
         <article class="carte-recit">
+            <p class="recit-annee" data-champ="annee"></p>
             <p data-champ="texte"></p>
         </article>
+    </template>
+
+    <template id="tpl-etape">
+        <li><button type="button" class="btn-etape" data-champ="nom"></button></li>
     </template>
 
     <template id="tpl-contribution">
