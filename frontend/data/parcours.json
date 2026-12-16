@@ -1,0 +1,30 @@
+
+[
+  {
+    "id": 1,
+    "name": "Découverte de Giverny",
+    "description": "Un parcours rapide pour découvrir les principaux espaces du domaine de Monet.",
+    "difficulty": "facile",
+    "estimated_duration": 15,
+    "is_active": true,
+    "etape_ids": [1, 4, 7, 8]
+  },
+  {
+    "id": 2,
+    "name": "Visite complète",
+    "description": "Une exploration détaillée de la maison, du Clos normand et du jardin d'eau.",
+    "difficulty": "intermediaire",
+    "estimated_duration": 40,
+    "is_active": true,
+    "etape_ids": [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  },
+  {
+    "id": 3,
+    "name": "Sur les traces des Nymphéas",
+    "description": "Un parcours consacré au jardin d'eau et aux inspirations artistiques de Monet.",
+    "difficulty": "facile",
+    "estimated_duration": 20,
+    "is_active": true,
+    "etape_ids": [7, 8, 9]
+  }
+]
