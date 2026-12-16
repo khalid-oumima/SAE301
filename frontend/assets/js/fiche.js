@@ -40,6 +40,28 @@ function niveauExpert() {
     }
 }
 
+// Étapes déjà vues (servent au plan 2D, au bilan et à la reprise de visite)
+export function etapesVues() {
+    try {
+        return JSON.parse(localStorage.getItem('etapesVues')) || [];
+    } catch {
+        return [];
+    }
+}
+
+function marquerEtapeVue(id) {
+    const vues = etapesVues();
+    if (!vues.includes(id)) {
+        vues.push(id);
+        try {
+            localStorage.setItem('etapesVues', JSON.stringify(vues));
+        } catch {
+            // stockage indisponible : on continue sans retenir
+        }
+    }
+    document.dispatchEvent(new CustomEvent('etape-vue', { detail: id }));
+}
+
 // Onglets
 function choisirOnglet(onglet) {
     onglets.forEach((o) => {
@@ -113,6 +135,8 @@ export async function ouvrirFiche(idEtape) {
     });
     fiche.querySelector('.regards-vide').hidden = valides.length > 0;
     fiche.querySelector('.fiche-contribuer').href = `contributions.html?etape=${id}`;
+
+    marquerEtapeVue(id);
 
     // Affichage
     elementAvantOuverture = document.activeElement;
