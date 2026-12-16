@@ -640,3 +640,160 @@ button {
     object-fit: cover;
   }
 }
+
+/* ===== Fiche + comparateur · Mélanie ===== */
+body.fiche-ouverte {
+  overflow: hidden;
+}
+
+.fiche-voile {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgb(0 0 0 / .55);
+}
+
+.fiche-oeuvre {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 100;
+  width: min(480px, 100%);
+  overflow-y: auto;
+  padding: 32px 28px 0;
+  background: var(--vert);
+  color: var(--ivoire);
+}
+
+.fiche-fermer {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.fiche-etape {
+  margin: 0 0 4px;
+  font: 13px var(--f-mono);
+  color: var(--rose);
+}
+
+.fiche-oeuvre h2 {
+  margin: 0 48px 24px 0;
+  font: 500 32px/1.15 var(--f-titre);
+}
+
+.fiche-onglets {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 24px;
+  overflow-x: auto;
+  border-bottom: 1px solid rgb(249 246 236 / .3);
+}
+
+.fiche-onglets [role="tab"] {
+  flex: none;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: inherit;
+  font: 15px var(--f-texte);
+  cursor: pointer;
+}
+
+.fiche-onglets [aria-selected="true"] {
+  border-bottom-color: var(--rose);
+}
+
+.fiche-oeuvre figure {
+  margin: 0 0 16px;
+}
+
+.fiche-oeuvre figcaption {
+  margin-top: 8px;
+  font: 12px var(--f-mono);
+}
+
+.fiche-oeuvre p {
+  font: 15px/1.6 var(--f-texte);
+}
+
+.carte-regard {
+  padding: 16px 0;
+  border-bottom: 1px solid rgb(249 246 236 / .2);
+}
+
+.carte-regard h3 {
+  margin: 0 0 4px;
+  font: 500 20px var(--f-titre);
+}
+
+.fiche-contribuer {
+  position: sticky;
+  bottom: 0;
+  display: block;
+  margin: 24px -28px 0;
+  text-align: center;
+}
+
+.comparateur {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.comparateur img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.comparateur-tableau {
+  clip-path: inset(0 calc(100% - var(--position, 50%)) 0 0);
+}
+
+.comparateur::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--position, 50%);
+  width: 2px;
+  background: var(--ivoire);
+  pointer-events: none;
+}
+
+.comparateur-curseur {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.comparateur:has(.comparateur-curseur:focus-visible) {
+  outline: 3px solid var(--rose);
+  outline-offset: 3px;
+}
+
+/* M4 : plein écran sur mobile */
+@media (max-width: 600px) {
+  .fiche-oeuvre {
+    width: 100%;
+    padding: 24px 20px 0;
+  }
+
+  .fiche-contribuer {
+    margin-inline: -20px;
+  }
+}
