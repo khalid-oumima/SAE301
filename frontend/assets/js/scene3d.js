@@ -1,5 +1,6 @@
 // Scène 3D de Giverny (Joris) : Three.js + modèles GLB exportés de Blender.
 // Carte Trello #79 « Modèles Blender en GLB + première scène Three.js ».
+// Carte Trello #84 : points interactifs des étapes et déplacements de caméra.
 //
 // Utilisation :
 //   import { creerScene } from './scene3d.js';
@@ -75,11 +76,11 @@ export async function creerScene(conteneur, options = {}) {
     scene.add(soleil);
 
     // --- Caméra et contrôles (orbite : glisser pour tourner, molette pour zoomer) ---
-    const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 2000);
+    const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 2000);
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.maxPolarAngle = Math.PI * 0.48; // ne pas passer sous le sol
-    controls.minDistance = 5;
+    controls.minDistance = 1;
     controls.maxDistance = 600;
 
     // --- Chargement des GLB ---
@@ -126,7 +127,15 @@ export async function creerScene(conteneur, options = {}) {
     const demanderRendu = () => { aDessiner = true; };
     controls.addEventListener('change', demanderRendu);
 
-    function boucle() {
+    // Fonctions appelées à chaque image (ex. : déplacement de caméra en cours).
+    // Une fonction renvoie false quand elle a fini : on la retire.
+    let animations = [];
+
+    function boucle(temps) {
+        if (animations.length) {
+            animations = animations.filter((anim) => anim(temps) !== false);
+            aDessiner = true;
+        }
         // update() renvoie true tant que l'inertie de la caméra continue.
         if (controls.update() || aDessiner) {
             renderer.render(scene, camera);
@@ -148,5 +157,135 @@ export async function creerScene(conteneur, options = {}) {
     new ResizeObserver(redimensionner).observe(conteneur);
     redimensionner();
 
-    return { scene, camera, renderer, controls, modeles, demanderRendu };
+    // --- Déplacer la caméra vers un point de vue (vol en douceur) ---
+    const reduireAnimations = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function deplacerCamera(position, cible, duree = 1600) {
+        const departPos = camera.position.clone();
+        const departCible = controls.target.clone();
+        const arriveePos = new THREE.Vector3(...position);
+        const arriveeCible = new THREE.Vector3(...cible);
+
+        return new Promise((resolve) => {
+            // Mouvements réduits demandés par le système : on saute directement.
+            if (reduireAnimations || duree <= 0) {
+                camera.position.copy(arriveePos);
+                controls.target.copy(arriveeCible);
+                demanderRendu();
+                resolve();
+                return;
+            }
+            let debut = null;
+            animations.push((temps) => {
+                if (debut === null) debut = temps;
+                const t = Math.min((temps - debut) / duree, 1);
+                const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // accélère puis freine
+                camera.position.lerpVectors(departPos, arriveePos, e);
+                controls.target.lerpVectors(departCible, arriveeCible, e);
+                if (t === 1) {
+                    resolve();
+                    return false;
+                }
+                return true;
+            });
+        });
+    }
+
+    // Vue d'ensemble du domaine (celle du départ).
+    const vueEnsemble = {
+        position: camera.position.toArray(),
+        cible: controls.target.toArray()
+    };
+
+    // --- Points interactifs (un repère cliquable par étape) ---
+    const groupePoints = new THREE.Group();
+    groupePoints.name = 'points_etapes';
+    scene.add(groupePoints);
+
+    function texturePoint(numero, actif) {
+        const taille = 128;
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = taille;
+        const ctx = canvas.getContext('2d');
+        ctx.beginPath();
+        ctx.arc(taille / 2, taille / 2, taille / 2 - 8, 0, Math.PI * 2);
+        ctx.fillStyle = actif ? '#d3968c' : '#0a3323';   // glycine / vert nymphéa (charte)
+        ctx.fill();
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = '#f9f6ec';                      // ivoire
+        ctx.stroke();
+        ctx.fillStyle = actif ? '#0a3323' : '#f9f6ec';
+        ctx.font = '700 60px "Courier Prime", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(numero), taille / 2, taille / 2 + 4);
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        return texture;
+    }
+
+    // points : [{ id, numero, position: [x, y, z] }]
+    function ajouterPoints(points) {
+        groupePoints.clear();
+        points.forEach((point) => {
+            const materiau = new THREE.SpriteMaterial({
+                map: texturePoint(point.numero, false),
+                depthTest: false,        // toujours visible, même derrière un mur
+                sizeAttenuation: false   // même taille à l'écran, de près comme de loin
+            });
+            const sprite = new THREE.Sprite(materiau);
+            sprite.position.set(point.position[0], point.position[1] + 1.2, point.position[2]);
+            sprite.scale.set(0.045, 0.045, 1);
+            sprite.renderOrder = 10;
+            sprite.userData = { id: point.id, numero: point.numero };
+            groupePoints.add(sprite);
+        });
+        demanderRendu();
+    }
+
+    function surlignerPoint(id) {
+        groupePoints.children.forEach((sprite) => {
+            const actif = sprite.userData.id === id;
+            sprite.material.map.dispose();
+            sprite.material.map = texturePoint(sprite.userData.numero, actif);
+            sprite.scale.setScalar(actif ? 0.06 : 0.045);
+            // Le point de l'étape où l'on se trouve est masqué (on est dessus).
+            sprite.visible = !actif;
+        });
+        demanderRendu();
+    }
+
+    // Clic (ou toucher) sur un point : on prévient la page.
+    const rayon3d = new THREE.Raycaster();
+    const souris = new THREE.Vector2();
+    let departClic = null;
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+        departClic = { x: e.clientX, y: e.clientY };
+    });
+    renderer.domElement.addEventListener('pointerup', (e) => {
+        // Si la souris a bougé, c'était une rotation de caméra, pas un clic.
+        if (!departClic || Math.hypot(e.clientX - departClic.x, e.clientY - departClic.y) > 6) return;
+        const rect = renderer.domElement.getBoundingClientRect();
+        souris.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        souris.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        rayon3d.setFromCamera(souris, camera);
+        const touche = rayon3d.intersectObjects(groupePoints.children.filter((s) => s.visible))[0];
+        if (touche && options.surClicPoint) options.surClicPoint(touche.object.userData.id);
+    });
+
+    // Curseur « main » au survol d'un point.
+    renderer.domElement.addEventListener('pointermove', (e) => {
+        const rect = renderer.domElement.getBoundingClientRect();
+        souris.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        souris.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        rayon3d.setFromCamera(souris, camera);
+        const survol = rayon3d.intersectObjects(groupePoints.children.filter((s) => s.visible)).length > 0;
+        renderer.domElement.style.cursor = survol ? 'pointer' : '';
+    });
+
+    return {
+        scene, camera, renderer, controls, modeles, demanderRendu,
+        deplacerCamera, vueEnsemble, ajouterPoints, surlignerPoint
+    };
 }
