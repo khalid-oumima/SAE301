@@ -1,0 +1,56 @@
+[
+  {
+    "annee": "1872",
+    "titre": "Impression, soleil levant",
+    "texte": "Au Havre, Monet peint le port dans la brume du matin, par petites touches rapides. Exposé en 1874, le tableau fait rire un critique qui parle des « impressionnistes » : le nom du mouvement est trouvé.",
+    "image": "assets/img/oeuvres/impression-soleil-levant-1872.webp",
+    "alt": "Un soleil rouge se reflète dans l'eau grise du port du Havre, où passent des barques",
+    "credit": "Claude Monet, Impression, soleil levant (détail), 1872, musée Marmottan Monet, Paris",
+    "etape": null
+  },
+  {
+    "annee": "1883",
+    "titre": "Installation à Giverny",
+    "texte": "Monet loue une longue maison rose aux volets verts, « le Pressoir », entre Paris et la Normandie. Il y vit avec ses enfants, Alice Hoschedé et les siens. Il y restera plus de quarante ans.",
+    "image": "assets/img/oeuvres/maison-jardin-roses-1922.webp",
+    "alt": "La maison de Monet presque cachée par les rosiers, en touches rouges, roses et vertes",
+    "credit": "Claude Monet, La Maison de l'artiste vue du jardin aux roses, 1922-1924, musée Marmottan Monet, Paris",
+    "etape": 1
+  },
+  {
+    "annee": "1890",
+    "titre": "La maison, le Clos normand et les séries",
+    "texte": "Devenu reconnu, Monet achète la maison et transforme le verger en Clos normand, un jardin de fleurs organisé comme une palette. Il peint aussi ses séries : le même sujet, les Meules ou les Peupliers, à toutes les heures et en toutes saisons.",
+    "image": "assets/img/lieux/clos-normand.webp",
+    "alt": "Des iris violets bordent une allée du jardin, sous de jeunes arbres",
+    "credit": "Claude Monet, Le Jardin de l'artiste à Giverny, 1900, musée d'Orsay, Paris",
+    "etape": 5
+  },
+  {
+    "annee": "1893",
+    "titre": "Le jardin d'eau",
+    "texte": "Il achète un terrain de l'autre côté de la route, fait détourner un bras de rivière et creuse un étang. Il y installe un pont « à la japonaise » et des nymphéas, qui deviennent le sujet de sa vie.",
+    "image": "assets/img/oeuvres/pont-japonais-1899.webp",
+    "alt": "Le pont japonais vert enjambe l'étang couvert de nymphéas",
+    "credit": "Claude Monet, Le Bassin aux nymphéas, 1899",
+    "etape": 7
+  },
+  {
+    "annee": "1918",
+    "titre": "Les Grandes Décorations",
+    "texte": "Malgré la cataracte qui trouble ses couleurs, Monet peint d'immenses toiles de nymphéas. Au lendemain de l'armistice, il les offre à l'État ; on peut les voir aujourd'hui au musée de l'Orangerie, à Paris.",
+    "image": "assets/img/oeuvres/bassin-nympheas-1917.webp",
+    "alt": "Reflets des arbres dans l'étang, entre des îlots de nymphéas bleus et jaunes",
+    "credit": "Claude Monet, Le Bassin aux nymphéas, vers 1917",
+    "etape": 8
+  },
+  {
+    "annee": "1926",
+    "titre": "Mort à Giverny",
+    "texte": "Claude Monet meurt le 5 décembre 1926 dans sa maison, à 86 ans. Il est enterré dans le petit cimetière de l'église Sainte-Radegonde, tout près de son jardin. 2026 marque le centenaire de sa mort.",
+    "image": "assets/img/oeuvres/saule-pleureur.webp",
+    "alt": "Un saule pleureur aux longues branches vertes et dorées",
+    "credit": "Claude Monet, Saule pleureur, 1918",
+    "etape": 9
+  }
+]
