@@ -1,0 +1,51 @@
+
+[
+  {
+    "id": 1,
+    "lieu_id": 1,
+    "etape_id": 1,
+    "question": "En quelle année Claude Monet s'est-il installé à Giverny ?",
+    "type": "qcm",
+    "niveau": "debutant",
+    "options": [
+      "1872",
+      "1883",
+      "1890",
+      "1926"
+    ],
+    "bonne_reponse": "1883",
+    "explication": "Claude Monet s'est installé à Giverny en 1883."
+  },
+  {
+    "id": 2,
+    "lieu_id": 3,
+    "etape_id": 8,
+    "question": "Quel élément du jardin d'eau a inspiré la série des Nymphéas ?",
+    "type": "qcm",
+    "niveau": "debutant",
+    "options": [
+      "Le pont japonais",
+      "L'étang et ses nénuphars",
+      "La maison rose",
+      "Les capucines"
+    ],
+    "bonne_reponse": "L'étang et ses nénuphars",
+    "explication": "Monet a peint de nombreuses œuvres inspirées par son étang et ses nymphéas."
+  },
+  {
+    "id": 3,
+    "lieu_id": 3,
+    "etape_id": 7,
+    "question": "Quelle influence artistique retrouve-t-on dans le jardin d'eau ?",
+    "type": "qcm",
+    "niveau": "expert",
+    "options": [
+      "L'art italien",
+      "L'art japonais",
+      "L'art espagnol",
+      "L'art gothique"
+    ],
+    "bonne_reponse": "L'art japonais",
+    "explication": "Le pont japonais et l'aménagement du jardin témoignent de l'influence japonaise sur Monet."
+  }
+]

@@ -1,0 +1,93 @@
+
+[
+  {
+    "id": 1,
+    "lieu_id": 1,
+    "name": "Le salon-atelier",
+    "description": "Découvrez le premier atelier de Claude Monet.",
+    "ordre": 1,
+    "position_x": 0,
+    "position_y": 0,
+    "position_z": 5
+  },
+  {
+    "id": 2,
+    "lieu_id": 1,
+    "name": "La salle à manger jaune",
+    "description": "Une pièce décorée de jaune avec une collection d'estampes japonaises.",
+    "ordre": 2,
+    "position_x": 4,
+    "position_y": 0,
+    "position_z": 3
+  },
+  {
+    "id": 3,
+    "lieu_id": 1,
+    "name": "La cuisine bleue",
+    "description": "Découvrez la cuisine aux carreaux de faïence bleus.",
+    "ordre": 3,
+    "position_x": 7,
+    "position_y": 0,
+    "position_z": 2
+  },
+  {
+    "id": 4,
+    "lieu_id": 2,
+    "name": "La grande allée",
+    "description": "Promenez-vous sous les arceaux de rosiers.",
+    "ordre": 1,
+    "position_x": 0,
+    "position_y": 0,
+    "position_z": 0
+  },
+  {
+    "id": 5,
+    "lieu_id": 2,
+    "name": "Les parcelles de fleurs",
+    "description": "Observez les différentes variétés de fleurs du jardin.",
+    "ordre": 2,
+    "position_x": 5,
+    "position_y": 0,
+    "position_z": 4
+  },
+  {
+    "id": 6,
+    "lieu_id": 2,
+    "name": "Les capucines",
+    "description": "Découvrez les capucines qui colorent les allées du jardin.",
+    "ordre": 3,
+    "position_x": 8,
+    "position_y": 0,
+    "position_z": 5
+  },
+  {
+    "id": 7,
+    "lieu_id": 3,
+    "name": "Le pont japonais",
+    "description": "Découvrez le célèbre pont vert couvert de glycines.",
+    "ordre": 1,
+    "position_x": 0,
+    "position_y": 0,
+    "position_z": 3
+  },
+  {
+    "id": 8,
+    "lieu_id": 3,
+    "name": "L'étang des Nymphéas",
+    "description": "Observez les nénuphars et les reflets sur l'eau.",
+    "ordre": 2,
+    "position_x": 4,
+    "position_y": 0,
+    "position_z": 6
+  },
+  {
+    "id": 9,
+    "lieu_id": 3,
+    "name": "Les saules pleureurs",
+    "description": "Découvrez les arbres qui entourent l'étang.",
+    "ordre": 3,
+    "position_x": 8,
+    "position_y": 0,
+    "position_z": 2
+  }
+]

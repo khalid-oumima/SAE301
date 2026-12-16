@@ -15,7 +15,7 @@
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500&family=Courier+Prime:wght@400;700&display=swap">
 
-    <!-- Icônes du site (logo version A) -->
+    <!-- Icônes du site -->
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="assets/img/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -27,10 +27,7 @@
 <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-    <!-- ===================== EN-TÊTE (identique sur toutes les pages) =====================
-       Sur les autres pages : <header class="site-header plein">
-       et aria-current="page" sur le lien de la page en cours. -->
-    <header class="site-header">
+    <header class="site-header plein">
         <a class="logo" href="index.html">
             <img class="logo-symbole" src="assets/img/logo/logo-symbole-clair.svg" alt="" width="30" height="40">
             <span class="logo-texte">Giverny <span class="logo-baseline">le jardin-tableau</span></span>
@@ -71,35 +68,43 @@
         </section>
 
         <!-- V7 : fiche de l'œuvre (panneau latéral) -->
-        <aside class="fiche-oeuvre" id="fiche-oeuvre" aria-labelledby="fiche-titre" hidden>
+        <div class="fiche-voile" hidden></div>
+        <aside class="fiche-oeuvre" id="fiche-oeuvre" role="dialog" aria-modal="true" aria-labelledby="fiche-titre"
+            hidden>
             <button class="fiche-fermer" type="button" aria-label="Fermer la fiche">×</button>
-            <h2 id="fiche-titre" data-champ="titre"></h2>
+            <p class="fiche-etape" data-champ="etape"></p>
+            <h2 id="fiche-titre" data-champ="title"></h2>
 
-            <div role="tablist" aria-label="Contenu de l'étape">
+            <div class="fiche-onglets" role="tablist" aria-label="Contenu de l'étape">
                 <button role="tab" id="onglet-oeuvre" aria-controls="panneau-oeuvre"
                     aria-selected="true">L'œuvre</button>
-                <button role="tab" id="onglet-comparer" aria-controls="panneau-comparer" aria-selected="false">Le lieu ⇄
-                    le tableau</button>
-                <button role="tab" id="onglet-regards" aria-controls="panneau-regards"
-                    aria-selected="false">Regards</button>
+                <button role="tab" id="onglet-comparer" aria-controls="panneau-comparer" aria-selected="false"
+                    tabindex="-1">Le lieu ⇄ le tableau</button>
+                <button role="tab" id="onglet-regards" aria-controls="panneau-regards" aria-selected="false"
+                    tabindex="-1">Regards</button>
             </div>
 
             <section role="tabpanel" id="panneau-oeuvre" aria-labelledby="onglet-oeuvre">
                 <figure>
-                    <img data-champ="image" src="" alt="">
-                    <figcaption><span data-champ="annee"></span> · <span data-champ="credit"></span></figcaption>
+                    <img data-champ="image_url" src="" alt="">
+                    <figcaption><span data-champ="artist"></span>, <span data-champ="year_created"></span></figcaption>
                 </figure>
-                <p data-champ="texte_debutant"></p>
-                <p data-champ="texte_expert" hidden></p>
+                <p data-champ="description"></p>
             </section>
 
             <section role="tabpanel" id="panneau-comparer" aria-labelledby="onglet-comparer" hidden>
-                <div class="comparateur" data-comparateur></div>
+                <div class="comparateur" data-comparateur>
+                    <img class="comparateur-lieu" src="" alt="">
+                    <img class="comparateur-tableau" src="" alt="">
+                    <input class="comparateur-curseur" type="range" min="0" max="100" value="50"
+                        aria-label="Glisser pour passer du lieu au tableau">
+                </div>
             </section>
 
             <section role="tabpanel" id="panneau-regards" aria-labelledby="onglet-regards" hidden>
-                <div data-liste="contributions"></div>
-                <a class="btn btn-outline-dark" href="contributions.html">Contribuer</a>
+                <div class="liste-regards" data-liste="regards"></div>
+                <p class="regards-vide" hidden>Aucun regard pour l'instant. Soyez le premier !</p>
+                <a class="btn btn-ivoire fiche-contribuer" href="contributions.html">Ajouter mon regard</a>
             </section>
         </aside>
 
@@ -108,13 +113,20 @@
     <!-- Moules remplis par le JS -->
     <template id="tpl-zone-lieu">
         <button class="zone-lieu" type="button" data-champ="id">
-            <span data-champ="nom"></span>
+            <span data-champ="name"></span>
             (<span data-champ="nb_etapes"></span> étapes)
         </button>
     </template>
 
     <template id="tpl-etape-2d">
-        <li><button type="button" data-champ="id"><span data-champ="titre"></span></button></li>
+        <li><button type="button" data-champ="id"><span data-champ="name"></span></button></li>
+    </template>
+
+    <template id="tpl-regard">
+        <article class="carte-regard">
+            <h3 data-champ="title"></h3>
+            <p data-champ="content"></p>
+        </article>
     </template>
 
     <footer class="site-footer">
@@ -134,7 +146,7 @@
                     <ul>
                         <li><a href="quiz.html">Commencer</a></li>
                         <li><a href="parcours.html">Les parcours</a></li>
-                        <li><a href="plan.html">Plan du domaine</a></li>
+                        <li><a href="plan.html" aria-current="page">Plan du domaine</a></li>
                     </ul>
                 </nav>
                 <nav aria-labelledby="pied-decouvrir">
@@ -160,7 +172,9 @@
         </div>
     </footer>
 
-    <script src="assets/js/main.js" defer></script>
+    <script type="module" src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/comparateur.js"></script>
+    <script type="module" src="assets/js/fiche.js"></script>
 </body>
 
 </html>
