@@ -1009,6 +1009,7 @@ body.fiche-ouverte {
     margin-inline: -20px;
   }
 }
+
 /* === Contributions · Antoine === */
 .conteneur-etroit {
   max-width: 720px;
@@ -1160,12 +1161,12 @@ body.fiche-ouverte {
   cursor: pointer;
 }
 
-.pastilles input:checked + label {
+.pastilles input:checked+label {
   background: var(--vert);
   color: var(--ivoire);
 }
 
-.pastilles input:focus-visible + label {
+.pastilles input:focus-visible+label {
   outline: 2px solid var(--bleu);
   outline-offset: 3px;
 }
@@ -1451,6 +1452,7 @@ body.fiche-ouverte {
 }
 
 @media (max-width: 900px) {
+
   .monet-intro-grille,
   .frise-panneau {
     grid-template-columns: 1fr;
@@ -1500,5 +1502,141 @@ body.fiche-ouverte {
 
   .frise-texte .btn {
     width: 100%;
+  }
+}
+
+/* ===== Plans 2D · Mélanie ===== */
+.plan-grille {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.plan-svg {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+}
+
+.zone-lieu rect {
+  fill: var(--mousse);
+  stroke: var(--vert);
+  stroke-width: 2;
+  transition: fill .2s;
+}
+
+.zone-lieu ellipse {
+  fill: var(--bleu);
+  pointer-events: none;
+}
+
+.zone-lieu text,
+.plan-route text {
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.zone-lieu text {
+  font: 600 20px var(--f-titre);
+  fill: var(--ivoire);
+}
+
+.zone-lieu:hover rect,
+.zone-lieu:focus-visible rect,
+.zone-lieu.est-choisi rect {
+  fill: var(--rose);
+}
+
+.zone-lieu:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 4px;
+}
+
+.zone-lieu .zone-coche {
+  display: none;
+  font: 12px var(--f-mono);
+}
+
+.zone-lieu.est-visite .zone-coche {
+  display: inline;
+}
+
+.plan-route rect {
+  fill: rgb(10 51 35 / .12);
+}
+
+.plan-route text {
+  font: 13px var(--f-mono);
+  fill: var(--vert);
+}
+
+.apercu-lieu {
+  padding: 24px;
+  background: var(--vert);
+  color: var(--ivoire);
+}
+
+.apercu-lieu h2 {
+  margin: 0 0 8px;
+  font: 500 28px/1.2 var(--f-titre);
+}
+
+.apercu-lieu p {
+  margin: 0 0 8px;
+  font: 15px/1.6 var(--f-texte);
+}
+
+.apercu-nb {
+  font: 13px var(--f-mono) !important;
+  color: var(--rose);
+}
+
+.liste-etapes {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape2d;
+}
+
+.etape-2d {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 20px;
+  border: 1px solid var(--vert);
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: 500 20px var(--f-titre);
+  text-align: left;
+  cursor: pointer;
+  counter-increment: etape2d;
+}
+
+.etape-2d::before {
+  content: counter(etape2d);
+  font: 24px var(--f-main);
+  color: var(--rose);
+}
+
+.etape-2d:hover,
+.etape-2d:focus-visible {
+  background: var(--vert);
+  color: var(--ivoire);
+}
+
+.etape-vue {
+  margin-left: auto;
+  font: 12px var(--f-mono);
+}
+
+@media (min-width: 900px) {
+  .plan-grille {
+    grid-template-columns: 3fr 2fr;
   }
 }
