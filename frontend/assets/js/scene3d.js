@@ -1,6 +1,7 @@
 // Scène 3D de Giverny (Joris) : Three.js + modèles GLB exportés de Blender.
 // Carte Trello #79 « Modèles Blender en GLB + première scène Three.js ».
 // Carte Trello #84 : points interactifs des étapes et déplacements de caméra.
+// Carte Trello #92 : saisons (couleurs des végétaux, ciel et lumière).
 //
 // Utilisation :
 //   import { creerScene } from './scene3d.js';
@@ -63,6 +64,9 @@ export async function creerScene(conteneur, options = {}) {
 
     const ciel = new THREE.HemisphereLight(0xdfeeff, 0x6b7f4a, 1.4);
     scene.add(ciel);
+    // Lumière douce partout : sans elle, l'intérieur de la maison est trop sombre.
+    const ambiante = new THREE.AmbientLight(0xffffff, 0.45);
+    scene.add(ambiante);
 
     // Soleil venant du sud-ouest, avec ombres portées.
     const soleil = new THREE.DirectionalLight(0xfff1dc, 2.2);
@@ -156,6 +160,37 @@ export async function creerScene(conteneur, options = {}) {
     }
     new ResizeObserver(redimensionner).observe(conteneur);
     redimensionner();
+
+    // --- Saisons ---
+    // On range les matériaux par nom (un même nom peut exister dans plusieurs GLB)
+    // et on garde leur couleur d'origine pour pouvoir revenir en arrière.
+    const materiauxParNom = {};
+    scene.traverse((objet) => {
+        if (!objet.isMesh) return;
+        const m = objet.material;
+        if (!m.userData.couleurBase) m.userData.couleurBase = m.color.getHex();
+        (materiauxParNom[m.name] ??= new Set()).add(m);
+    });
+
+    // donnees = contenu de assets/3d/saisons.json ; nom = 'printemps' | 'ete' | 'automne' | 'hiver'
+    function appliquerSaison(donnees, nom) {
+        const couleurs = donnees.materiaux || {};
+        Object.entries(materiauxParNom).forEach(([nomMat, materiaux]) => {
+            const couleur = couleurs[nomMat]?.[nom];
+            materiaux.forEach((m) => m.color.set(couleur || m.userData.couleurBase));
+        });
+        const a = donnees.ambiance?.[nom];
+        if (a) {
+            scene.background.set(a.ciel);
+            scene.fog.color.set(a.ciel);
+            soleil.color.set(a.soleil);
+            soleil.intensity = a.intensite_soleil;
+            soleil.position.y = a.hauteur_soleil; // soleil plus bas en hiver : ombres plus longues
+            ciel.color.set(a.ciel_lumiere);
+            ciel.groundColor.set(a.sol_lumiere);
+        }
+        demanderRendu();
+    }
 
     // --- Déplacer la caméra vers un point de vue (vol en douceur) ---
     const reduireAnimations = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -286,6 +321,6 @@ export async function creerScene(conteneur, options = {}) {
 
     return {
         scene, camera, renderer, controls, modeles, demanderRendu,
-        deplacerCamera, vueEnsemble, ajouterPoints, surlignerPoint
+        deplacerCamera, vueEnsemble, ajouterPoints, surlignerPoint, appliquerSaison
     };
 }

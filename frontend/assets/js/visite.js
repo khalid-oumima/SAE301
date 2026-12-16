@@ -1,6 +1,7 @@
 // Page visite.html (Joris)
 // Carte #79 : lancement de la scène 3D.
 // Carte #84 : V5 chargement narratif + V6 visite 3D (points interactifs, navigation entre étapes).
+// Carte #92 : choix de la saison (printemps, été, automne, hiver).
 //
 // Données lues : data/etapes.json, data/parcours.json, data/oeuvres.json (Khalid),
 // assets/3d/positions_etapes.json (point de vue 3D de chaque étape), assets/3d/recit.json (récit V5).
@@ -20,6 +21,7 @@ const listeEtapes = document.querySelector('[data-liste="etapes"]');
 const btnPrecedente = document.querySelector('#etape-precedente');
 const btnSuivante = document.querySelector('#etape-suivante');
 const btnEnsemble = document.querySelector('#vue-ensemble');
+const groupeSaisons = document.querySelector('#saisons');
 
 const reduireAnimations = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -127,7 +129,8 @@ async function demarrer() {
                 lireJSON('data/etapes.json'),
                 lireJSON('data/parcours.json'),
                 lireJSON('data/oeuvres.json'),
-                lireJSON('assets/3d/positions_etapes.json')
+                lireJSON('assets/3d/positions_etapes.json'),
+                lireJSON('assets/3d/saisons.json')
             ])
         ]);
     } catch (erreur) {
@@ -138,7 +141,7 @@ async function demarrer() {
     afficherProgression(100);
     window.visite3d = visite; // pour tester depuis la console
 
-    const [toutesEtapes, parcours, oeuvres, positions] = donnees;
+    const [toutesEtapes, parcours, oeuvres, positions, saisons] = donnees;
 
     // On ne garde que les étapes qui ont un point de vue dans la 3D.
     const etapes = etapesDuParcours(toutesEtapes, parcours).filter((e) => positions[e.id]);
@@ -219,6 +222,32 @@ async function demarrer() {
     });
 
     mettreAJourBarre();
+
+    // ---------- Saisons (carte #92) ----------
+    // Boutons créés depuis saisons.json ; la saison choisie est gardée pendant la visite.
+    function choisirSaison(nom) {
+        if (!saisons.ambiance?.[nom]) nom = 'ete';
+        visite.appliquerSaison(saisons, nom);
+        sessionStorage.setItem('saison', nom);
+        groupeSaisons?.querySelectorAll('button').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b.dataset.saison === nom));
+        });
+        document.dispatchEvent(new CustomEvent('visite:saison', { detail: { saison: nom } }));
+    }
+
+    if (groupeSaisons) {
+        groupeSaisons.replaceChildren(...saisons.ordre.map((nom) => {
+            const bouton = document.createElement('button');
+            bouton.type = 'button';
+            bouton.className = 'btn-saison';
+            bouton.dataset.saison = nom;
+            bouton.textContent = saisons.noms[nom];
+            bouton.setAttribute('aria-pressed', 'false');
+            bouton.addEventListener('click', () => choisirSaison(nom));
+            return bouton;
+        }));
+    }
+    choisirSaison(sessionStorage.getItem('saison') || 'ete');
 
     // Fin du chargement : le visiteur entre quand il a fini de lire.
     function entrer() {
