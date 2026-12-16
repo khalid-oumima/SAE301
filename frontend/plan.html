@@ -5,8 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Plan du domaine · Giverny, le jardin-tableau</title>
-    <meta name="description"
-        content="Plan cliquable du domaine de Monet : visitez la maison et les jardins en 2D, sans 3D.">
+    <meta name="description" content="Plan cliquable du domaine de Monet : visitez la maison et les jardins en 2D, sans 3D.">
     <meta name="robots" content="noindex, nofollow">
 
     <!-- Polices de la charte (Google Fonts) -->
@@ -49,39 +48,68 @@
 
     <main id="contenu">
 
-        <!-- V4 : choix du lieu -->
+        <!-- V4 : choix du lieu (plan du domaine) -->
         <section class="section" aria-labelledby="titre-plan">
             <div class="conteneur">
                 <h1 id="titre-plan">Plan du domaine</h1>
-                <p>Choisissez un lieu pour découvrir ses étapes.</p>
-                <div class="plan" data-liste="lieux"></div>
+                <p>Choisissez un lieu pour découvrir ses étapes. Comme sur place, un passage souterrain relie le jardin de
+                    fleurs au jardin d'eau.</p>
+
+                <div class="plan-grille">
+                    <svg class="plan-svg" viewBox="0 0 600 470" role="group" aria-label="Plan du domaine de Claude Monet">
+                        <a class="zone-lieu" href="#etapes" data-lieu="1">
+                            <rect x="200" y="20" width="200" height="64" rx="6" />
+                            <text x="300" y="52">La maison</text>
+                            <text class="zone-coche" x="300" y="72">✓ visité</text>
+                        </a>
+                        <a class="zone-lieu" href="#etapes" data-lieu="2">
+                            <rect x="60" y="100" width="480" height="150" rx="10" />
+                            <text x="300" y="178">Le Clos normand</text>
+                            <text class="zone-coche" x="300" y="202">✓ visité</text>
+                        </a>
+                        <g class="plan-route" aria-hidden="true">
+                            <rect x="0" y="268" width="600" height="40" />
+                            <text x="300" y="293">Route · passage souterrain</text>
+                        </g>
+                        <a class="zone-lieu" href="#etapes" data-lieu="3">
+                            <rect x="60" y="326" width="480" height="130" rx="10" />
+                            <ellipse cx="300" cy="391" rx="160" ry="40" />
+                            <text x="300" y="396">Le jardin d'eau</text>
+                            <text class="zone-coche" x="300" y="446">✓ visité</text>
+                        </a>
+                    </svg>
+
+                    <div class="apercu-lieu" aria-live="polite" hidden>
+                        <h2 data-champ="name"></h2>
+                        <p data-champ="description"></p>
+                        <p class="apercu-nb"><span data-champ="nb_etapes"></span> étapes</p>
+                    </div>
+                </div>
+
                 <p><a href="visite.html">Passer en visite 3D</a></p>
             </div>
         </section>
 
-        <!-- V12 : étapes du lieu choisi (mode 2D) -->
-        <section class="section" aria-labelledby="titre-etapes">
+        <!-- V12 : visite en mode 2D (étapes du lieu choisi) -->
+        <section class="section" id="etapes" aria-labelledby="titre-etapes" hidden>
             <div class="conteneur">
-                <h2 id="titre-etapes">Les étapes</h2>
+                <h2 id="titre-etapes" tabindex="-1">Les étapes</h2>
                 <ol class="liste-etapes" data-liste="etapes"></ol>
+                <a class="btn btn-outline-dark lien-3d" href="visite.html">Passer en 3D</a>
             </div>
         </section>
 
         <!-- V7 : fiche de l'œuvre (panneau latéral) -->
         <div class="fiche-voile" hidden></div>
-        <aside class="fiche-oeuvre" id="fiche-oeuvre" role="dialog" aria-modal="true" aria-labelledby="fiche-titre"
-            hidden>
+        <aside class="fiche-oeuvre" id="fiche-oeuvre" role="dialog" aria-modal="true" aria-labelledby="fiche-titre" hidden>
             <button class="fiche-fermer" type="button" aria-label="Fermer la fiche">×</button>
             <p class="fiche-etape" data-champ="etape"></p>
             <h2 id="fiche-titre" data-champ="title"></h2>
 
             <div class="fiche-onglets" role="tablist" aria-label="Contenu de l'étape">
-                <button role="tab" id="onglet-oeuvre" aria-controls="panneau-oeuvre"
-                    aria-selected="true">L'œuvre</button>
-                <button role="tab" id="onglet-comparer" aria-controls="panneau-comparer" aria-selected="false"
-                    tabindex="-1">Le lieu ⇄ le tableau</button>
-                <button role="tab" id="onglet-regards" aria-controls="panneau-regards" aria-selected="false"
-                    tabindex="-1">Regards</button>
+                <button role="tab" id="onglet-oeuvre" aria-controls="panneau-oeuvre" aria-selected="true">L'œuvre</button>
+                <button role="tab" id="onglet-comparer" aria-controls="panneau-comparer" aria-selected="false" tabindex="-1">Le lieu ⇄ le tableau</button>
+                <button role="tab" id="onglet-regards" aria-controls="panneau-regards" aria-selected="false" tabindex="-1">Regards</button>
             </div>
 
             <section role="tabpanel" id="panneau-oeuvre" aria-labelledby="onglet-oeuvre">
@@ -111,15 +139,13 @@
     </main>
 
     <!-- Moules remplis par le JS -->
-    <template id="tpl-zone-lieu">
-        <button class="zone-lieu" type="button" data-champ="id">
-            <span data-champ="name"></span>
-            (<span data-champ="nb_etapes"></span> étapes)
-        </button>
-    </template>
-
     <template id="tpl-etape-2d">
-        <li><button type="button" data-champ="id"><span data-champ="name"></span></button></li>
+        <li>
+            <button class="etape-2d" type="button">
+                <span data-champ="name"></span>
+                <span class="etape-vue" hidden>✓ vue</span>
+            </button>
+        </li>
     </template>
 
     <template id="tpl-regard">
@@ -134,12 +160,10 @@
             <div class="colonnes">
                 <div>
                     <a class="logo logo-empile" href="index.html">
-                        <img class="logo-symbole" src="assets/img/logo/logo-symbole-clair.svg" alt="" width="30"
-                            height="40">
+                        <img class="logo-symbole" src="assets/img/logo/logo-symbole-clair.svg" alt="" width="30" height="40">
                         <span class="logo-texte">Giverny <span class="logo-baseline">le jardin-tableau</span></span>
                     </a>
-                    <p>Une visite virtuelle de la maison et des jardins de Claude Monet, pour le centenaire de sa mort
-                        (1926-2026).</p>
+                    <p>Une visite virtuelle de la maison et des jardins de Claude Monet, pour le centenaire de sa mort (1926-2026).</p>
                 </div>
                 <nav aria-labelledby="pied-visite">
                     <h2 id="pied-visite">La visite</h2>
@@ -167,14 +191,14 @@
                     </ul>
                 </nav>
             </div>
-            <p class="bas">Projet étudiant · SAÉ 301 · BUT MMI Le Puy-en-Velay · Œuvres de Claude Monet, domaine public
-            </p>
+            <p class="bas">Projet étudiant · SAÉ 301 · BUT MMI Le Puy-en-Velay · Œuvres de Claude Monet, domaine public</p>
         </div>
     </footer>
 
     <script type="module" src="assets/js/main.js"></script>
     <script type="module" src="assets/js/comparateur.js"></script>
     <script type="module" src="assets/js/fiche.js"></script>
+    <script type="module" src="assets/js/plan.js"></script>
 </body>
 
 </html>
