@@ -1,0 +1,120 @@
+{
+  "_note": "Position de la caméra (position) et point regardé (cible) pour chaque étape, en mètres, repère Three.js (Y vers le haut). Clé = id de l'étape dans etapes.json / table etape. Valeurs relevées dans le modèle Blender.",
+  "1": {
+    "poi": "atelier",
+    "position": [
+      -17.8,
+      2.45,
+      -61.0
+    ],
+    "cible": [
+      -24,
+      2.2,
+      -64.5
+    ]
+  },
+  "2": {
+    "poi": "salle_a_manger",
+    "position": [
+      2.2,
+      2.45,
+      -61.0
+    ],
+    "cible": [
+      8,
+      1.9,
+      -64.3
+    ]
+  },
+  "3": {
+    "poi": "cuisine",
+    "position": [
+      10.2,
+      2.45,
+      -61.0
+    ],
+    "cible": [
+      15,
+      2.1,
+      -65
+    ]
+  },
+  "4": {
+    "poi": "grande_allee",
+    "position": [
+      0,
+      1.65,
+      6.81
+    ],
+    "cible": [
+      0,
+      3.0,
+      -59.8
+    ]
+  },
+  "5": {
+    "poi": "clos_normand",
+    "position": [
+      -14.5,
+      1.65,
+      -20
+    ],
+    "cible": [
+      -8,
+      0.5,
+      -40
+    ]
+  },
+  "6": {
+    "poi": "capucines",
+    "position": [
+      0,
+      1.65,
+      -22
+    ],
+    "cible": [
+      0,
+      0.2,
+      -38
+    ]
+  },
+  "7": {
+    "poi": "pont_japonais",
+    "position": [
+      8.81,
+      1.65,
+      38.19
+    ],
+    "cible": [
+      -5.19,
+      1.6,
+      35.19
+    ]
+  },
+  "8": {
+    "poi": "nympheas",
+    "position": [
+      29.39,
+      1.65,
+      24.46
+    ],
+    "cible": [
+      39.75,
+      0,
+      39.2
+    ]
+  },
+  "9": {
+    "poi": "saules_bambous",
+    "position": [
+      -22,
+      1.65,
+      56
+    ],
+    "cible": [
+      -30,
+      3.5,
+      62
+    ]
+  }
+}
