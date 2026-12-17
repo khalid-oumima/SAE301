@@ -107,7 +107,22 @@ function afficherQuestion() {
 
     progression.max = questions.length;
     progression.value = questionActuelle + 1;
+    // Affichage des segments de progression
+    const segments = document.getElementById("quiz-segments");
 
+    segments.replaceChildren();
+
+    questions.forEach((_, index) => {
+    const segment = document.createElement("span");
+
+    segment.classList.add("quiz-segment");
+
+    if (index <= questionActuelle) {
+        segment.classList.add("actif");
+    }
+
+    segments.appendChild(segment);
+});
     reponses.innerHTML = "";
     explication.textContent = "";
 
@@ -213,7 +228,7 @@ function terminerQuiz() {
     sessionStorage.setItem("score", String(score));
     sessionStorage.setItem("totalQuestions", String(questions.length));
     sessionStorage.setItem("niveau", niveau);
-
+    localStorage.setItem("niveau", niveau);
     window.location.href = "parcours.html";
 }
 
@@ -237,7 +252,7 @@ passer.addEventListener("click", () => {
     sessionStorage.setItem("score", "0");
     sessionStorage.setItem("totalQuestions", String(questions.length));
     sessionStorage.setItem("niveau", "debutant");
-
+    localStorage.setItem("niveau", "debutant");
     window.location.href = "parcours.html";
 });
 
