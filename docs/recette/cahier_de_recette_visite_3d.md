@@ -15,7 +15,7 @@ Recette faite le 17/12/2026 sur la branche `feature/tests-recette` (base : `feat
 
 ## 2. Tests automatiques
 
-Lancement et détails : `tests/LISEZMOI.md`. Résultat du 17/12 : **32 tests : 31 réussis, 0 échec, 1 « à faire »** (images de `data/`, voir B2).
+Lancement et détails : `tests/LISEZMOI.md`. Résultat du 17/12 : **35 tests : 34 réussis, 0 échec, 1 « à faire »** (images de `data/`, voir B2).
 
 ### Tests des données (`donnees.test.mjs`)
 
@@ -31,6 +31,8 @@ Lancement et détails : `tests/LISEZMOI.md`. Résultat du 17/12 : **32 tests : 3
 | T-T1 | Les 4 GLB pèsent moins de 1 Mo (604 Ko). Three.js et Draco sont en local | Réussi |
 
 ### Tests dans le navigateur (`visite.test.mjs`)
+
+Depuis la mise à niveau, `visite.html` ouvre la visite version 2 (`visite3d/`, testée en T-F7). La première version, en 3D simple, reste dans `visite-legere.html`, et les tests T-F1 à T-T3 portent sur elle.
 
 | ID | Scénario | Résultat attendu | Résultat |
 |---|---|---|---|
@@ -50,6 +52,9 @@ Lancement et détails : `tests/LISEZMOI.md`. Résultat du 17/12 : **32 tests : 3
 | T-T3 | 2 s sans bouger | 2 images au plus sont dessinées (rendu à la demande) | Réussi |
 | T-T3 | Mobile 390 px | Pas de défilement horizontal | Réussi |
 | T-T3 | « Réduire les animations » activé | Le récit n'avance pas tout seul. La caméra saute sans voler | Réussi |
+| T-F7 | Parcours n° 3 choisi, puis `visite.html` | La visite 360° s'ouvre sur « Le jardin d'eau », avec 6 étapes dans le panneau | Réussi |
+| T-F7 | Lien du plan `visite.html?lieu=3` | La visite commence au jardin d'eau | Réussi |
+| T-F7 | Lien de la frise `visite.html?etape=7` | La visite s'ouvre sur le pont japonais | Réussi |
 
 ## 3. Recette manuelle
 
@@ -69,14 +74,14 @@ Lancement et détails : `tests/LISEZMOI.md`. Résultat du 17/12 : **32 tests : 3
 
 | ID | Anomalie | Responsable | Statut |
 |---|---|---|---|
-| B1 | La page de visite n'a pas encore de mise en forme : le bloc « La visite se prépare » reste au-dessus de la 3D, et les boutons de saison et d'époque ainsi que la page admin ne sont pas stylés | Joris (mise en page de la visite) + Antoine (CSS) | En cours : la visite passe en plein écran avec la mise à niveau version 2 |
+| B1 | La page de visite n'a pas encore de mise en forme : le bloc « La visite se prépare » reste au-dessus de la 3D, et les boutons de saison et d'époque ainsi que la page admin ne sont pas stylés | Joris (mise en page de la visite) + Antoine (CSS) | **Corrigé pour la visite** : elle passe en plein écran avec la version 2 (`visite3d/`). Reste le style de la page admin |
 | B2 | Les chemins d'images de `data/oeuvres.json` et `data/lieux.json` (`images/...jpg`) ne correspondent pas aux fichiers (`assets/img/.../*.webp`) : les images de la fiche ne s'affichent pas | Khalid (données) | Signalé. Le test T-D3 passera tout seul une fois corrigé |
 | B3 | Admin : le fichier téléchargé contenait une clé « nouvelle », qui n'est pas un id d'étape | Joris | **Corrigé**, vérifié par le test T-F6 |
 | B4 | La page de choix du parcours (`parcours.js`, Youness) n'est pas encore fusionnée : `idParcours` n'est jamais écrit, donc la visite montre toutes les étapes | Youness | Signalé. La visite marche déjà avec `idParcours` (T-F2) |
 | B5 | Il n'y a pas encore d'admin CRUD (`backend/index.php` est vide) : l'aperçu A4 est une page à part, qui donne un fichier JSON au lieu d'écrire en base | Khalid | Signalé. La page reprend les champs `position_x/y/z` de la table `etape` et émet `admin:etape-placee` pour s'y brancher |
-| B6 | Dans les modèles 3D, les arches du pont japonais font partie de l'objet « Eau_Cloture » : en 1893, toutes les clôtures du jardin d'eau sont donc cachées avec le pont | Joris (modèle 3D) | Limite connue. À séparer dans Blender lors de la mise à niveau version 2 |
-| B7 | Three.js est chargé dans sa version non minifiée (2,1 Mo) | Joris | À faire avec la mise à niveau version 2 : passer aux fichiers `.min.js` |
+| B6 | Dans les modèles 3D, les arches du pont japonais font partie de l'objet « Eau_Cloture » : en 1893, toutes les clôtures du jardin d'eau sont donc cachées avec le pont | Joris (modèle 3D) | Ne concerne plus que la version légère. La visite version 2 a son propre modèle 3D |
+| B7 | Three.js est chargé dans sa version non minifiée (2,1 Mo) | Joris | À faire : passer aux fichiers `.min.js` |
 
 ## 5. Conclusion
 
-Toutes les fonctionnalités de mes cartes (#79, #84 et #92) marchent, au clavier comme à la souris, sur ordinateur comme sur mobile, sans erreur JavaScript. La seule anomalie de ma partie dans le code (B3) est corrigée. B1, B6 et B7 seront traitées avec la mise à niveau version 2 de la visite. Les autres anomalies (B2, B4, B5) ont été transmises aux membres du groupe concernés.
+Toutes les fonctionnalités de mes cartes (#79, #84 et #92) marchent, au clavier comme à la souris, sur ordinateur comme sur mobile, sans erreur JavaScript. La seule anomalie de ma partie dans le code (B3) est corrigée. B1 est réglée pour la visite par la version 2. B7 reste à faire. Les autres anomalies (B2, B4, B5) ont été transmises aux membres du groupe concernés.

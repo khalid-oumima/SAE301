@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>La visite 3D · Giverny, le jardin-tableau</title>
+    <meta name="robots" content="noindex, nofollow">
+    <!-- Joris : la visite 3D (photos 360° + 3D libre réaliste) est dans visite3d/.
+         Cette page garde les liens du site (menu, plan, accueil, frise) et traduit leurs paramètres :
+         ?lieu=1|2|3 (id de lieux.json) et ?etape=1…9 (id de etapes.json). -->
+    <script>
+        (function () {
+            var q = new URLSearchParams(location.search);
+            // Mode 2D choisi sur la page parcours (Youness) : on va directement au plan.
+            try {
+                if (location.hash === '#mode2d' || sessionStorage.getItem('modeVisite') === '2d') {
+                    location.replace('plan.html');
+                    return;
+                }
+            } catch (e) { }
+            var lieux = { 1: 'maison', 2: 'clos', 3: 'eau' };
+            var etapes = {
+                1: 'atelier', 2: 'salle_a_manger', 3: 'salle_a_manger', 4: 'grande_allee', 5: 'jardin_artiste',
+                6: 'grande_allee', 7: 'pont_1899', 8: 'nympheas', 9: 'saule'
+            };
+            var vers = new URLSearchParams();
+            try {
+                if (lieux[q.get('lieu')]) localStorage.setItem('giverny.lieu', JSON.stringify(lieux[q.get('lieu')]));
+            } catch (e) { }
+            if (etapes[q.get('etape')]) vers.set('etape', etapes[q.get('etape')]);
+            var reste = vers.toString();
+            location.replace('visite3d/' + (reste ? '?' + reste : '') + location.hash);
+        })();
+    </script>
+</head>
+
+<body>
+    <p><a href="visite3d/">Ouvrir la visite 3D</a> · <a href="plan.html">Passer en mode 2D</a></p>
+</body>
+
+</html>

@@ -8,7 +8,7 @@ Le cahier de recette complet est dans `docs/recette/cahier_de_recette_visite_3d.
 | Fichier | Quoi | Besoin |
 |---|---|---|
 | `donnees.test.mjs` | Les JSON de `data/` et `assets/3d/` vont bien ensemble (étapes, parcours, œuvres, saisons, époques, poids des GLB). | Node.js seul |
-| `visite.test.mjs` | La visite dans un vrai navigateur : chargement, navigation, saisons, époques, fiche de l'œuvre, admin A4, accessibilité, mobile, éco-conception. | Node.js + Google Chrome |
+| `visite.test.mjs` | La visite dans un vrai navigateur : la version 2 (`visite3d/`, 360° et 3D libre) et la version légère (`visite-legere.html`, avec chargement, navigation, saisons, époques, fiche de l'œuvre, admin A4, accessibilité, mobile, éco-conception). | Node.js + Google Chrome |
 
 ## Lancer les tests
 
