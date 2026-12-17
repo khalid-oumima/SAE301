@@ -331,12 +331,29 @@ vec3 grade(vec3 c, vec3 m, vec2 uv) {
   return pow(max(c, 0.), vec3(2.2));
 }
 void main() {`;
+// Netteté : les points de vue intermédiaires (pv..) n'existent qu'en 2K, et la HD met un instant à arriver.
+// Pour ces images 2K, on renforce légèrement les contours (masque flou inversé sur 4 pixels voisins) : la photo paraît moins floue.
+const MAP_NETTE = `vec4 sampledDiffuseColor = texture2D(map, vMapUv);
+  if (uNet > 0.) {
+    vec3 autour = texture2D(map, vMapUv + vec2(uTexel.x, 0.)).rgb + texture2D(map, vMapUv - vec2(uTexel.x, 0.)).rgb
+                + texture2D(map, vMapUv + vec2(0., uTexel.y)).rgb + texture2D(map, vMapUv - vec2(0., uTexel.y)).rgb;
+    sampledDiffuseColor.rgb = max(sampledDiffuseColor.rgb + (sampledDiffuseColor.rgb - autour * .25) * uNet, 0.);
+  }
+  diffuseColor *= sampledDiffuseColor;`;
 for (const m of [sphMat, sph2Mat]) {
+  m.userData.net = {value: 0}; m.userData.texel = {value: new THREE.Vector2(1 / 2048, 1 / 1024)};
   m.onBeforeCompile = sh => {
     sh.uniforms.uGrade = GRADE; sh.uniforms.uVieux = VIEUX; sh.uniforms.uDedans = DEDANS;
-    sh.fragmentShader = sh.fragmentShader.replace('void main() {', GLSL_GRADE).replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb = grade(diffuseColor.rgb, texture2D(map, vMapUv, 3.5).rgb, vMapUv);');
+    sh.uniforms.uNet = m.userData.net; sh.uniforms.uTexel = m.userData.texel;
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform float uNet; uniform vec2 uTexel;\n' + GLSL_GRADE).replace('#include <map_fragment>', MAP_NETTE + '\n  diffuseColor.rgb = grade(diffuseColor.rgb, texture2D(map, vMapUv, 3.5).rgb, vMapUv);');
   };
   m.customProgramCacheKey = () => 'pano-saisons';
+}
+// pose une photo sur la sphère et règle la netteté selon sa taille (2K : contours renforcés, HD : rien)
+function poserPano(mat, t) {
+  mat.map = t; mat.needsUpdate = true;
+  const w = t?.image?.width || 2048, h = t?.image?.height || 1024;
+  mat.userData.net.value = w < 3000 ? .55 : 0; mat.userData.texel.value.set(1 / w, 1 / h);
 }
 sphere.rotation.y = sphere2.rotation.y = -Math.PI / 2; sphere2.renderOrder = 1; sphere2.visible = false; photoScene.add(sphere, sphere2);
 const texLoader = new THREE.TextureLoader(); const panoCache = new Map(); // LRU : on garde peu de panoramas en mémoire vidéo
@@ -515,21 +532,36 @@ let fondu360 = null;
 async function entrerPhoto(n, {depuis = null, instant = false} = {}) {
   if (!n) { sortirPhoto(false); return; }
   try {
-    const t = panoCache.get(n.id)?.t || await panoTex(n.id, false); // HD déjà chargée : pas de passage flou
+    // HD voulue ? Elle ne dépend plus de la qualité 3D : la vue 360° est légère à afficher, même quand la 3D libre a baissé
+    // la qualité automatiquement (avant, la HD n'était alors plus jamais chargée et la photo restait floue).
+    const veutHD = n.hd !== false && hdPossible();
+    let t = panoCache.get(n.id)?.t; // HD déjà en mémoire : affichée tout de suite
+    if (!t && veutHD) { // HD souvent déjà préchargée par le navigateur : on l'attend un court instant avant de montrer la 2K floue
+      const hdP = panoTex(n.id, true); hdP.catch(() => {});
+      t = await Promise.race([hdP, new Promise(r => setTimeout(r, 450))]).catch(() => null);
+    }
+    if (!t) t = await panoTex(n.id, false);
     const avait = photo && !photo.sortie && sphMat.map && !reduce && !instant;
     if (avait) { // l'ancien panorama glisse vers l'arrière en s'effaçant : impression d'avancer
-      sph2Mat.map = sphMat.map; sph2Mat.opacity = 1; sph2Mat.needsUpdate = true; sphere2.visible = true;
+      poserPano(sph2Mat, sphMat.map); sph2Mat.opacity = 1; sphere2.visible = true;
       const dir = depuis ? n.v.clone().sub(depuis).setY(0) : new THREE.Vector3(); const L = Math.min(dir.length(), 40); if (L > 0.01) dir.normalize();
       fondu360 = {t0: performance.now(), dir, L};
     }
-    sphMat.map = t; sphMat.needsUpdate = true; sphMat.opacity = 1;
+    poserPano(sphMat, t); sphMat.opacity = 1;
     photo = {noeud: n}; DEDANS.value = INTERIEURS.has(n.id) ? 1 : 0;
-    if (n.hd !== false && (qualiteCur() === 'haut' || (qualiteCur() === 'moyen' && !touch))) panoTex(n.id, true).then(hd => { if (photo && photo.noeud === n) { sphMat.map = hd; sphMat.needsUpdate = true; } }).catch(() => {});
-    const hdOk = qualiteCur() === 'haut' || (qualiteCur() === 'moyen' && !touch);
+    if (veutHD && t.image?.width < 3000) chargerHD(n);
+    const hdOk = hdPossible();
     voisins(n).slice(0, 4).forEach((m, i) => { const im = new Image(); im.src = `assets/panos/${m.id}${hdOk && i < 2 && m.hd !== false ? '' : '_2k'}.webp`; }); // préchargement (HD pour les 2 plus proches : moins de flou en arrivant)
     placerAnneaux();
   } catch (err) { console.warn(err); photo = null; for (const q of PAS) q.el.remove(); PAS = []; toast('Cette vue 360° n’a pas pu être chargée : affichage en 3D libre.'); }
   majVues();
+}
+// HD en photo 360° partout sauf sur téléphone ou en mode économie de données (mémoire et forfait)
+function hdPossible() { return !touch && !(navigator.connection && navigator.connection.saveData) || qualiteCur() === 'haut'; }
+// charge la HD du point de vue ; si elle échoue (réseau lent, délai dépassé), on réessaie une fois après 2 s
+function chargerHD(n, essai = 0) {
+  panoTex(n.id, true).then(hd => { if (photo && !photo.sortie && photo.noeud === n) poserPano(sphMat, hd); })
+    .catch(() => { if (essai < 1) setTimeout(() => { if (photo && photo.noeud === n) chargerHD(n, essai + 1); }, 2000); });
 }
 function sortirPhoto(anim = true) {
   sphere2.visible = false; fondu360 = null; for (const q of PAS) q.el.remove(); PAS = [];
