@@ -51,16 +51,18 @@ Lancement et détails : `tests/LISEZMOI.md`. Résultat du 17/12 : **32 tests : 3
 | T-T3 | Mobile 390 px | Pas de défilement horizontal | Réussi |
 | T-T3 | « Réduire les animations » activé | Le récit n'avance pas tout seul. La caméra saute sans voler | Réussi |
 
-## 3. Recette manuelle (à refaire à l'oral)
+## 3. Recette manuelle
+
+« Vu pendant le développement » veut dire que le scénario a été vérifié dans le navigateur au moment du codage. Joris doit le refaire lui-même avant l'oral.
 
 | ID | Scénario | Attendu | Résultat |
 |---|---|---|---|
 | M1 | Visite entière au **clavier seul** (Tab, Entrée, flèches, Échap) | Toutes les étapes, saisons, époques et la fiche sont accessibles | Réussi en partie automatiquement (T-F2, T-F4, T-T2) ; à refaire par Joris en entier |
-| M2 | Cliquer sur un **repère numéroté** dans la 3D | La caméra vole jusqu'à l'étape | Réussi |
+| M2 | Cliquer sur un **repère numéroté** dans la 3D | La caméra vole jusqu'à l'étape | Vu pendant le développement (carte #84) |
 | M3 | Glisser pour tourner, molette pour zoomer | La caméra ne passe pas sous le sol | À refaire par Joris |
-| M4 | Intérieur de la maison (étapes 1 à 3) | Les pièces sont éclairées et lisibles | Réussi |
-| M5 | Les 4 saisons à l'étape 5 (Clos normand) | Les couleurs des massifs, le ciel et la lumière changent | Réussi |
-| M6 | Admin : « Voir comme le visiteur » | La caméra va au point de vue saisi | Réussi |
+| M4 | Intérieur de la maison (étapes 1 à 3) | Les pièces sont éclairées et lisibles | Vu pendant le développement (carte #92) |
+| M5 | Les 4 saisons à l'étape 5 (Clos normand) | Les couleurs des massifs, le ciel et la lumière changent | Vu pendant le développement (carte #92) |
+| M6 | Admin : « Voir comme le visiteur » | La caméra va au point de vue saisi | À refaire par Joris |
 | M7 | Admin : « Copier le JSON » | Le JSON est dans le presse-papiers | À refaire par Joris (la copie demande une vraie page ouverte par un humain) |
 
 ## 4. Anomalies trouvées
