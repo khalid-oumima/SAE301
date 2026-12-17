@@ -94,10 +94,14 @@ html,body{height:100%;overflow:hidden;background:var(--vert)}
 @media(max-width:860px){
  .barre-haut{left:10px;right:10px;top:10px;gap:10px;padding:0 10px}.barre-haut .ou,.barre-haut .prog,.ob.lg{display:none}.barre-haut h1{font-size:19px}
  .panneau-etapes{left:10px;top:76px;width:auto;right:10px}.panneau-etapes:not(.ouvert-m) ol,.panneau-etapes:not(.ouvert-m) .code{display:none}
- .suivante{top:auto;bottom:78px;right:10px}.carte{width:110px;height:110px;right:10px;bottom:132px}
- .barre-bas{max-width:calc(100% - 20px);bottom:10px;border-radius:14px}.aide-bas{display:none}
+ /* la barre du bas prend toute la largeur ; le bouton, le mini-plan et le joystick se placent au-dessus */
+ .suivante{top:auto;bottom:106px;right:10px}.carte{width:110px;height:110px;right:10px;bottom:164px}.joy{bottom:106px}
+ .barre-bas{left:10px;right:10px;transform:none;max-width:none;bottom:10px;border-radius:14px}.barre-bas .sep{display:none}.barre-bas button{padding:0 8px}.aide-bas{display:none}
  .fiche{width:100%}.fiche .defil,.fiche .pied-f{padding-left:20px;padding-right:20px}
 }
+@media(max-width:540px){.suivante,.joy{bottom:148px}.carte{bottom:206px}}
+@media(max-width:350px){.barre-bas button{padding:0 4px}.joy{left:0}}
+@media(max-width:860px) and (max-height:500px){.carte{right:213px;bottom:106px}} /* téléphone à l'horizontale */
 </style>
 </head>
 <body>
