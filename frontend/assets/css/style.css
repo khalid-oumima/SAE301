@@ -2406,3 +2406,293 @@ body.fiche-ouverte {
         width: 100%;
     }
 }
+
+/* === V3 : résultat et personnalisation du parcours · Youness === */
+
+.page-parcours .parcours-conteneur {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 48px 40px;
+}
+
+.page-parcours .parcours-grille {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.page-parcours .parcours-principal {
+    min-width: 0;
+}
+
+.page-parcours .parcours-resultat {
+    margin-bottom: 32px;
+}
+
+.page-parcours .parcours-resultat h1 {
+    font-family: var(--f-titre);
+    font-size: clamp(32px, 4vw, 48px);
+    margin: 16px 0;
+}
+
+.page-parcours #resultat-niveau {
+    font-family: var(--f-main, "Homemade Apple", cursive);
+    font-weight: 400;
+}
+
+.page-parcours #resultat-score {
+    font-family: var(--f-mono);
+    font-size: 13px;
+}
+
+.page-parcours #resultat-description {
+    font-size: 15px;
+}
+
+/* Carte du parcours recommandé */
+
+.page-parcours #parcours-recommande {
+    padding: 0;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--vert);
+    color: var(--ivoire);
+}
+
+.page-parcours .parcours-carte-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+}
+
+.page-parcours .parcours-visuel {
+    position: relative;
+    min-height: 340px;
+    overflow: hidden;
+}
+
+.page-parcours .parcours-visuel img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+}
+
+.page-parcours .parcours-carte-contenu {
+    padding: 26px;
+    min-width: 0;
+}
+
+.page-parcours .parcours-suggestion {
+    font-family: var(--f-mono);
+    text-transform: uppercase;
+    color: var(--rose);
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin: 0 0 12px;
+}
+
+.page-parcours #parcours-recommande h3 {
+    font-size: 30px;
+    margin: 0 0 12px;
+    line-height: 1.2;
+}
+
+.page-parcours .parcours-infos {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.page-parcours .parcours-etapes {
+    list-style: none;
+    counter-reset: etapes;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.page-parcours .parcours-etapes li {
+    counter-increment: etapes;
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    padding: 7px 0;
+    font-size: 14px;
+}
+
+.page-parcours .parcours-etapes li::before {
+    content: counter(etapes, decimal-leading-zero);
+    font-family: var(--f-mono);
+    color: var(--rose);
+    font-size: 12px;
+}
+
+.page-parcours #parcours-recommande .choisir-parcours {
+    background: var(--rose);
+    color: var(--vert);
+    border: 0;
+    min-height: 44px;
+    font-size: 13px;
+    width: 100%;
+}
+
+/* Panneau de personnalisation */
+
+.page-parcours .parcours-filtres {
+    background: #fff;
+    border: 1px solid #dedfd5;
+    padding: 26px;
+    border-radius: 4px;
+}
+
+.page-parcours .parcours-filtres h2 {
+    font-family: var(--f-titre);
+    font-size: 28px;
+    line-height: 1.2;
+    margin: 0 0 26px;
+}
+
+.page-parcours .filtre-groupe {
+    margin-bottom: 24px;
+}
+
+.page-parcours .filtre-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.page-parcours .filtre-groupe:has(.filtre-options:not(:empty)) select {
+    display: none;
+}
+
+.page-parcours .filtre-option {
+    border: 1px solid #b9c3af;
+    border-radius: 24px;
+    background: transparent;
+    color: var(--vert);
+    font-family: var(--f-texte);
+    font-size: 12px;
+    min-height: 44px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.page-parcours .filtre-option[aria-pressed="true"] {
+    background: var(--vert);
+    border-color: var(--vert);
+    color: var(--ivoire);
+}
+
+.page-parcours .filtre-option:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+}
+
+.page-parcours .filtres-pied {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid #dedfd5;
+    padding-top: 16px;
+}
+
+.page-parcours #nombre-parcours {
+    font-size: 12px;
+}
+
+.page-parcours #reinitialiser-filtres {
+    background: transparent;
+    color: var(--vert);
+    border: 0;
+    text-decoration: underline;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+/* Modes de visite */
+
+.page-parcours .parcours-modes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.page-parcours .mode-carte {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #b9c3af;
+    background: #fff;
+    border-radius: 4px;
+}
+
+.page-parcours .mode-carte:has(input:checked) {
+    border-color: var(--vert);
+    background: #e4ead9;
+}
+
+.page-parcours .mode-carte strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.page-parcours .mode-carte small {
+    display: block;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Autres parcours */
+
+.page-parcours #liste-parcours {
+    display: grid;
+    gap: 12px;
+}
+
+.page-parcours .carte-parcours {
+    padding: 18px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+
+    .page-parcours .parcours-grille {
+        grid-template-columns: 1fr;
+    }
+
+    .page-parcours .parcours-filtres {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .page-parcours .parcours-conteneur {
+        padding: 24px 20px 40px;
+    }
+
+    .page-parcours .parcours-carte-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .page-parcours .parcours-visuel {
+        min-height: 200px;
+    }
+
+    .page-parcours .parcours-carte-contenu {
+        padding: 20px;
+    }
+
+    .page-parcours .parcours-modes {
+        grid-template-columns: 1fr;
+    }
+
+    .page-parcours .parcours-filtres {
+        padding: 20px;
+    }
+}
