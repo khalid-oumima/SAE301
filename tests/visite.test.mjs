@@ -231,3 +231,19 @@ describe('T-T3 · Éco-conception et mobile', () => {
         await page.close();
     });
 });
+
+describe('T-F6 · Correction trouvée pendant la recette', () => {
+    test('B3 : le fichier téléchargé ne contient pas l\'étape « nouvelle » (pas d\'id en base)', async () => {
+        const { page } = await ouvrir('admin-etape-3d.html');
+        await page.waitForFunction(() => window.admin3d, null, { timeout: ATTENTE_3D });
+        await page.selectOption('#choix-etape', 'nouvelle');
+        await page.waitForTimeout(2000);
+        const zone = await page.locator('#scene-3d canvas').boundingBox();
+        await page.mouse.click(zone.x + zone.width / 2, zone.y + zone.height * 0.6);
+        const [telechargement] = await Promise.all([page.waitForEvent('download'), page.click('#telecharger-json')]);
+        const contenu = JSON.parse(await new Response((await telechargement.createReadStream())).text());
+        assert.ok(!('nouvelle' in contenu));
+        assert.ok(contenu['7'], 'les autres étapes sont gardées');
+        await page.close();
+    });
+});

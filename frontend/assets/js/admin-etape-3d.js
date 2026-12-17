@@ -153,13 +153,17 @@ async function demarrer() {
 
     // Fichier complet, à remettre dans assets/3d/ (tant que l'API d'écriture n'existe pas).
     document.querySelector('#telecharger-json')?.addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(positions, null, 4) + '\n'], { type: 'application/json' });
+        // Une « nouvelle » étape n'a pas encore d'id dans la base : on ne la met pas dans le fichier.
+        const { nouvelle, ...fichier } = positions;
+        const blob = new Blob([JSON.stringify(fichier, null, 4) + '\n'], { type: 'application/json' });
         const lien = document.createElement('a');
         lien.href = URL.createObjectURL(blob);
         lien.download = 'positions_etapes.json';
         lien.click();
         URL.revokeObjectURL(lien.href);
-        informer('positions_etapes.json téléchargé : remplacez celui de assets/3d/.');
+        informer(nouvelle
+            ? 'positions_etapes.json téléchargé, sans la nouvelle étape : créez-la d\'abord dans l\'admin pour avoir son numéro, puis placez-la.'
+            : 'positions_etapes.json téléchargé : remplacez celui de assets/3d/.');
     });
 
     // Étape demandée dans l'adresse (ex. admin-etape-3d.html?etape=7), sinon la première.
