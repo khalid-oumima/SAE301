@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : mar. 15 déc. 2026 à 22:24
+-- Généré le : jeu. 17 déc. 2026 à 19:53
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.0.30
 
@@ -29,24 +29,18 @@ SET time_zone = "+00:00";
 
 CREATE TABLE `contribution` (
   `id` int(11) NOT NULL,
-  `user_id` int(11) NOT NULL,
+  `user_id` int(11) DEFAULT NULL,
   `lieu_id` int(11) NOT NULL,
   `etape_id` int(11) NOT NULL,
   `title` varchar(200) NOT NULL,
   `content` text NOT NULL,
   `type` varchar(50) DEFAULT NULL,
   `status` varchar(30) DEFAULT 'en_attente',
-  `created_at` datetime DEFAULT current_timestamp()
-) ;
-
---
--- Déchargement des données de la table `contribution`
---
-
-INSERT INTO `contribution` (`id`, `user_id`, `lieu_id`, `etape_id`, `title`, `content`, `type`, `status`, `created_at`) VALUES
-(1, 1, 3, 8, 'Mon observation des Nymphéas', 'Le bassin offre de magnifiques reflets.', 'commentaire', 'approuvee', '2026-12-15 22:22:12'),
-(2, 1, 2, 5, 'Information sur les fleurs', 'Les fleurs apportent de nombreuses couleurs au jardin.', 'information', 'en_attente', '2026-12-15 22:22:12'),
-(3, 1, 1, 2, 'Mon avis sur le salon', 'Une pièce intéressante pour découvrir la vie de Monet.', 'commentaire', 'en_attente', '2026-12-15 22:22:12');
+  `created_at` datetime DEFAULT current_timestamp(),
+  `pseudo` varchar(80) DEFAULT NULL,
+  `image_path` varchar(255) DEFAULT NULL,
+  `author_certified` tinyint(1) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -70,15 +64,15 @@ CREATE TABLE `etape` (
 --
 
 INSERT INTO `etape` (`id`, `lieu_id`, `name`, `description`, `ordre`, `position_x`, `position_y`, `position_z`) VALUES
-(1, 1, 'Entrée de la maison', 'Découvrez l\'entrée de la maison.', 1, 0, 0, 0),
-(2, 1, 'Salon', 'Explorez le salon de Claude Monet.', 2, 2, 0, 0),
-(3, 1, 'Cuisine', 'Découvrez la cuisine de la maison.', 3, 4, 0, 0),
-(4, 2, 'Allée principale', 'Promenez-vous dans le jardin fleuri.', 1, 0, 0, 0),
-(5, 2, 'Massifs de fleurs', 'Observez les différents massifs.', 2, 2, 0, 0),
-(6, 2, 'Arche végétale', 'Découvrez les arches couvertes de végétation.', 3, 4, 0, 0),
-(7, 3, 'Pont japonais', 'Découvrez le célèbre pont japonais.', 1, 0, 0, 0),
-(8, 3, 'Bassin aux nymphéas', 'Observez le bassin des nymphéas.', 2, 2, 0, 0),
-(9, 3, 'Bord du bassin', 'Admirez les plantes autour du bassin.', 3, 4, 0, 0);
+(1, 1, 'Le salon-atelier', 'Découvrez le premier atelier de Claude Monet.', 1, 0, 0, 5),
+(2, 1, 'La salle à manger jaune', 'Une pièce décorée de jaune avec une collection d\'estampes japonaises.', 2, 4, 0, 3),
+(3, 1, 'La cuisine bleue', 'Découvrez la cuisine aux carreaux de faïence bleus.', 3, 7, 0, 2),
+(4, 2, 'La grande allée', 'Promenez-vous sous les arceaux de rosiers.', 1, 0, 0, 0),
+(5, 2, 'Les parcelles de fleurs', 'Observez les différentes variétés de fleurs du jardin.', 2, 5, 0, 4),
+(6, 2, 'Les capucines', 'Découvrez les capucines qui colorent les allées du jardin.', 3, 8, 0, 5),
+(7, 3, 'Le pont japonais', 'Découvrez le célèbre pont vert couvert de glycines.', 1, 0, 0, 3),
+(8, 3, 'L\'étang des Nymphéas', 'Observez les nénuphars et les reflets sur l\'eau.', 2, 4, 0, 6),
+(9, 3, 'Les saules pleureurs', 'Découvrez les arbres qui entourent l\'étang.', 3, 8, 0, 2);
 
 -- --------------------------------------------------------
 
@@ -100,9 +94,9 @@ CREATE TABLE `lieu` (
 --
 
 INSERT INTO `lieu` (`id`, `name`, `description`, `location`, `model_3d`, `image_url`) VALUES
-(1, 'La maison de Claude Monet', 'Découvrez la maison où Claude Monet a vécu.', 'Giverny, France', 'models/maison.glb', 'images/maison.jpg'),
-(2, 'Le Clos normand', 'Explorez le jardin fleuri de Claude Monet.', 'Giverny, France', 'models/clos_normand.glb', 'images/clos_normand.jpg'),
-(3, 'Le jardin d\'eau', 'Découvrez le célèbre jardin avec son bassin et son pont.', 'Giverny, France', 'models/jardin_eau.glb', 'images/jardin_eau.jpg');
+(1, 'La maison de Claude Monet', 'Découvrez la maison rose de Claude Monet, son salon-atelier, sa cuisine bleue et sa salle à manger jaune.', 'Giverny, France', 'models/maison.glb', 'assets/img/lieux/maison.webp'),
+(2, 'Le Clos normand', 'Explorez le jardin de fleurs imaginé par Claude Monet, avec sa grande allée et ses nombreuses variétés florales.', 'Giverny, France', 'models/clos_normand.glb', 'assets/img/lieux/clos-normand.webp'),
+(3, 'Le jardin d\'eau', 'Découvrez le pont japonais, les nymphéas, les saules pleureurs et l\'étang qui a inspiré Monet.', 'Giverny, France', 'models/jardin_eau.glb', 'assets/img/lieux/jardin-eau.webp');
 
 -- --------------------------------------------------------
 
@@ -127,9 +121,9 @@ CREATE TABLE `oeuvre` (
 --
 
 INSERT INTO `oeuvre` (`id`, `lieu_id`, `etape_id`, `title`, `artist`, `year_created`, `description_debutant`, `description_expert`, `image_url`) VALUES
-(1, 3, 8, 'Les Nymphéas', 'Claude Monet', 1916, 'Une série de peintures représentant des nénuphars.', 'Cette série explore les variations de lumière et les reflets sur le bassin.', 'images/nympheas.jpg'),
-(2, 2, 5, 'Le jardin de Giverny', 'Claude Monet', 1900, 'Monet s\'inspire de son jardin pour peindre.', 'Le jardin constitue un motif central de ses recherches sur la couleur et la lumière.', 'images/jardin_giverny.jpg'),
-(3, 3, 7, 'Le pont japonais', 'Claude Monet', 1899, 'Monet a peint son célèbre pont japonais.', 'Le pont et son environnement végétal deviennent des motifs récurrents dans son œuvre.', 'images/pont_japonais.jpg');
+(1, 3, 8, 'Les Nymphéas', 'Claude Monet', 1906, 'Une peinture représentant des nénuphars flottant sur l\'eau. Monet cherche à représenter les couleurs et les reflets de son jardin.', 'Cette série explore la dissolution des formes dans la lumière et les variations chromatiques des surfaces aquatiques. Monet développe une approche immersive de la perception, qui annonce certaines recherches de la peinture moderne.', 'assets/img/oeuvres/nympheas.webp'),
+(2, 2, 4, 'Le jardin de Monet à Giverny', 'Claude Monet', 1900, 'Cette œuvre montre le jardin coloré de Monet avec ses fleurs et ses chemins.', 'La composition témoigne de l\'intérêt de Monet pour les variations lumineuses, les rythmes végétaux et la construction spatiale par la couleur.', 'assets/img/oeuvres/jardin-giverny.webp'),
+(3, 3, 7, 'Le Pont japonais', 'Claude Monet', 1899, 'Monet représente le pont vert qui traverse son jardin d\'eau.', 'Cette composition illustre l\'influence des estampes japonaises et le travail sériel de Monet sur les variations atmosphériques d\'un même motif.', 'assets/img/oeuvres/pont-japonais.webp');
 
 -- --------------------------------------------------------
 
@@ -151,9 +145,9 @@ CREATE TABLE `parcours` (
 --
 
 INSERT INTO `parcours` (`id`, `name`, `description`, `difficulty`, `estimated_duration`, `is_active`) VALUES
-(1, 'Découverte de Giverny', 'Une visite rapide des lieux principaux.', 'facile', 15, 1),
-(2, 'Visite complète', 'Une exploration de toutes les étapes.', 'intermédiaire', 40, 1),
-(3, 'Sur les traces des Nymphéas', 'Un parcours consacré au jardin d\'eau.', 'facile', 20, 1);
+(1, 'Découverte de Giverny', 'Un parcours rapide pour découvrir les principaux espaces du domaine de Monet.', 'facile', 15, 1),
+(2, 'Visite complète', 'Une exploration détaillée de la maison, du Clos normand et du jardin d\'eau.', 'intermediaire', 40, 1),
+(3, 'Sur les traces des Nymphéas', 'Un parcours consacré au jardin d\'eau et aux inspirations artistiques de Monet.', 'facile', 20, 1);
 
 -- --------------------------------------------------------
 
@@ -212,9 +206,11 @@ CREATE TABLE `question` (
 --
 
 INSERT INTO `question` (`id`, `lieu_id`, `etape_id`, `question`, `type`, `niveau`, `options`, `bonne_reponse`, `explication`) VALUES
-(1, 3, 8, 'Quel élément est représenté dans la série des Nymphéas ?', 'qcm', 'debutant', '[\"Des nénuphars\", \"Des montagnes\", \"Des bâtiments\"]', 'Des nénuphars', 'Les Nymphéas représentent des plantes aquatiques.'),
-(2, 2, 5, 'Quel artiste a créé le jardin de Giverny ?', 'qcm', 'debutant', '[\"Claude Monet\", \"Vincent van Gogh\", \"Pablo Picasso\"]', 'Claude Monet', 'Claude Monet a aménagé ce jardin.'),
-(3, 3, 7, 'Quel type de pont trouve-t-on dans le jardin d\'eau ?', 'qcm', 'debutant', '[\"Un pont japonais\", \"Un pont romain\", \"Un pont suspendu\"]', 'Un pont japonais', 'Le pont japonais est un élément emblématique du jardin.');
+(1, 1, 1, 'En quelle année Claude Monet s\'est-il installé à Giverny ?', 'qcm', 'debutant', '[\"1872\", \"1883\", \"1890\", \"1926\"]', '1883', 'Claude Monet s\'est installé à Giverny en 1883.'),
+(2, 3, 8, 'Quel élément du jardin d\'eau a inspiré la série des Nymphéas ?', 'qcm', 'debutant', '[\"Le pont japonais\", \"L\'étang et ses nénuphars\", \"La maison rose\", \"Les capucines\"]', 'L\'étang et ses nénuphars', 'Monet a peint de nombreuses œuvres inspirées par son étang et ses nymphéas.'),
+(3, 3, 7, 'Quelle influence artistique retrouve-t-on dans le jardin d\'eau ?', 'qcm', 'expert', '[\"L\'art italien\", \"L\'art japonais\", \"L\'art espagnol\", \"L\'art gothique\"]', 'L\'art japonais', 'Le pont japonais et l\'aménagement du jardin témoignent de l\'influence japonaise sur Monet.'),
+(4, 1, 1, 'Quel tableau de Monet a donné son nom à l\'impressionnisme ?', 'qcm', 'debutant', '[\"Les Nymphéas\", \"La Gare Saint-Lazare\", \"Impression, soleil levant\", \"Les Coquelicots\"]', 'Impression, soleil levant', 'En 1874, un critique s\'est moqué du titre en surnommant Monet et ses amis « les impressionnistes ».'),
+(5, 2, 6, 'Quelles fleurs Monet laissait-il envahir la grande allée du Clos normand ?', 'qcm', 'expert', '[\"Les tulipes\", \"Les orchidées\", \"Les tournesols\", \"Les capucines\"]', 'Les capucines', 'À la fin de l\'été, les capucines couvraient presque toute l\'allée.');
 
 -- --------------------------------------------------------
 
@@ -239,15 +235,6 @@ INSERT INTO `utilisateur` (`id`, `username`, `email`, `password_hash`) VALUES
 --
 -- Index pour les tables déchargées
 --
-
---
--- Index pour la table `contribution`
---
-ALTER TABLE `contribution`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_contribution_user` (`user_id`),
-  ADD KEY `fk_contribution_lieu` (`lieu_id`),
-  ADD KEY `fk_contribution_etape_lieu` (`etape_id`,`lieu_id`);
 
 --
 -- Index pour la table `etape`
@@ -304,12 +291,6 @@ ALTER TABLE `utilisateur`
 --
 
 --
--- AUTO_INCREMENT pour la table `contribution`
---
-ALTER TABLE `contribution`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
 -- AUTO_INCREMENT pour la table `etape`
 --
 ALTER TABLE `etape`
@@ -337,25 +318,17 @@ ALTER TABLE `parcours`
 -- AUTO_INCREMENT pour la table `question`
 --
 ALTER TABLE `question`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT pour la table `utilisateur`
 --
 ALTER TABLE `utilisateur`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Contraintes pour les tables déchargées
 --
-
---
--- Contraintes pour la table `contribution`
---
-ALTER TABLE `contribution`
-  ADD CONSTRAINT `fk_contribution_etape_lieu` FOREIGN KEY (`etape_id`,`lieu_id`) REFERENCES `etape` (`id`, `lieu_id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `fk_contribution_lieu` FOREIGN KEY (`lieu_id`) REFERENCES `lieu` (`id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `fk_contribution_user` FOREIGN KEY (`user_id`) REFERENCES `utilisateur` (`id`) ON DELETE CASCADE;
 
 --
 -- Contraintes pour la table `etape`

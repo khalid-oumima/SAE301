@@ -47,5 +47,37 @@
     ],
     "bonne_reponse": "L'art japonais",
     "explication": "Le pont japonais et l'aménagement du jardin témoignent de l'influence japonaise sur Monet."
+  },
+  {
+    "id": 4,
+    "lieu_id": 1,
+    "etape_id": 1,
+    "question": "Quel tableau de Monet a donné son nom à l'impressionnisme ?",
+    "type": "qcm",
+    "niveau": "debutant",
+    "options": [
+      "Les Nymphéas",
+      "La Gare Saint-Lazare",
+      "Impression, soleil levant",
+      "Les Coquelicots"
+    ],
+    "bonne_reponse": "Impression, soleil levant",
+    "explication": "En 1874, un critique s'est moqué du titre en surnommant Monet et ses amis « les impressionnistes »."
+  },
+  {
+    "id": 5,
+    "lieu_id": 2,
+    "etape_id": 6,
+    "question": "Quelles fleurs Monet laissait-il envahir la grande allée du Clos normand ?",
+    "type": "qcm",
+    "niveau": "expert",
+    "options": [
+      "Les tulipes",
+      "Les orchidées",
+      "Les tournesols",
+      "Les capucines"
+    ],
+    "bonne_reponse": "Les capucines",
+    "explication": "À la fin de l'été, les capucines couvraient presque toute l'allée."
   }
 ]

@@ -1,0 +1,7 @@
+# Toute URL qui ne correspond pas à un vrai fichier ou dossier est envoyée à index.php
+# Exemple : http://localhost/SAE301/backend/api/questions  ->  backend/index.php
+# (nécessite mod_rewrite, activé par défaut dans XAMPP)
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
