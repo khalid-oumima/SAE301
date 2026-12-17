@@ -1,4 +1,5 @@
 // Tests de la visite 3D dans un vrai navigateur (Joris, carte « Tests et recette »).
+// visite.html mène à la visite version 2 (visite3d/, tests T-F7) ; la version légère est visite-legere.html.
 // Utilise Google Chrome déjà installé sur l'ordinateur (paquet playwright-core, aucun navigateur à télécharger).
 // Lancer : npm run test:visite (dans le dossier tests). Autre Chrome : variable CHROME_PATH.
 
@@ -46,7 +47,7 @@ const etapeAffichee = (page) => page.textContent('[data-champ="titre_etape"]');
 
 describe('T-F1 · Chargement narratif et entrée (V5)', () => {
     test('le récit s\'affiche puis le bouton « Entrer dans le jardin » apparaît', async () => {
-        const { page, erreurs } = await ouvrir('visite.html');
+        const { page, erreurs } = await ouvrir('visite-legere.html');
         await page.waitForSelector('.recit [data-champ="annee"]');
         await page.waitForSelector('#passer-chargement:not([hidden])', { timeout: ATTENTE_3D });
         assert.equal((await page.textContent('#passer-chargement')).trim(), 'Entrer dans le jardin');
@@ -60,7 +61,7 @@ describe('T-F1 · Chargement narratif et entrée (V5)', () => {
 
 describe('T-F2 · Navigation entre les étapes (V6)', () => {
     test('boutons, flèches du clavier et liste des étapes', async () => {
-        const { page, erreurs } = await ouvrir('visite.html');
+        const { page, erreurs } = await ouvrir('visite-legere.html');
         await entrerDansLeJardin(page);
         assert.ok(await page.isDisabled('#etape-precedente'), 'pas d\'étape avant la première');
         await page.click('#etape-suivante');
@@ -79,7 +80,7 @@ describe('T-F2 · Navigation entre les étapes (V6)', () => {
     });
 
     test('un parcours choisi (idParcours) ne montre que ses étapes, dans son ordre', async () => {
-        const { page } = await ouvrir('visite.html', { idParcours: '3' });
+        const { page } = await ouvrir('visite-legere.html', { idParcours: '3' });
         await entrerDansLeJardin(page);
         assert.equal(await page.textContent('[data-champ="nb_etapes"]'), '3');
         assert.equal(await etapeAffichee(page), 'Le pont japonais');
@@ -87,7 +88,7 @@ describe('T-F2 · Navigation entre les étapes (V6)', () => {
     });
 
     test('la visite reprend à l\'étape où le visiteur s\'était arrêté', async () => {
-        const { page } = await ouvrir('visite.html', { etapeCourante: '5' });
+        const { page } = await ouvrir('visite-legere.html', { etapeCourante: '5' });
         await entrerDansLeJardin(page);
         assert.equal(await page.textContent('[data-champ="numero_etape"]'), '5');
         await page.close();
@@ -102,7 +103,7 @@ describe('T-F2 · Navigation entre les étapes (V6)', () => {
 
 describe('T-F3 · Saisons et époques (carte #92)', () => {
     test('changer de saison met à jour les boutons et est gardé au rechargement', async () => {
-        const { page, erreurs } = await ouvrir('visite.html');
+        const { page, erreurs } = await ouvrir('visite-legere.html');
         await entrerDansLeJardin(page);
         await page.click('.btn-saison[data-saison="hiver"]');
         assert.equal(await page.getAttribute('.btn-saison[data-saison="hiver"]', 'aria-pressed'), 'true');
@@ -115,7 +116,7 @@ describe('T-F3 · Saisons et époques (carte #92)', () => {
     });
 
     test('1893 cache le pont japonais et explique pourquoi à l\'étape 7', async () => {
-        const { page } = await ouvrir('visite.html', { etapeCourante: '7' });
+        const { page } = await ouvrir('visite-legere.html', { etapeCourante: '7' });
         await entrerDansLeJardin(page);
         await page.click('.btn-epoque[data-epoque="1893"]');
         const pontVisible = () => page.evaluate(() => {
@@ -135,7 +136,7 @@ describe('T-F3 · Saisons et époques (carte #92)', () => {
 
 describe('T-F4 · Lien avec la fiche de l\'œuvre (V7, Mélanie)', () => {
     test('« Voir l\'œuvre » ouvre la fiche, les flèches ne changent pas d\'étape, Échap la ferme', async () => {
-        const { page } = await ouvrir('visite.html', { etapeCourante: '7' });
+        const { page } = await ouvrir('visite-legere.html', { etapeCourante: '7' });
         await entrerDansLeJardin(page);
         assert.equal((await page.textContent('#voir-fiche')).trim(), 'Voir l\'œuvre');
         await page.click('#voir-fiche');
@@ -176,7 +177,7 @@ describe('T-F5 · Aperçu 3D pour placer une étape (admin A4)', () => {
 
 describe('T-T2 · Accessibilité de la visite', () => {
     test('la 3D a un nom accessible et les groupes de boutons sont étiquetés', async () => {
-        const { page } = await ouvrir('visite.html');
+        const { page } = await ouvrir('visite-legere.html');
         await entrerDansLeJardin(page);
         assert.ok(await page.getAttribute('#scene-3d canvas', 'aria-label'));
         assert.equal(await page.getAttribute('#saisons', 'role'), 'group');
@@ -190,7 +191,7 @@ describe('T-T2 · Accessibilité de la visite', () => {
     test('sans WebGL, la page propose le mode 2D', async () => {
         const page = await navigateur.newPage();
         await page.addInitScript(() => { window.WebGL2RenderingContext = undefined; });
-        await page.goto(serveur.url + 'visite.html');
+        await page.goto(serveur.url + 'visite-legere.html');
         await page.waitForSelector('#scene-3d a[href="plan.html"]');
         await page.close();
     });
@@ -198,7 +199,7 @@ describe('T-T2 · Accessibilité de la visite', () => {
 
 describe('T-T3 · Éco-conception et mobile', () => {
     test('rendu à la demande : la carte graphique ne travaille pas quand rien ne bouge', async () => {
-        const { page } = await ouvrir('visite.html');
+        const { page } = await ouvrir('visite-legere.html');
         await entrerDansLeJardin(page);
         await page.waitForTimeout(1500); // fin de l'inertie de la caméra
         const images = await page.evaluate(async () => {
@@ -212,7 +213,7 @@ describe('T-T3 · Éco-conception et mobile', () => {
 
     test('sur mobile (390 px), la page ne déborde pas en largeur', async () => {
         const page = await navigateur.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-        await page.goto(serveur.url + 'visite.html');
+        await page.goto(serveur.url + 'visite-legere.html');
         await page.waitForSelector('#passer-chargement:not([hidden])', { timeout: ATTENTE_3D });
         await page.click('#passer-chargement');
         await page.waitForTimeout(1500);
@@ -223,7 +224,7 @@ describe('T-T3 · Éco-conception et mobile', () => {
 
     test('animations réduites : le récit n\'avance pas tout seul', async () => {
         const page = await navigateur.newPage({ reducedMotion: 'reduce' });
-        await page.goto(serveur.url + 'visite.html');
+        await page.goto(serveur.url + 'visite-legere.html');
         await page.waitForSelector('.recit [data-champ="annee"]');
         const premiere = await page.textContent('.recit [data-champ="annee"]');
         await page.waitForTimeout(6500);
@@ -244,6 +245,56 @@ describe('T-F6 · Correction trouvée pendant la recette', () => {
         const contenu = JSON.parse(await new Response((await telechargement.createReadStream())).text());
         assert.ok(!('nouvelle' in contenu));
         assert.ok(contenu['7'], 'les autres étapes sont gardées');
+        await page.close();
+    });
+});
+
+describe('T-F7 · Visite version 2 : photos 360° et 3D libre (visite3d/)', () => {
+    test('visite.html ouvre la visite 360°, avec le parcours choisi sur la page parcours', async () => {
+        const { page, erreurs } = await ouvrir('visite.html', { idParcours: '3' });
+        await page.waitForURL(/visite3d\//);
+        await page.waitForFunction(() => document.querySelector('#titreEtape')?.textContent !== 'Chargement', null, { timeout: ATTENTE_3D });
+        assert.match(await page.textContent('#nomParcours'), /jardin d.eau/i);
+        assert.equal(await page.locator('#panneau ol button').count(), 6);
+        assert.deepEqual(erreurs, []);
+        await page.close();
+    });
+
+    test('un lien du plan (?lieu=3) commence au jardin d\'eau', async () => {
+        const { page } = await ouvrir('visite.html?lieu=3');
+        await page.waitForURL(/visite3d\//);
+        await page.waitForFunction(() => document.querySelector('#titreEtape')?.textContent !== 'Chargement', null, { timeout: ATTENTE_3D });
+        assert.match(await page.textContent('#ou'), /jardin d.eau/i);
+        await page.close();
+    });
+
+    test('un lien de la frise (?etape=7) ouvre le pont japonais', async () => {
+        const { page } = await ouvrir('visite.html?etape=7');
+        await page.waitForURL(/visite3d\/\?etape=pont_1899/);
+        await page.waitForFunction(() => document.querySelector('#titreEtape')?.textContent !== 'Chargement', null, { timeout: ATTENTE_3D });
+        assert.match(await page.textContent('#titreEtape'), /pont/i);
+        await page.close();
+    });
+});
+
+describe('T-F8 · Saisons et 1893 en photo 360° (visite3d/)', () => {
+    test('changer de saison ou passer en 1893 garde la vue photo 360°', async () => {
+        const { page, erreurs } = await ouvrir('visite3d/index.html?etape=pont_1899');
+        await page.waitForFunction(() => document.querySelector('#titreEtape')?.textContent !== 'Chargement', null, { timeout: ATTENTE_3D });
+        const go = page.locator('#go');
+        if (await go.isVisible()) await go.click();
+        const vue = () => page.getAttribute('#vues [aria-pressed="true"]', 'data-v');
+        assert.equal(await vue(), 'photo');
+        for (const s of ['printemps', 'automne', 'hiver']) {
+            await page.click(`#saisons [data-s="${s}"]`);
+            assert.equal(await page.getAttribute(`#saisons [data-s="${s}"]`, 'aria-pressed'), 'true');
+            assert.equal(await vue(), 'photo', `la saison ${s} ne doit pas repasser en 3D libre`);
+        }
+        await page.click('#epoques [data-e="1893"]');
+        assert.equal(await page.getAttribute('#epoques [data-e="1893"]', 'aria-pressed'), 'true');
+        assert.equal(await vue(), 'photo', '1893 ne doit pas repasser en 3D libre');
+        assert.match(await page.textContent('#toast'), /1893/);
+        assert.deepEqual(erreurs, []);
         await page.close();
     });
 });

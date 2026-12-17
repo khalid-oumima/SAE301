@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="fr" data-base="" data-api="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Visite 3D · Giverny, le jardin-tableau</title>
+<meta name="description" content="Visite 3D photoréaliste de la maison et des jardins de Claude Monet : marchez au clic, ouvrez les tableaux peints à chaque endroit et comparez-les au lieu.">
+<meta name="theme-color" content="#0A3323">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Courier+Prime:wght@400;700&family=Homemade+Apple&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/giverny.css">
+<style>
+html,body{height:100%;overflow:hidden;background:var(--vert)}
+.scene{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.scene canvas{display:block;width:100%;height:100%;outline:none;cursor:grab}
+.scene canvas.vise{cursor:pointer}
+.scene canvas:active{cursor:grabbing}
+.verre{background:rgba(10,51,35,.88);color:var(--ivoire);backdrop-filter:blur(6px)}
+.barre-haut{position:absolute;left:20px;right:20px;top:16px;display:flex;align-items:center;gap:22px;padding:0 18px;min-height:56px;z-index:5}
+.barre-haut .logo{font-size:22px;color:var(--ivoire)}
+.barre-haut .ou{font:700 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.barre-haut h1{font:500 24px/1.1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barre-haut .prog{flex:1;min-width:60px;height:2px;background:rgba(249,246,236,.25)}
+.barre-haut .prog i{display:block;height:100%;background:var(--glycine);width:0;transition:width .4s}
+.barre-haut .outils{display:flex;gap:4px;margin-left:auto}
+.ob{background:none;border:0;color:var(--ivoire);font:700 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;min-height:40px;padding:0 10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.ob:hover,.ob[aria-pressed=true]{color:var(--glycine)}
+.suivante{position:absolute;right:20px;top:86px;z-index:5}
+.panneau-etapes{position:absolute;left:20px;top:86px;width:270px;max-height:calc(100% - 200px);overflow:auto;padding:16px 16px 12px;z-index:5}
+.panneau-etapes .tete{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}
+.panneau-etapes ol{list-style:none;padding:0;margin:0}
+.panneau-etapes button.e{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--ivoire);font:500 18px/1.2 var(--serif);padding:7px 2px;cursor:pointer}
+.panneau-etapes button.e i{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ivoire);display:grid;place-items:center;font:700 9px var(--mono);font-style:normal}
+.panneau-etapes button.e.vu i{background:var(--mousse);border-color:var(--mousse);color:var(--vert)}
+.panneau-etapes button.e[aria-current=true]{color:var(--glycine)}.panneau-etapes button.e[aria-current=true] i{border-color:var(--glycine)}
+.panneau-etapes .code{font:11px var(--mono);margin-top:10px;opacity:.85;border-top:1px solid rgba(249,246,236,.2);padding-top:10px}
+.panneau-etapes.replie ol,.panneau-etapes.replie .code{display:none}
+.barre-bas{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:6px 10px;border-radius:999px;z-index:5;max-width:calc(100% - 440px);flex-wrap:wrap;justify-content:center}
+@media(max-width:1640px){.aide-bas{display:none}}
+.barre-bas .sep{width:1px;align-self:stretch;background:rgba(249,246,236,.25);margin:4px 6px}
+.barre-bas button{background:none;border:0;color:var(--ivoire);font:700 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;min-height:36px;padding:0 10px;border-radius:999px;cursor:pointer}
+.barre-bas button[aria-pressed=true]{background:var(--ivoire);color:var(--vert)}
+.barre-bas select{background:rgba(249,246,236,.12);border:1px solid rgba(249,246,236,.35);color:var(--ivoire);font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;min-height:32px;border-radius:999px;padding:0 8px;cursor:pointer}
+.barre-bas select option{color:#0A3323}
+.barre-bas .lbl{font:700 9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--glycine);padding:0 4px}
+.carte{position:absolute;right:20px;bottom:18px;width:190px;height:190px;padding:8px;z-index:5;cursor:crosshair}
+.carte canvas{width:100%;height:100%;display:block}
+.carte span{position:absolute;left:12px;top:8px;font:700 9px var(--mono);letter-spacing:.14em;text-transform:uppercase;pointer-events:none;z-index:1}
+.aide-bas{position:absolute;left:20px;bottom:22px;font:11px var(--mono);color:var(--ivoire);opacity:.85;z-index:4;text-shadow:0 1px 3px rgba(0,0,0,.6);max-width:300px}
+#points{position:absolute;inset:0;pointer-events:none;z-index:3}
+.pt{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;transform:translate(-22px,-22px);will-change:transform}
+.pt .o{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--glycine);color:var(--vert);font:600 22px var(--sans);box-shadow:0 0 0 6px rgba(211,150,140,.35);transition:transform .2s}
+.pt:hover .o,.pt:focus-visible .o{transform:scale(1.1)}
+.pt .t{background:var(--vert);color:var(--ivoire);font:700 10px var(--mono);letter-spacing:.1em;padding:7px 10px;white-space:nowrap}
+.pt.pas{transform:translate(-22px,-22px)}
+.pt.pas .o{width:44px;height:44px;background:rgba(10,51,35,.25);border:3px solid var(--ivoire);box-shadow:0 0 0 2px rgba(10,51,35,.35),0 4px 14px rgba(0,0,0,.35);color:var(--ivoire);font:700 16px var(--sans)}
+.pt.pas .t{opacity:0;transition:opacity .2s}
+.pt.pas:hover .t,.pt.pas:focus-visible .t,.pt.pas.vise .t{opacity:1}
+.pt.pas.vise .o,.pt.pas:hover .o{background:var(--glycine);border-color:var(--ivoire);transform:scale(1.15)}
+.pt.saut .o{width:34px;height:34px;background:var(--ivoire);font:700 12px var(--mono);box-shadow:0 0 0 4px rgba(249,246,236,.3)}
+.pt.saut{transform:translate(-17px,-17px)}
+.pt.saut .t{background:rgba(10,51,35,.85);text-transform:none;letter-spacing:.02em;font:500 15px var(--serif)}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--ivoire);font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;text-align:center;z-index:9;background:var(--vert)}
+.aide{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:min(460px,calc(100% - 32px));padding:26px 28px;text-align:center;z-index:8}
+.aide h2{font-size:32px;margin-bottom:10px}.aide p{font-size:15px;margin:0 0 10px}
+.aide kbd{font:700 12px var(--mono);background:rgba(249,246,236,.15);padding:1px 6px}
+.toast{position:absolute;left:50%;top:86px;transform:translateX(-50%);padding:10px 16px;font:500 15px var(--sans);z-index:6;opacity:0;transition:opacity .4s;pointer-events:none;max-width:min(560px,calc(100% - 40px));text-align:center}
+.toast.on{opacity:1}
+.fondu{position:absolute;inset:0;background:var(--ivoire);opacity:0;pointer-events:none;z-index:4;transition:opacity .35s}
+.fondu.on{opacity:1}
+.joy{position:absolute;left:24px;bottom:100px;width:116px;height:116px;border-radius:50%;background:rgba(249,246,236,.18);border:2px solid rgba(249,246,236,.5);display:none;z-index:5;touch-action:none}
+.joy i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:rgba(249,246,236,.75)}
+/* fiche de l'œuvre (V7) */
+.fiche{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--ivoire);color:var(--vert);z-index:10;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.25)}
+.fiche.ouverte{transform:none}
+.fiche .defil{overflow:auto;padding:22px 36px 20px;flex:1}
+.fiche .fermer{align-self:flex-end;background:none;border:0;font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;min-height:40px;cursor:pointer;color:var(--vert);padding:0 4px}
+.fiche .visuel{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sauge)}
+.fiche h2{font-size:34px;margin:6px 0 4px;outline:none}
+.fiche .meta{font:11px var(--mono);margin:0 0 16px}
+.onglets{display:flex;gap:22px;border-bottom:1px solid var(--ligne);margin-bottom:18px}
+.onglets button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;font:700 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--vert);cursor:pointer}
+.onglets button[aria-selected=true]{border-color:var(--vert)}
+.badge{display:inline-block;background:var(--mousse);color:var(--vert);font:700 9.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px;margin-bottom:10px}
+.fiche .pied-f{display:flex;justify-content:space-between;gap:10px;padding:16px 36px 22px;border-top:1px solid var(--ligne)}
+.mini-oeuvres{display:flex;gap:8px;margin:0 0 14px}
+.mini-oeuvres button{width:62px;height:62px;padding:0;border:2px solid transparent;cursor:pointer;background:var(--sauge)}
+.mini-oeuvres button[aria-pressed=true]{border-color:var(--vert)}
+.mini-oeuvres img{width:100%;height:100%;object-fit:cover}
+.fiche .comparateur{aspect-ratio:1/1}
+.regard{border-bottom:1px solid var(--ligne);padding:12px 0}.regard q{font:italic 400 18px/1.4 var(--serif)}.regard .manu{font-size:15px;margin-top:6px}
+.fiche dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin:16px 0}.fiche dt{font:700 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding-top:3px}.fiche dd{margin:0}
+@media(max-width:860px){
+ .barre-haut{left:10px;right:10px;top:10px;gap:10px;padding:0 10px}.barre-haut .ou,.barre-haut .prog,.ob.lg{display:none}.barre-haut h1{font-size:19px}
+ .panneau-etapes{left:10px;top:76px;width:auto;right:10px}.panneau-etapes:not(.ouvert-m) ol,.panneau-etapes:not(.ouvert-m) .code{display:none}
+ /* la barre du bas prend toute la largeur ; le bouton, le mini-plan et le joystick se placent au-dessus */
+ .suivante{top:auto;bottom:106px;right:10px}.carte{width:110px;height:110px;right:10px;bottom:164px}.joy{bottom:106px}
+ .barre-bas{left:10px;right:10px;transform:none;max-width:none;bottom:10px;border-radius:14px}.barre-bas .sep{display:none}.barre-bas button{padding:0 8px}.aide-bas{display:none}
+ .fiche{width:100%}.fiche .defil,.fiche .pied-f{padding-left:20px;padding-right:20px}
+}
+@media(max-width:540px){.suivante,.joy{bottom:148px}.carte{bottom:206px}}
+@media(max-width:350px){.barre-bas button{padding:0 4px}.joy{left:0}}
+@media(max-width:860px) and (max-height:500px){.carte{right:213px;bottom:106px}} /* téléphone à l'horizontale */
+</style>
+</head>
+<body>
+<a class="skip" href="#listeEtapes">Aller aux étapes</a>
+<main class="scene" id="scene">
+  <div class="fondu" id="fondu"></div>
+  <div id="points" role="group" aria-label="Points interactifs : tableaux et étapes"></div>
+  <header class="barre-haut verre">
+    <a class="logo" href="../index.html">Giverny</a>
+    <span class="ou" id="ou">…</span>
+    <h1 id="titreEtape" aria-live="polite">Chargement</h1>
+    <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+    <div class="outils">
+      <button class="ob lg" id="audio" aria-pressed="false">Audio</button>
+      <a class="ob" id="mode2d" href="../plan.html">Mode 2D</a>
+      <button class="ob lg" id="plein">Plein écran</button>
+      <a class="ob" href="../index.html">Quitter ✕</a>
+    </div>
+  </header>
+  <nav class="panneau-etapes verre" id="panneau" aria-label="Étapes du parcours">
+    <div class="tete"><span class="label" id="nomParcours" style="font-size:9.5px">Parcours</span><button class="ob" id="replier" aria-expanded="true" style="min-height:28px;padding:0">Replier</button></div>
+    <ol id="listeEtapes"></ol>
+    <p class="code" id="code"></p>
+  </nav>
+  <button class="btn btn--glycine suivante" id="suivante">Étape suivante <span aria-hidden="true">→</span></button>
+  <div class="barre-bas verre" role="toolbar" aria-label="Réglages de la visite">
+        <span id="saisons"><button data-s="printemps">Printemps</button><button data-s="ete" aria-pressed="true">Été</button><button data-s="automne">Automne</button><button data-s="hiver">Hiver</button></span>
+    <span class="sep"></span><span class="lbl">Époque</span>
+    <span id="epoques"><button data-e="1893">1893</button><button data-e="1926">1926</button><button data-e="auj" aria-pressed="true">Auj.</button></span>
+    <span class="sep"></span>
+    <span id="vues"><button data-v="photo" aria-pressed="true" title="Vue photoréaliste à 360°, rendue dans Blender">Photo 360°</button><button data-v="3d" title="Marche libre en 3D temps réel">3D libre</button></span>
+    <span class="sep"></span><label class="lbl" for="qualite">Qualité</label>
+    <select id="qualite" title="Qualité graphique : Auto s’adapte à l’ordinateur"><option value="auto">Auto</option><option value="bas">Basse</option><option value="moyen">Moyenne</option><option value="haut">Haute</option></select>
+  </div>
+  <div class="carte verre" id="carte" title="Cliquez sur le plan pour vous y rendre"><span>Plan</span><canvas id="carteCv" aria-label="Plan : cliquez pour vous déplacer"></canvas></div>
+  <p class="aide-bas" id="aideBas">Glisser pour regarder · cliquer au sol pour avancer · Z ou ↑ pour avancer</p>
+  <div class="joy" id="joy" aria-hidden="true"><i id="joyk"></i></div>
+  <div class="toast verre" id="toast" role="status"></div>
+  <div class="aide verre" id="aide" hidden>
+    <h2>Bienvenue au jardin</h2>
+    <p><b>Cliquez au sol</b> pour avancer jusque-là, comme dans Street View. Glissez pour regarder autour de vous. Au clavier : <kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> ou les flèches.</p>
+    <p>Les cercles <b style="color:var(--glycine)">+</b> ouvrent les tableaux peints à cet endroit. Les ronds numérotés vous emmènent aux autres étapes.</p>
+    <button class="btn btn--glycine" id="go" style="margin-top:8px">Entrer dans le jardin</button>
+  </div>
+  <div class="load" id="load" role="status">Chargement de la visite… 0 %</div>
+</main>
+
+<aside class="fiche" id="fiche" role="dialog" aria-modal="false" aria-labelledby="fTitre" inert>
+  <div class="defil">
+    <div style="display:flex"><button class="fermer" id="fFermer" style="margin-left:auto">Fermer ✕</button></div>
+    <div class="mini-oeuvres" id="fMinis"></div>
+    <img class="visuel" id="fImg" alt="">
+    <p class="label" id="fEtape" style="margin-top:16px;font-size:9.5px"></p>
+    <h2 id="fTitre" tabindex="-1"></h2>
+    <p class="meta" id="fMeta"></p>
+    <div class="onglets" role="tablist">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true">L’œuvre</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false">Le lieu ⇄ le tableau</button>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false">Regards (<span id="nReg">0</span>)</button>
+    </div>
+    <div role="tabpanel" id="p1" aria-labelledby="t1"></div>
+    <div role="tabpanel" id="p2" aria-labelledby="t2" hidden></div>
+    <div role="tabpanel" id="p3" aria-labelledby="t3" hidden></div>
+  </div>
+  <div class="pied-f"><button class="btn" id="ecouter">Écouter ▶</button><button class="btn btn--plein" id="contribuer">Contribuer +</button></div>
+</aside>
+
+<dialog class="modale" id="dlg" aria-labelledby="dTitre">
+  <form method="dialog" id="dForm" enctype="multipart/form-data">
+    <div class="bandeau" id="dBandeau"></div>
+    <button class="fermer" value="annuler" formnovalidate>Fermer ✕</button>
+    <div class="corps">
+      <p class="surtitre">Contribuer à l’étape</p><h2 id="dTitre"></h2>
+      <div class="champ"><span class="lbl">Type de contribution</span><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="pill" data-t="commentaire" aria-pressed="true">Commentaire</button><button type="button" class="pill" data-t="image" aria-pressed="false">Ma création (image) ↑</button><span style="font:10px var(--mono)">JPG, PNG, WebP · 2 Mo max.</span></div></div>
+      <div class="champ"><label for="dPseudo">Pseudo</label><input type="text" id="dPseudo" name="pseudo" maxlength="40" required autocomplete="nickname"></div>
+      <div id="dCom"><div class="champ"><label for="dTexte">Votre commentaire</label><textarea id="dTexte" name="contenu" maxlength="500"></textarea><div class="compteur"><span id="dN">0</span> / 500</div></div></div>
+      <div id="dImg" hidden>
+        <div class="champ"><span class="lbl">Votre image</span><label class="depot" for="dFichier"><span class="apercu" id="dApercu">APERÇU</span><span><b id="dNom" style="font:500 18px var(--serif)">Choisir une image</b><br><span style="font:10px var(--mono)" id="dInfo">JPG, PNG ou WebP · 2 Mo max.</span></span></label><input type="file" id="dFichier" name="image" accept="image/jpeg,image/png,image/webp" class="sr"></div>
+        <div class="champ"><label for="dLegende">Titre et légende</label><input type="text" id="dLegende" name="legende" maxlength="200"></div>
+      </div>
+      <label class="case"><input type="checkbox" required id="dOk"> <span id="dOkTxt">J’accepte la charte de participation. Ma contribution sera visible après validation par l’administrateur.</span></label>
+      <div id="dMsg" aria-live="polite"></div>
+      <div class="actions-ligne"><button class="btn" value="annuler" formnovalidate>Annuler</button><button class="btn btn--glycine" id="dEnvoyer" value="envoyer">Envoyer <span aria-hidden="true">→</span></button></div>
+    </div>
+  </form>
+</dialog>
+
+<script>
+// Site du groupe (SAÉ 301) : le choix fait sur la page parcours (Youness, sessionStorage) est passé à la visite.
+// Parcours du groupe → parcours de la visite : 1 Découverte → 1, 2 Visite complète → 5, 3 Nymphéas → 2.
+(function () {
+  try {
+    var p = {1: 1, 2: 5, 3: 2}[sessionStorage.getItem('idParcours')];
+    if (p) localStorage.setItem('giverny.parcours', JSON.stringify(p));
+    var n = sessionStorage.getItem('niveau');
+    if (['debutant', 'intermediaire', 'expert'].indexOf(n) >= 0) localStorage.setItem('giverny.niveau', JSON.stringify(n));
+  } catch (e) {}
+})();
+</script>
+<script src="assets/3d/giverny_draco_glb.js"></script>
+<script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.js","three/addons/":"../assets/vendor/three/examples/jsm/","three-mesh-bvh":"./assets/vendor/bvh/index.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import {computeBoundsTree, acceleratedRaycast} from 'three-mesh-bvh';
+import {rendreRealiste} from './assets/3d/realiste.js';
+import * as API from './assets/js/api.js';
+const {etat, esc, img} = API;
+THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
+THREE.Mesh.prototype.raycast = acceleratedRaycast;
+const $ = id => document.getElementById(id);
+const host = $('scene'), load = $('load');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = matchMedia('(pointer: coarse)').matches;
+const B2T = p => [p[0], p[2], -p[1]]; // Blender (x, y, z) → three (x, z, -y)
+
+// ---------- données
+const [C, PHOTO, SAISONS, PLAN, RESEAU] = await Promise.all([API.data(), fetch('assets/3d/photo.json').then(r => r.json()), fetch('assets/3d/saisons.json').then(r => r.json()), fetch('assets/3d/plan.json').then(r => r.json()), fetch('assets/panos/reseau.json').then(r => r.json()).catch(() => ({noeuds: []}))]);
+const PARC = await API.parcoursParId(etat.parcours || 5);
+const ETAPES = await API.etapes(PARC.id);
+const TOUTES = C.etapes;
+const NIV = etat.niveau || 'intermediaire';
+const LIEU = Object.fromEntries(C.lieux.map(l => [l.id, l]));
+const oeuvresDe = e => C.oeuvres.filter(o => o.etape === e.id);
+$('nomParcours').textContent = `${PARC.nom} · ${API.NIVEAUX[NIV]}`;
+
+// ---------- rendu
+if (!(() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (_) { return false; } })()) {
+  load.innerHTML = 'Votre navigateur ne permet pas la 3D.<br><br><a class="btn btn--ivoire" href="../plan.html">Passer en mode 2D →</a>'; throw new Error('webgl');
+}
+const renderer = new THREE.WebGLRenderer({antialias: !touch, powerPreference: 'high-performance'});
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false; // ombres recalculées seulement quand il le faut
+const ombrePos = new THREE.Vector3(1e9, 0, 0);
+host.prepend(renderer.domElement);
+renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); toast('La 3D a été interrompue par le navigateur. Rechargez la page ou passez en mode 2D.', 8000); });
+renderer.domElement.addEventListener('webglcontextrestored', () => { toast('La 3D a repris.'); for (const [k, c] of [...panoCache]) { panoCache.delete(k); c.t?.dispose(); } if (photo) entrerPhoto(photo.noeud, {instant: true}); });
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#CFE0E8'); scene.fog = new THREE.Fog('#CFE0E8', 90, 320);
+const cam = new THREE.PerspectiveCamera(70, 1, 0.12, 900);
+const hemi = new THREE.HemisphereLight('#f4f1e6', '#5a6b3a', 1.35), amb = new THREE.AmbientLight('#ffffff', 0.35);
+scene.add(hemi, amb);
+const sun = new THREE.DirectionalLight('#fff4dc', 2.2);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 260});
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05;
+scene.add(sun, sun.target);
+const SUNOFF = new THREE.Vector3(60, 110, 40);
+let R = null;
+// ---------- qualité graphique : Auto (selon la carte graphique, puis selon la fluidité mesurée) / Basse / Moyenne / Haute
+const QK = 'giverny.qualite', NIVQ = ['bas', 'moyen', 'haut'];
+let QPREF = 'auto'; try { QPREF = localStorage.getItem(QK) || 'auto'; } catch (_) {}
+if (!['auto', ...NIVQ].includes(QPREF)) QPREF = 'auto';
+let QAUTO = null;
+function devinerQualite() {
+  if (touch || (navigator.connection && navigator.connection.saveData)) return 'bas';
+  let gpu = ''; try { const gl = renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); gpu = x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''; } catch (_) {}
+  if (/SwiftShader|llvmpipe|lavapipe|Software|Basic Render/i.test(gpu)) return 'bas';
+  if (!/Vega|Graphics/i.test(gpu) && /NVIDIA|GeForce|RTX|GTX|Quadro|Radeon (RX \d|Pro|R9)|Arc A|Apple M\d (Pro|Max|Ultra)/i.test(gpu)) return 'haut';
+  return 'moyen'; // GPU intégré (Intel UHD/Iris, Radeon Vega, Apple M…) : réglage sûr
+}
+const qualiteCur = () => QPREF === 'auto' ? (QAUTO ??= devinerQualite()) : QPREF;
+function appliquerQualite(pref) {
+  QPREF = pref; $('qualite').value = pref;
+  const q = qualiteCur(); if (R) R.setQualite(q); else renderer.setPixelRatio(1);
+  mes = {n: 0, t: 0, att: 1.5};
+  if (photo && !photo.sortie) entrerPhoto(photo.noeud, {instant: true});
+}
+$('qualite').addEventListener('change', e => { try { localStorage.setItem(QK, e.target.value); } catch (_) {} QAUTO = null; appliquerQualite(e.target.value); e.target.blur(); renderer.domElement.focus();
+  toast({auto: 'Qualité automatique : elle baisse toute seule si la 3D rame.', bas: 'Qualité basse : idéale pour les petits ordinateurs.', moyen: 'Qualité moyenne : ombres, feuillages et textures photo.', haut: 'Qualité haute : eau qui reflète, ombres fines, herbe dense. Pour une carte graphique.'}[e.target.value]); });
+// en Auto, on mesure la fluidité de la 3D libre et on baisse d'un cran si besoin (jamais en dessous de « bas »)
+let mes = {n: 0, t: 0, att: 1.5};
+function mesurer(dt) {
+  if (QPREF !== 'auto' || document.hidden || dt > 0.5) return;
+  if (mes.att > 0) { mes.att -= dt; return; } // laisse passer le chargement
+  mes.n++; mes.t += dt;
+  if (mes.t < 3) return;
+  const fps = mes.n / mes.t, i = NIVQ.indexOf(qualiteCur()); mes = {n: 0, t: 0, att: 0};
+  if (fps < 24 && i > 0) { QAUTO = NIVQ[i - 1]; R && R.setQualite(QAUTO); mes.att = 1.5; toast(`Qualité ajustée automatiquement (${QAUTO === 'bas' ? 'basse' : 'moyenne'}) pour garder une visite fluide.`, 3000); }
+}
+
+const resize = () => { const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); drawMap(); };
+new ResizeObserver(resize).observe(host);
+
+// ---------- scène photo 360° (rendus Cycles) : un réseau de points de vue couvrant tout le domaine
+const photoScene = new THREE.Scene();
+const sphGeo = new THREE.SphereGeometry(400, 128, 64); sphGeo.scale(-1, 1, 1);
+const sphMat = new THREE.MeshBasicMaterial({toneMapped: false, depthWrite: false, depthTest: false, transparent: true, opacity: 1});
+const sph2Mat = sphMat.clone();
+const sphere = new THREE.Mesh(sphGeo, sphMat), sphere2 = new THREE.Mesh(sphGeo, sph2Mat);
+// saisons et époque 1893 dans les vues 360° : étalonnage des couleurs de la photo (végétation, sol, ciel)
+const GRADE = {value: 0}, VIEUX = {value: 0}, DEDANS = {value: 0}; // DEDANS : pièces de la maison, la saison n'y change rien (tableaux gardés intacts)
+const INTERIEURS = new Set(['atelier', 'salle_a_manger', 'salon_bleu', 'cuisine']); // GRADE : 0 été, 1 printemps, 2 automne, 3 hiver
+const GLSL_GRADE = `uniform float uGrade; uniform float uVieux; uniform float uDedans;
+vec3 grade(vec3 c, vec3 m, vec2 uv) {
+  // c : couleur du pixel ; m : couleur floutée autour (niveau de mipmap plus bas) qui sert à décider des zones,
+  // pour des passages doux et sans faire ressortir les blocs de compression de la photo
+  c = pow(max(c, 0.), vec3(1. / 2.2)); m = pow(max(m, 0.), vec3(1. / 2.2));
+  float l = dot(c, vec3(.299, .587, .114)), lm = dot(m, vec3(.299, .587, .114));
+  float mx = max(m.r, max(m.g, m.b)), mn = min(m.r, min(m.g, m.b)), sat = (mx - mn) / max(mx, 1e-3);
+  float vert = smoothstep(.0, .09, m.g - m.b - .25 * max(m.b - m.r, 0.)) * smoothstep(-.06, .04, m.g - m.r) * smoothstep(.04, .2, sat);
+  float peint = 1. - smoothstep(.65, .9, sat) * smoothstep(.3, .45, lm);
+  float ciel = smoothstep(.0, .14, m.b - m.r) * smoothstep(.5, .6, uv.y);
+  float sol = 1. - smoothstep(.34, .47, uv.y);
+  vert *= peint;
+  if (uDedans > .5) {
+  } else if (uGrade > .5 && uGrade < 1.5) {
+    c = mix(c, vec3(c.r * .92, min(1., c.g * 1.1 + .02), c.b * .84), vert);
+  } else if (uGrade > 1.5 && uGrade < 2.5) {
+    vec3 feuille = vec3(l * 1.5 + .05, l * .9, l * .38);
+    c = mix(c, feuille, vert * .75);
+    c *= vec3(1.04, 1., .93);
+  } else if (uGrade > 2.5) {
+    c = mix(c, vec3(l * .95 + .03, l * .9 + .02, l * .84), vert * .85);
+    c = mix(c, vec3(.9, .92, .95) * (.75 + .3 * l), sol * vert * smoothstep(.1, .4, lm) * .8);
+    c = mix(c, vec3(.82, .85, .89) * (.75 + l * .3), ciel * .7);
+    c = mix(c, vec3(l), .22) * vec3(.96, 1., 1.06) + .04;
+  }
+  if (uVieux > .5) {
+    l = dot(c, vec3(.299, .587, .114));
+    c = mix(c, vec3(l * 1.08 + .03, l * .94, l * .74), .92);
+    c = (c - .5) * 1.06 + .5;
+    float d = abs(uv.y - .5) * 2.;
+    c *= 1. - d * d * .25;
+  }
+  return pow(max(c, 0.), vec3(2.2));
+}
+void main() {`;
+// Netteté : les points de vue intermédiaires (pv..) n'existent qu'en 2K, et la HD met un instant à arriver.
+// Pour ces images 2K, on renforce légèrement les contours (masque flou inversé sur 4 pixels voisins) : la photo paraît moins floue.
+const MAP_NETTE = `vec4 sampledDiffuseColor = texture2D(map, vMapUv);
+  if (uNet > 0.) {
+    vec3 autour = texture2D(map, vMapUv + vec2(uTexel.x, 0.)).rgb + texture2D(map, vMapUv - vec2(uTexel.x, 0.)).rgb
+                + texture2D(map, vMapUv + vec2(0., uTexel.y)).rgb + texture2D(map, vMapUv - vec2(0., uTexel.y)).rgb;
+    sampledDiffuseColor.rgb = max(sampledDiffuseColor.rgb + (sampledDiffuseColor.rgb - autour * .25) * uNet, 0.);
+  }
+  diffuseColor *= sampledDiffuseColor;`;
+for (const m of [sphMat, sph2Mat]) {
+  m.userData.net = {value: 0}; m.userData.texel = {value: new THREE.Vector2(1 / 2048, 1 / 1024)};
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uGrade = GRADE; sh.uniforms.uVieux = VIEUX; sh.uniforms.uDedans = DEDANS;
+    sh.uniforms.uNet = m.userData.net; sh.uniforms.uTexel = m.userData.texel;
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform float uNet; uniform vec2 uTexel;\n' + GLSL_GRADE).replace('#include <map_fragment>', MAP_NETTE + '\n  diffuseColor.rgb = grade(diffuseColor.rgb, texture2D(map, vMapUv, 3.5).rgb, vMapUv);');
+  };
+  m.customProgramCacheKey = () => 'pano-saisons';
+}
+// pose une photo sur la sphère et règle la netteté selon sa taille (2K : contours renforcés, HD : rien)
+function poserPano(mat, t) {
+  mat.map = t; mat.needsUpdate = true;
+  const w = t?.image?.width || 2048, h = t?.image?.height || 1024;
+  mat.userData.net.value = w < 3000 ? .55 : 0; mat.userData.texel.value.set(1 / w, 1 / h);
+}
+sphere.rotation.y = sphere2.rotation.y = -Math.PI / 2; sphere2.renderOrder = 1; sphere2.visible = false; photoScene.add(sphere, sphere2);
+const texLoader = new THREE.TextureLoader(); const panoCache = new Map(); // LRU : on garde peu de panoramas en mémoire vidéo
+const MAXANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+function panoTex(nom, hd) {
+  const k = nom + (hd ? '' : '_2k');
+  if (panoCache.has(k)) { const c = panoCache.get(k); panoCache.delete(k); panoCache.set(k, c); return c.p; }
+  const c = {}; c.p = new Promise((res, rej) => { setTimeout(() => rej(new Error('délai')), 20000); texLoader.load(`assets/panos/${k}.webp`, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = MAXANISO; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; c.t = t; res(t); }, undefined, e => { panoCache.delete(k); rej(e); }); });
+  c.p.catch(() => { if (panoCache.get(k) === c) panoCache.delete(k); });
+  panoCache.set(k, c);
+  for (const [k0, c0] of panoCache) { if (panoCache.size <= 4) break; if (!c0.t || c0.t === sphMat.map || c0.t === sph2Mat.map) continue; panoCache.delete(k0); c0.t.dispose(); }
+  return c.p;
+}
+const NOEUDS = (RESEAU.noeuds || []).map(n => ({...n, v: new THREE.Vector3(...B2T(n.pos))}));
+const NOEUD = Object.fromEntries(NOEUDS.map(n => [n.id, n]));
+const noeudDe = e => e && e.pano ? (NOEUD[e.pano] ??= {id: e.pano, pos: e.pos, lieu: e.lieu, etape: e.id, v: new THREE.Vector3(...B2T(e.pos))}) : null;
+let photo = null; // {noeud, sortie}
+let vuePref = 'photo';
+
+// ---------- chargement de la maquette
+const sol = [], murs = [], eau = [], mats = {}, epoque1893 = [];
+function b64(s) { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; }
+const draco = new DRACOLoader(); draco.setDecoderPath('assets/3d/'); draco.setDecoderConfig({type: 'js'});
+function parse(buf, d) { return new Promise((res, rej) => { const l = new GLTFLoader(); if (d) l.setDRACOLoader(draco); l.parse(buf, '', res, rej); }); }
+function fallback() { load.textContent = 'Chargement de la version complète…'; return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/3d/giverny_glb.js'; s.onload = () => res(parse(b64(window.GIVERNY_GLB), false)); s.onerror = rej; document.head.appendChild(s); }); }
+load.textContent = 'Chargement de la visite… 60 %';
+const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 20000));
+Promise.race([parse(b64(window.GIVERNY_DRACO), true), timeout]).catch(fallback).then(setup).catch(e => { load.innerHTML = 'Impossible de charger la visite.<br><br><a class="btn btn--ivoire" href="../plan.html">Passer en mode 2D →</a>'; console.error(e); });
+
+async function setup(g) {
+  g.scene.traverse(o => {
+    if (!o.isMesh) return;
+    let col = '', n = o; while (n && col === '') { col = n.userData?.col ?? ''; n = n.parent; }
+    let nm = '', p = o; while (p) { if (/^(Pont_Japonais|Pont_Glycine|Eau_Nympheas|Eau_Iris|Eau_Bambous)/.test(p.name || '')) { nm = p.name; break; } p = p.parent; }
+    if (nm) epoque1893.push(o);
+    const m = o.material; m.side = THREE.DoubleSide; m.userData.base = m.color.getHex();
+    if (m.name === 'M_Vitre' || m.name === 'M_Serre') { m.transparent = true; m.opacity = 0.45; m.depthWrite = false; }
+    if (m.name === 'M_Eau') { m.transparent = true; m.opacity = 0.9; }
+    (mats[m.name] ??= new Set()).add(m);
+    o.castShadow = col !== 'sol' && col !== 'eau'; o.receiveShadow = true;
+    if (col === 'sol' || col === 'mur' || col === 'eau') o.geometry.computeBoundsTree();
+    if (col === 'sol') sol.push(o); else if (col === 'mur') murs.push(o); else if (col === 'eau') eau.push(o);
+  });
+  scene.add(g.scene); scene.updateMatrixWorld(true);
+  load.textContent = 'Préparation du rendu réaliste…'; await new Promise(r => setTimeout(r, 40));
+  try {
+    R = rendreRealiste({renderer, scene, cam, sun, hemi, amb, SUNOFF, root: g.scene, mats, sol, murs, eau, bounds: [bx[0], bx[1], bz[0], bz[1]], photo: PHOTO, photoBase: 'assets/3d/tex/', resaison: () => saison(SAISON), oeuvres: C.oeuvres.filter(o => !/orangerie|glycines/.test(o.image)).map(o => img(o.image))});
+    appliquerQualite(QPREF);
+  } catch (e) { console.error(e); R = null; }
+  saison('ete'); drawMap(); buildPoints();
+  const q = new URLSearchParams(location.search);
+  const dep = TOUTES.find(e => e.slug === q.get('etape')) || ETAPES.find(e => e.lieu === C.lieux.find(l => l.slug === etat.lieu)?.id) || ETAPES[0];
+  const pv = NOEUD[q.get('pv')];
+  if (pv && !q.get('etape')) { courante = TOUTES.find(e => e.id === pv.etape) || null; await allerNoeud(pv); } else await allerA(dep, {fondu: false});
+  load.remove();
+  if (q.get('oeuvre')) { started = true; ouvrirFiche(dep, q.get('oeuvre')); }
+  else if (!sessionStorage.getItem('giverny.aide')) { $('aide').hidden = false; $('go').focus(); }
+  renderer.setAnimationLoop(tick);
+}
+
+// ---------- joueur et collisions
+const EYE = 1.65, RAD = 0.32, STEP = 0.42;
+const P = {pos: new THREE.Vector3(), yaw: 0, pitch: 0, vy: 0, falling: undefined, goal: null, stuck: 0};
+const ray = new THREE.Raycaster(); ray.firstHitOnly = true;
+const DOWN = new THREE.Vector3(0, -1, 0), tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
+let solEau = null;
+function ground(x, z, fromY) {
+  ray.set(tmp.set(x, fromY, z), DOWN); ray.far = 60;
+  const h = ray.intersectObjects(solEau ??= sol.concat(eau), false)[0];
+  return h ? {y: h.point.y, eau: eau.includes(h.object)} : null;
+}
+function blocked(from, dir, dist) {
+  for (const hgt of [0.35, 1.25]) { ray.set(tmp2.set(from.x, from.y + hgt, from.z), dir); ray.far = dist + RAD; const h = ray.intersectObjects(murs, false)[0]; if (h) return h; }
+  return null;
+}
+const dirN = new THREE.Vector3();
+function tryMove(dx, dz) {
+  const len = Math.hypot(dx, dz); if (len < 1e-5) return false;
+  dirN.set(dx / len, 0, dz / len);
+  const h = blocked(P.pos, dirN, len);
+  if (h) {
+    const n = h.face ? h.face.normal.clone().transformDirection(h.object.matrixWorld) : null; if (!n) return false;
+    n.y = 0; if (n.lengthSq() < 1e-4) return false; n.normalize();
+    const d = dx * n.x + dz * n.z; dx -= d * n.x; dz -= d * n.z;
+    const l2 = Math.hypot(dx, dz); if (l2 < 1e-4) return false;
+    dirN.set(dx / l2, 0, dz / l2); if (blocked(P.pos, dirN, l2)) return false;
+  }
+  const nx = P.pos.x + dx, nz = P.pos.z + dz, g = ground(nx, nz, P.pos.y + STEP + 0.05);
+  if (!g || g.eau || g.y > P.pos.y + STEP) return false;
+  P.pos.x = nx; P.pos.z = nz;
+  if (g.y >= P.pos.y - 0.6) { P.pos.y = g.y; P.vy = 0; } else P.falling = g.y;
+  return true;
+}
+function poser(e) {
+  const p = B2T(e.pos), t = B2T(e.cible);
+  const g = ground(p[0], p[2], p[1] + 0.3); P.pos.set(p[0], g ? g.y : p[1] - EYE, p[2]);
+  if (Math.abs(P.pos.y + EYE - p[1]) > 0.6) P.pos.y = p[1] - EYE; // pont, étage : on garde la hauteur du rendu
+  P.yaw = Math.atan2(-(t[0] - p[0]), -(t[2] - p[2]));
+  P.pitch = Math.max(-1.2, Math.min(1.2, Math.atan2(t[1] - p[1], Math.hypot(t[0] - p[0], t[2] - p[2]))));
+  P.goal = null; P.falling = undefined;
+}
+
+// ---------- étapes, parcours, téléportations
+let courante = null, started = false;
+const ordre = e => ETAPES.findIndex(x => x.id === e.id);
+function listeEtapes() {
+  const vues = new Set(etat.vues);
+  $('listeEtapes').innerHTML = ETAPES.map((e, i) => `<li><button class="e${vues.has(e.id) ? ' vu' : ''}" data-id="${e.id}" aria-current="${courante && courante.id === e.id}"><i aria-hidden="true">${vues.has(e.id) ? '✓' : i + 1}</i>${esc(e.titre)}</button></li>`).join('');
+}
+$('listeEtapes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) allerA(TOUTES.find(x => x.id === +b.dataset.id)); });
+$('replier').addEventListener('click', () => { const p = $('panneau'); const r = touch ? !p.classList.toggle('ouvert-m') : p.classList.toggle('replie'); $('replier').textContent = r ? 'Déplier' : 'Replier'; $('replier').setAttribute('aria-expanded', !r); });
+if (touch) $('replier').textContent = 'Déplier';
+$('suivante').addEventListener('click', () => { const i = courante ? ordre(courante) : -1; allerA(ETAPES[(i + 1) % ETAPES.length]); });
+let enCours = false;
+const photoPossible = () => true; // les saisons et 1893 s'affichent aussi en 360° (étalonnage de la photo)
+async function allerA(e, {fondu = true, vue = null} = {}) {
+  if (!e || enCours) return; enCours = true;
+  try {
+  started = true; $('aide').hidden = true;
+  const fd = $('fondu');
+  const veutPhoto = (vue || vuePref) === 'photo' && e.pano && photoPossible();
+  const fondre = veutPhoto && photo && !photo.sortie; // déjà en 360 : fondu enchaîné entre les deux panoramas
+  if (fondu && !reduce && !fondre) { fd.classList.add('on'); await new Promise(r => setTimeout(r, 330)); }
+  const avant = P.pos.clone();
+  courante = e; poser(e);
+  if (veutPhoto) await entrerPhoto(noeudDe(e), {depuis: avant}); else sortirPhoto(false);
+  majTitre();
+  const v = etat.vues; if (!v.includes(e.id)) { v.push(e.id); etat.vues = v; }
+  $('prog').style.width = Math.round(ETAPES.filter(x => etat.vues.includes(x.id)).length / ETAPES.length * 100) + '%';
+  listeEtapes(); buildPoints();
+  API.enregistrerVisite({parcours: PARC.id, niveau: NIV, etape: e.slug, vues: etat.vues}).then(r => { if (r && r.code) $('code').innerHTML = `Code pour reprendre : <b>${esc(r.code)}</b>`; }).catch(() => {});
+  fd.classList.remove('on');
+  const n = oeuvresDe(e).length;
+  toast(n ? `${n > 1 ? n + ' tableaux' : 'Un tableau'} peint${n > 1 ? 's' : ''} ici : cliquez sur le + pour comparer.` : (photo ? 'Vue 360°. Cliquez sur un cercle au sol pour avancer.' : 'Cliquez au sol pour avancer.'));
+  } finally { enCours = false; $('fondu').classList.remove('on'); }
+}
+function majUrl(q) { try { const u = new URLSearchParams(location.search); for (const k of ['etape', 'pv']) u.delete(k); for (const [k, v] of Object.entries(q)) u.set(k, v); history.replaceState(null, '', '?' + u); } catch (_) {} }
+function majTitre() {
+  const ici = photo && !photo.sortie && !photo.noeud.etape ? photo.noeud : null;
+  if (ici) majUrl({pv: ici.id}); else if (courante && dist(courante) <= 8) majUrl({etape: courante.slug});
+  if (ici) {
+    const L = LIEU[ici.lieu] || LIEU[courante?.lieu], pres = TOUTES.map(x => ({x, d: dist(x)})).sort((a, b) => a.d - b.d)[0]; if (!pres) return;
+    $('ou').textContent = `${L ? L.nom : 'Giverny'} · point de vue 360°`;
+    $('titreEtape').textContent = `Près de « ${pres.x.titre} »`; document.title = `${L ? L.nom : 'Giverny'} · Visite 3D · Giverny`;
+    $('mode2d').href = '../plan.html?etape=' + pres.x.slug; return;
+  }
+  const e = courante;
+  if (!e || dist(e) > 8) { // promenade libre, loin de toute étape
+    const pres = TOUTES.map(x => ({x, d: dist(x)})).sort((a, b) => a.d - b.d)[0]; if (!pres) return;
+    $('ou').textContent = `${LIEU[pres.x.lieu].nom} · promenade libre`; $('titreEtape').textContent = `Près de « ${pres.x.titre} »`; return;
+  }
+  const i = ordre(e), L = LIEU[e.lieu];
+  $('ou').textContent = `${L.nom} · ${i >= 0 ? `étape ${i + 1} / ${ETAPES.length}` : 'hors parcours'}`;
+  $('titreEtape').textContent = e.titre; document.title = e.titre + ' · Visite 3D · Giverny';
+  $('mode2d').href = '../plan.html?etape=' + e.slug;
+}
+// déplacement 360° vers un point de vue (étape ou point intermédiaire)
+async function allerNoeud(n) {
+  if (!n || enCours) return;
+  if (photo && photo.noeud === n) return;
+  if (n.etape) { const e = TOUTES.find(x => x.id === n.etape); if (e) return allerA(e, {vue: 'photo'}); }
+  enCours = true;
+  try {
+    started = true; $('aide').hidden = true;
+    const avant = P.pos.clone(), p = n.v, g = ground(p.x, p.z, p.y + 0.3);
+    const az = Math.atan2(-(p.x - avant.x), -(p.z - avant.z)); // on se tourne dans le sens de la marche si on part vers l'arrière
+    if (Math.hypot(p.x - avant.x, p.z - avant.z) > 1 && Math.abs(Math.atan2(Math.sin(az - P.yaw), Math.cos(az - P.yaw))) > 1.6) P.yaw = az;
+    P.pos.set(p.x, g ? g.y : p.y - EYE, p.z); P.goal = null; P.falling = undefined;
+    await entrerPhoto(n, {depuis: avant}); majTitre(); listeEtapes(); buildPoints();
+  } finally { enCours = false; }
+  if (document.activeElement && document.activeElement.classList?.contains('pas')) cv.focus();
+}
+
+// ---------- vue photo 360°
+let fondu360 = null;
+async function entrerPhoto(n, {depuis = null, instant = false} = {}) {
+  if (!n) { sortirPhoto(false); return; }
+  try {
+    // HD voulue ? Elle ne dépend plus de la qualité 3D : la vue 360° est légère à afficher, même quand la 3D libre a baissé
+    // la qualité automatiquement (avant, la HD n'était alors plus jamais chargée et la photo restait floue).
+    const veutHD = n.hd !== false && hdPossible();
+    let t = panoCache.get(n.id)?.t; // HD déjà en mémoire : affichée tout de suite
+    if (!t && veutHD) { // HD souvent déjà préchargée par le navigateur : on l'attend un court instant avant de montrer la 2K floue
+      const hdP = panoTex(n.id, true); hdP.catch(() => {});
+      t = await Promise.race([hdP, new Promise(r => setTimeout(r, 450))]).catch(() => null);
+    }
+    if (!t) t = await panoTex(n.id, false);
+    const avait = photo && !photo.sortie && sphMat.map && !reduce && !instant;
+    if (avait) { // l'ancien panorama glisse vers l'arrière en s'effaçant : impression d'avancer
+      poserPano(sph2Mat, sphMat.map); sph2Mat.opacity = 1; sphere2.visible = true;
+      const dir = depuis ? n.v.clone().sub(depuis).setY(0) : new THREE.Vector3(); const L = Math.min(dir.length(), 40); if (L > 0.01) dir.normalize();
+      fondu360 = {t0: performance.now(), dir, L};
+    }
+    poserPano(sphMat, t); sphMat.opacity = 1;
+    photo = {noeud: n}; DEDANS.value = INTERIEURS.has(n.id) ? 1 : 0;
+    if (veutHD && t.image?.width < 3000) chargerHD(n);
+    const hdOk = hdPossible();
+    voisins(n).slice(0, 4).forEach((m, i) => { const im = new Image(); im.src = `assets/panos/${m.id}${hdOk && i < 2 && m.hd !== false ? '' : '_2k'}.webp`; }); // préchargement (HD pour les 2 plus proches : moins de flou en arrivant)
+    placerAnneaux();
+  } catch (err) { console.warn(err); photo = null; for (const q of PAS) q.el.remove(); PAS = []; toast('Cette vue 360° n’a pas pu être chargée : affichage en 3D libre.'); }
+  majVues();
+}
+// HD en photo 360° partout sauf sur téléphone ou en mode économie de données (mémoire et forfait)
+function hdPossible() { return !touch && !(navigator.connection && navigator.connection.saveData) || qualiteCur() === 'haut'; }
+// charge la HD du point de vue ; si elle échoue (réseau lent, délai dépassé), on réessaie une fois après 2 s
+function chargerHD(n, essai = 0) {
+  panoTex(n.id, true).then(hd => { if (photo && !photo.sortie && photo.noeud === n) poserPano(sphMat, hd); })
+    .catch(() => { if (essai < 1) setTimeout(() => { if (photo && photo.noeud === n) chargerHD(n, essai + 1); }, 2000); });
+}
+function sortirPhoto(anim = true) {
+  sphere2.visible = false; fondu360 = null; for (const q of PAS) q.el.remove(); PAS = [];
+  if (!photo) { majVues(); return; }
+  if (anim && !reduce) { const t0 = performance.now(); const f = () => { const k = Math.min(1, (performance.now() - t0) / 450); sphMat.opacity = 1 - k; if (k < 1 && photo) requestAnimationFrame(f); else { photo = null; sphMat.opacity = 1; } }; photo.sortie = true; f(); }
+  else photo = null;
+  majVues(); majTitre();
+}
+function majVues() { const ph = !!(photo && !photo.sortie); for (const b of $('vues').children) b.setAttribute('aria-pressed', (b.dataset.v === 'photo') === ph); $('aideBas').textContent = ph ? 'Glisser pour regarder · cliquer sur un cercle au sol pour avancer · Z ou ↑' : 'Glisser pour regarder · cliquer au sol pour avancer · ZQSD ou flèches'; }
+// voisins visibles d'un point de vue (ligne de vue dégagée), calculés une fois
+const LOSDIR = new THREE.Vector3();
+let noeudsPrets = false;
+function voisins(n) {
+  if (!noeudsPrets) { noeudsPrets = true; TOUTES.forEach(noeudDe); }
+  if (n.vois) return n.vois;
+  const tous = Object.values(NOEUD).filter(m => m !== n).map(m => ({m, d: n.v.distanceTo(m.v)})).sort((a, b) => a.d - b.d);
+  const ok = [];
+  for (const {m, d} of tous) {
+    if (d > 40) break; if (d < 0.05) continue;
+    LOSDIR.subVectors(m.v, n.v).normalize(); ray.set(n.v, LOSDIR); ray.far = d;
+    if (!ray.intersectObjects(murs, false).length) ok.push(m);
+  }
+  if (ok.length < 2) for (const {m, d} of tous.slice(0, 3)) if (!ok.includes(m) && d >= 0.05 && d < 60) ok.push(m); // jamais d'impasse
+  return n.vois = ok;
+}
+// cercles posés au sol sur les points de vue voisins (comme Street View) : boutons cliquables
+const ANN = []; let PAS = [];
+function placerAnneaux() {
+  for (const q of PAS) q.el.remove(); PAS = [];
+  if (!photo) return;
+  for (const m of voisins(photo.noeud)) {
+    const g = ground(m.v.x, m.v.z, m.v.y + 0.3), b = document.createElement('button'); b.className = 'pt pas';
+    const nom = m.etape ? TOUTES.find(x => x.id === m.etape)?.titre : null;
+    b.innerHTML = `<span class="o" aria-hidden="true">↑</span><span class="t">${esc(nom || 'Avancer')}</span>`;
+    const az = Math.atan2(-(m.v.x - photo.noeud.v.x), -(m.v.z - photo.noeud.v.z)), da = Math.atan2(Math.sin(az - P.yaw), Math.cos(az - P.yaw));
+    const sens = Math.abs(da) < 0.6 ? 'devant' : Math.abs(da) > 2.5 ? 'derrière' : da > 0 ? 'à gauche' : 'à droite';
+    b.setAttribute('aria-label', nom ? `Aller à : ${nom} (${sens})` : `Avancer vers le point de vue ${sens}, à ${Math.round(photo.noeud.v.distanceTo(m.v))} m`);
+    b.addEventListener('click', ev => { ev.stopPropagation(); allerNoeud(m); });
+    ptsHost.append(b); PAS.push({el: b, v: new THREE.Vector3(m.v.x, (g ? g.y : m.v.y - EYE) + 0.05, m.v.z), m});
+  }
+}
+// choisit le point de vue visé par un clic / un survol (direction du regard)
+const visDir = new THREE.Vector3(), visTo = new THREE.Vector3();
+function noeudVise(cx, cy) {
+  if (!photo) return null;
+  const r = cv.getBoundingClientRect(); ndc.set((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, cam); visDir.copy(ray.ray.direction);
+  let best = null, bs = 1e9;
+  for (const m of voisins(photo.noeud)) {
+    const g = ground(m.v.x, m.v.z, m.v.y + 0.3); visTo.set(m.v.x, (g ? g.y : m.v.y - EYE), m.v.z).sub(cam.position);
+    const d = visTo.length(), ang = visDir.angleTo(visTo.normalize());
+    const lim = Math.max(0.06, Math.atan(2.2 / d)); // tolérance plus large pour les points proches
+    if (ang < lim * 1.6 && ang / lim < bs) { bs = ang / lim; best = m; }
+  }
+  return best;
+}
+function avancer360(sens) { // Z / ↑ : point de vue le plus proche dans la direction du regard
+  if (!photo || enCours) return;
+  const fx = -Math.sin(P.yaw) * sens, fz = -Math.cos(P.yaw) * sens; let best = null, bs = 1e9;
+  for (const m of voisins(photo.noeud)) { const dx = m.v.x - photo.noeud.v.x, dz = m.v.z - photo.noeud.v.z, d = Math.hypot(dx, dz), c = (dx * fx + dz * fz) / d;
+    if (c > Math.cos(0.75) && d * (2 - c) < bs) { bs = d * (2 - c); best = m; } }
+  if (best) allerNoeud(best); else toast('Pas de point de vue dans cette direction : tournez-vous.', 1800);
+}
+const noeudProche = (x, z) => Object.values(NOEUD).map(m => ({m, d: Math.hypot(m.v.x - x, m.v.z - z)})).sort((a, b) => a.d - b.d)[0]?.m;
+$('vues').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; vuePref = b.dataset.v;
+  if (vuePref === 'photo') {
+    const n = noeudProche(P.pos.x, P.pos.z);
+    if (n) allerNoeud(n); else { const e2 = TOUTES.filter(x => x.pano).map(x => ({x, d: dist(x)})).sort((a, b) => a.d - b.d)[0]; if (e2) allerA(e2.x, {vue: 'photo'}); }
+  } else sortirPhoto();
+});
+
+// ---------- points interactifs (tableaux + téléportations)
+const ptsHost = $('points'); let PTS = [];
+function buildPoints() {
+  ptsHost.innerHTML = ''; PTS = [];
+  const ids = new Set(ETAPES.map(e => e.id));
+  for (const e of TOUTES) {
+    const ov = oeuvresDe(e);
+    if (ov.length) { // « + » posé sur le motif peint
+      const t = B2T(e.cible); const b = document.createElement('button'); b.className = 'pt';
+      b.innerHTML = `<span class="o" aria-hidden="true">+</span><span class="t">${esc(ov[0].titre)}, ${esc(ov[0].annee)}${ov.length > 1 ? ` (+${ov.length - 1})` : ''}</span>`;
+      b.setAttribute('aria-label', `Ouvrir le tableau ${ov[0].titre}, ${ov[0].annee}`);
+      b.addEventListener('click', ev => { ev.stopPropagation(); if (courante !== e && dist(e) > 6) allerA(e).then(() => ouvrirFiche(e)); else ouvrirFiche(e); });
+      ptsHost.append(b); PTS.push({el: b, v: new THREE.Vector3(t[0], t[1] + 0.6, t[2]), e, k: 'oeuvre'});
+    }
+    if (ids.has(e.id) || ov.length) { // rond de téléportation posé à l’emplacement de l’étape
+      const p = B2T(e.pos); const b = document.createElement('button'); b.className = 'pt saut';
+      const i = ordre(e);
+      b.innerHTML = `<span class="o" aria-hidden="true">${i >= 0 ? i + 1 : '•'}</span><span class="t">${esc(e.titre)}</span>`;
+      b.setAttribute('aria-label', `Aller à l’étape ${e.titre}`);
+      b.addEventListener('click', ev => { ev.stopPropagation(); allerA(e); });
+      ptsHost.append(b); PTS.push({el: b, v: new THREE.Vector3(p[0], p[1] - 0.2, p[2]), e, k: 'saut'});
+    }
+  }  PAS = []; if (photo && !photo.sortie) placerAnneaux();
+}
+const dist = e => { const p = B2T(e.pos); return Math.hypot(p[0] - P.pos.x, p[2] - P.pos.z); };
+const pv = new THREE.Vector3(), camDir = new THREE.Vector3();
+function majPoints() {
+  const w = host.clientWidth, h = host.clientHeight; cam.getWorldDirection(camDir);
+  for (const q of PAS) {
+    pv.copy(q.v).sub(cam.position); const d = pv.length(); let vis = !!photo && !photo.sortie && pv.dot(camDir) > 0.2 * d;
+    if (vis) { pv.copy(q.v).project(cam); vis = Math.abs(pv.x) < 1.02 && Math.abs(pv.y) < 1.02; }
+    q.el.style.display = vis ? '' : 'none';
+    if (vis) { const k = Math.max(0.55, Math.min(1.15, 6 / Math.max(d, 1) + 0.45)); q.el.style.transform = `translate(${(pv.x + 1) / 2 * w - 22}px,${(1 - pv.y) / 2 * h - 22}px) scale(${k.toFixed(3)})`; }
+  }
+  for (const q of PTS) {
+    const d = dist(q.e); let vis;
+    if (q.k === 'oeuvre') vis = d < 14; else vis = d > 4 && d < 110 && !(photo && !photo.sortie && PAS.some(x => x.m.etape === q.e.id));
+    if (vis) { pv.copy(q.v).sub(cam.position); vis = pv.dot(camDir) > 0.5; }
+    if (vis) { pv.copy(q.v).project(cam); vis = Math.abs(pv.x) < 1.05 && Math.abs(pv.y) < 1.05; }
+    q.el.style.display = vis ? '' : 'none';
+    if (vis) { q.el.style.transform = `translate(${(pv.x + 1) / 2 * w - (q.k === 'saut' ? 17 : 22)}px,${(1 - pv.y) / 2 * h - (q.k === 'saut' ? 17 : 22)}px)`; q.el.style.opacity = q.k === 'saut' ? Math.max(0.55, 1 - d / 140) : 1; }
+  }
+}
+
+// ---------- entrées : glisser pour regarder, clic au sol pour avancer
+const cv = renderer.domElement; cv.tabIndex = 0; cv.setAttribute('aria-label', 'Vue 3D du jardin : glisser pour regarder, cliquer au sol pour avancer');
+const keys = new Set();
+const champ = t => t.closest('input,textarea,select,dialog,[contenteditable],.fiche');
+addEventListener('keydown', e => {
+  if (champ(e.target)) return;
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code) && (e.target === cv || e.target === document.body)) e.preventDefault();
+  keys.add(e.code); P.goal = null;
+  if (photo && !photo.sortie && !e.repeat) { if (['KeyW', 'ArrowUp'].includes(e.code)) avancer360(1); else if (['KeyS', 'ArrowDown'].includes(e.code)) avancer360(-1); }
+});
+addEventListener('keyup', e => keys.delete(e.code));
+addEventListener('blur', () => keys.clear());
+let drag = null;
+const ndc = new THREE.Vector2();
+function viser(cx, cy) {
+  const r = cv.getBoundingClientRect(); ndc.set((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, cam); ray.far = 140;
+  const h = ray.intersectObjects(sol.concat(murs, eau), false)[0];
+  if (!h || !sol.includes(h.object)) return null;
+  if (h.face) { const n = h.face.normal.clone().transformDirection(h.object.matrixWorld); if (n.y < 0.6) return null; }
+  return h.point;
+}
+// anneau de visée au sol
+const anneau = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.42, 40), new THREE.MeshBasicMaterial({color: '#F9F6EC', transparent: true, opacity: 0.85, depthTest: false, side: THREE.DoubleSide}));
+anneau.rotation.x = -Math.PI / 2; anneau.renderOrder = 10; anneau.visible = false;
+const cible = anneau.clone(); cible.material = new THREE.MeshBasicMaterial({color: '#D3968C', transparent: true, opacity: 0.95, depthTest: false, side: THREE.DoubleSide}); cible.visible = false;
+const sceneUI = new THREE.Scene(); sceneUI.add(anneau, cible);
+let survol = 0;
+cv.addEventListener('pointerdown', e => { if (e.button > 0) return; drag = {id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), moved: false}; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => {
+  if (drag && drag.id === e.pointerId) {
+    const k = e.pointerType === 'touch' ? 0.006 : 0.0042;
+    if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 5) drag.moved = true;
+    if (drag.moved) look(e.clientX - drag.x, e.clientY - drag.y, k);
+    drag.x = e.clientX; drag.y = e.clientY; anneau.visible = false; return;
+  }
+  if (e.pointerType !== 'mouse') return;
+  const now = performance.now(); if (now - survol < 40) return; survol = now;
+  if (photo && !photo.sortie) { const n = noeudVise(e.clientX, e.clientY); for (const q of PAS) q.el.classList.toggle('vise', q.m === n); cv.classList.toggle('vise', !!n); anneau.visible = false; return; }
+  const p = viser(e.clientX, e.clientY);
+  anneau.visible = !!p; cv.classList.toggle('vise', !!p);
+  if (p) anneau.position.set(p.x, p.y + 0.03, p.z);
+});
+cv.addEventListener('pointerleave', () => { anneau.visible = false; });
+cv.addEventListener('pointerup', e => {
+  if (!drag || drag.id !== e.pointerId) return;
+  const clic = !drag.moved && performance.now() - drag.t < 450; drag = null;
+  if (!clic) return;
+  if (photo && !photo.sortie && voisins(photo.noeud).length) { const n = noeudVise(e.clientX, e.clientY); if (n) allerNoeud(n); else toast('Cliquez sur un cercle au sol pour avancer, ou passez en 3D libre.', 2200); return; }
+  const p = viser(e.clientX, e.clientY); if (!p) return;
+  started = true; $('aide').hidden = true;
+  if (photo) sortirPhoto();
+  P.goal = new THREE.Vector3(p.x, p.y, p.z); P.stuck = 0;
+  cible.position.set(p.x, p.y + 0.03, p.z); cible.visible = true;
+});
+function look(dx, dy, k) { P.yaw -= dx * k; P.pitch = Math.max(-1.25, Math.min(1.25, P.pitch - dy * k)); }
+// joystick tactile
+const joy = $('joy'), joyk = $('joyk'); let J = {x: 0, y: 0, id: null};
+if (touch) joy.style.display = 'block';
+joy.addEventListener('pointerdown', e => { J.id = e.pointerId; joy.setPointerCapture(e.pointerId); joyMove(e); e.stopPropagation(); P.goal = null; });
+joy.addEventListener('pointermove', e => { if (J.id === e.pointerId) joyMove(e); });
+const joyEnd = e => { if (J.id === e.pointerId) { J = {x: 0, y: 0, id: null}; joyk.style.transform = ''; } };
+joy.addEventListener('pointerup', joyEnd); joy.addEventListener('pointercancel', joyEnd);
+function joyMove(e) { const r = joy.getBoundingClientRect(); let x = (e.clientX - r.left - r.width / 2) / (r.width / 2), y = (e.clientY - r.top - r.height / 2) / (r.height / 2); const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } J.x = x; J.y = y; joyk.style.transform = `translate(${x * 33}px,${y * 33}px)`; }
+$('go').addEventListener('click', () => { started = true; $('aide').hidden = true; sessionStorage.setItem('giverny.aide', 1); cv.focus(); });
+
+// ---------- saisons et époques
+let SAISON = 'ete', EPOQUE = 'auj';
+function saison(s) {
+  SAISON = s;
+  for (const [name, set] of Object.entries(mats)) for (const m of set) { const c = SAISONS[name]?.[s]; m.color.set(c ? c : m.userData.base); }
+  scene.background.set(s === 'hiver' ? '#D9DEE1' : s === 'automne' ? '#D8DCD6' : '#CFE0E8'); scene.fog.color.copy(scene.background);
+  for (const b of $('saisons').children) b.setAttribute('aria-pressed', b.dataset.s === s);
+  if (R) R.afterSaison(s); renderer.shadowMap.needsUpdate = true;
+  GRADE.value = {printemps: 1, automne: 2, hiver: 3}[s] || 0;
+}
+$('saisons').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; saison(b.dataset.s); if (photo && !photo.sortie) toast(DEDANS.value ? 'Dans la maison, la saison ne change pas les couleurs des tableaux.' : b.dataset.s === 'ete' ? 'Vue 360° en été.' : 'Vue 360° : la photo est recolorée pour montrer la saison.', 2200); });
+const EPO = {'1893': 'En 1893, Monet vient d’acheter le terrain du jardin d’eau : pas encore d’étang fleuri ni de pont japonais.', '1926': 'Décembre 1926 : le jardin tel que Monet le laisse à sa mort.', auj: 'Le jardin d’aujourd’hui, restauré et ouvert au public.'};
+function setEpoque(v) {
+  EPOQUE = v; for (const b of $('epoques').children) b.setAttribute('aria-pressed', b.dataset.e === v);
+  for (const o of epoque1893) o.visible = v !== '1893'; renderer.shadowMap.needsUpdate = true;
+  cv.style.filter = v === '1926' ? 'sepia(.35) saturate(.85) contrast(1.05)' : '';
+  VIEUX.value = v === '1893' ? 1 : 0;
+  toast(EPO[v] + (v === '1893' && photo && !photo.sortie ? ' En vue 360°, la photo est d’aujourd’hui : passez en 3D libre pour voir le jardin sans l’étang ni le pont.' : ''), v === '1893' && photo ? 5000 : undefined);
+}
+$('epoques').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setEpoque(b.dataset.e); });
+
+// ---------- fiche de l’œuvre (V7) et comparateur
+let ficheE = null, ficheO = null;
+function texteNiveau(e) { return NIV === 'debutant' ? e.texte_debutant : e.texte_expert; }
+async function ouvrirFiche(e, slug) {
+  const ov = oeuvresDe(e); if (!ov.length) return;
+  ficheE = e; ficheO = ov.find(o => o.slug === slug) || ov[0];
+  $('fMinis').innerHTML = ov.length > 1 ? ov.map(o => `<button data-s="${esc(o.slug)}" aria-pressed="${o === ficheO}" aria-label="${esc(o.titre)}, ${esc(o.annee)}"><img src="${img(o.image)}" alt=""></button>`).join('') : '';
+  const o = ficheO;
+  $('fImg').src = img(o.image); $('fImg').alt = `Claude Monet, ${o.titre}, ${o.annee}`;
+  $('fEtape').textContent = `${ordre(e) >= 0 ? 'Étape ' + (ordre(e) + 1) + ' · ' : ''}${e.titre}`;
+  $('fTitre').textContent = o.titre; $('fMeta').textContent = ['Claude Monet', o.annee, o.technique.toLowerCase()].filter(Boolean).join(' · ');
+  $('p1').innerHTML = `<span class="badge">Niveau ${esc(API.NIVEAUX[NIV])}</span><p>${esc(o.description)}</p><p>${esc(texteNiveau(e))}</p>
+   <dl><dt>Date</dt><dd>${esc(o.annee)}</dd><dt>Technique</dt><dd>${esc(o.technique)}</dd>${o.dimensions ? `<dt>Format</dt><dd>${esc(o.dimensions)}</dd>` : ''}<dt>Musée</dt><dd>${esc(o.musee)}</dd>${o.titre_original ? `<dt>Titre</dt><dd lang="en">${esc(o.titre_original)}</dd>` : ''}</dl>
+   <p style="font-size:12px"><a href="${esc(o.source)}" target="_blank" rel="noopener">Source de la notice</a> · ${esc(o.credit)}</p>`;
+  const vue = e.pano ? `assets/img/${e.pano}_vue.webp` : capture();
+  $('p2').innerHTML = `<p style="font-size:14px;margin-top:0">Faites glisser le curseur : à gauche le tableau, à droite le même point de vue dans la maquette, rendu de façon photoréaliste.</p>
+   <div class="comparateur" style="--x:50%"><img src="${vue}" alt="Le lieu aujourd’hui, dans la maquette 3D"><img class="haut" src="${img(o.image)}" alt="Le tableau de Monet"><span class="poignee"></span><span class="tag g">Tableau · ${esc(o.annee)}</span><span class="tag d">Scène 3D · aujourd’hui</span><input type="range" min="0" max="100" value="50" aria-label="Comparer le tableau et le lieu"></div>
+   <p style="font-size:14px">${esc(NIV === 'debutant' ? 'Monet a-t-il tout peint exactement ? Cherchez ce qu’il a gardé et ce qu’il a laissé de côté.' : 'Comparez le cadrage : Monet resserre le motif, supprime l’horizon et aplatit la profondeur.')}</p>`;
+  const comp = $('p2').querySelector('.comparateur'); comp.querySelector('input').addEventListener('input', ev => comp.style.setProperty('--x', ev.target.value + '%'));
+  const regs = await API.contributions(e.id); $('nReg').textContent = regs.length;
+  $('p3').innerHTML = (regs.map(r => `<div class="regard">${r.image ? `<img src="${esc(r.image)}" alt="${esc(r.contenu)}" style="margin-bottom:8px">` : ''}<q>${esc(r.contenu)}</q><div class="manu">${esc(r.pseudo)}</div></div>`).join('') || '<p>Pas encore de regard publié sur cette étape. Soyez le premier !</p>');
+  onglet('t1');
+  const f = $('fiche'); if (!f.classList.contains('ouverte')) retourFocus = document.activeElement; f.inert = false; f.classList.add('ouverte'); $('fTitre').focus();
+}
+function capture() { renderer.render(photo ? photoScene : scene, cam); try { return renderer.domElement.toDataURL('image/webp', 0.85); } catch (_) { return ''; } }
+let retourFocus = null;
+function fermerFiche() { const f = $('fiche'); f.classList.remove('ouverte'); f.inert = true; speechSynthesis?.cancel(); (retourFocus && retourFocus.isConnected ? retourFocus : cv).focus(); }
+$('fFermer').addEventListener('click', fermerFiche);
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('fiche').classList.contains('ouverte') && !$('dlg').open) fermerFiche(); });
+$('fMinis').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ouvrirFiche(ficheE, b.dataset.s); });
+function onglet(id) { for (const t of ['t1', 't2', 't3']) { $(t).setAttribute('aria-selected', t === id); $('p' + t[1]).hidden = t !== id; } }
+document.querySelector('.onglets').addEventListener('click', e => { const b = e.target.closest('button'); if (b) onglet(b.id); });
+document.querySelector('.onglets').addEventListener('keydown', e => { const t = ['t1', 't2', 't3'], i = t.indexOf(e.target.id); if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = t[(i + (e.key === 'ArrowRight' ? 1 : 2)) % 3]; onglet(n); $(n).focus(); } });
+// lecture vocale
+function dire(txt) { if (!('speechSynthesis' in window)) { toast('La lecture vocale n’est pas disponible dans ce navigateur.'); return; } speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = 'fr-FR'; u.rate = 0.98; speechSynthesis.speak(u); }
+$('ecouter').addEventListener('click', () => { const o = ficheO; dire(`${o.titre}, ${o.annee}. ${o.description} ${texteNiveau(ficheE)}`); });
+$('audio').addEventListener('click', () => { const on = $('audio').getAttribute('aria-pressed') !== 'true'; $('audio').setAttribute('aria-pressed', on); if (on && courante) dire(`${courante.titre}. ${texteNiveau(courante)}`); else speechSynthesis?.cancel(); });
+$('plein').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); });
+
+// ---------- contribution (V8 / V10)
+let typeC = 'commentaire';
+$('contribuer').addEventListener('click', () => {
+  $('dTitre').textContent = ficheE.titre; $('dBandeau').style.backgroundImage = `url(${img(ficheO.image)})`;
+  $('dMsg').innerHTML = ''; $('dForm').reset(); setType('commentaire'); $('dN').textContent = 0; $('dApercu').textContent = 'APERÇU'; $('dNom').textContent = 'Choisir une image';
+  $('dlg').showModal(); $('dPseudo').focus();
+});
+function setType(t) { typeC = t; for (const b of document.querySelectorAll('#dlg [data-t]')) b.setAttribute('aria-pressed', b.dataset.t === t); $('dCom').hidden = t !== 'commentaire'; $('dImg').hidden = t !== 'image'; $('dTexte').required = t === 'commentaire'; $('dFichier').required = t === 'image'; $('dOkTxt').textContent = t === 'image' ? 'Je certifie être l’auteur de cette création (ou la publier au nom de ma classe) et j’autorise sa diffusion sur le site.' : 'J’accepte la charte de participation. Ma contribution sera visible après validation par l’administrateur.'; }
+$('dlg').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) setType(b.dataset.t); });
+$('dTexte').addEventListener('input', e => { $('dN').textContent = e.target.value.length; });
+$('dFichier').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const ok = ['image/jpeg', 'image/png', 'image/webp'].includes(f.type) && f.size <= 2 * 1024 * 1024;
+  $('dNom').textContent = f.name; $('dInfo').textContent = `${f.type.split('/')[1].toUpperCase()} · ${(f.size / 1048576).toFixed(1).replace('.', ',')} Mo · ${ok ? '✓ format accepté' : '✕ format ou poids refusé'}`;
+  if (ok) { const u = URL.createObjectURL(f); $('dApercu').innerHTML = `<img src="${u}" alt="">`; } else e.target.value = '';
+});
+$('dForm').addEventListener('submit', async e => {
+  if (e.submitter && e.submitter.value === 'annuler') return;
+  e.preventDefault();
+  if (!$('dForm').reportValidity()) return;
+  const fd = new FormData($('dForm')); fd.set('type', typeC); fd.set('etape', ficheE.id); if (typeC !== 'image') fd.delete('image'); else fd.delete('contenu');
+  $('dEnvoyer').disabled = true;
+  try { const r = await API.contribuer(fd); if (r.ok) { $('dMsg').innerHTML = '<p class="msg ok">Merci ! Votre contribution sera publiée après validation par l’administrateur.</p>'; setTimeout(() => $('dlg').close(), 1800); } else $('dMsg').innerHTML = `<p class="msg err">${esc(r.erreur || 'Envoi impossible.')}</p>`; }
+  catch (_) { $('dMsg').innerHTML = '<p class="msg err">Envoi impossible, réessayez plus tard.</p>'; }
+  $('dEnvoyer').disabled = false;
+});
+
+// ---------- plan
+const mc = $('carteCv'), mx = mc.getContext('2d');
+const all = [PLAN.clos, PLAN.jardin_eau].flat(); const bx = [Math.min(...all.map(p => p[0])) - 8, Math.max(...all.map(p => p[0])) + 8], bz = [Math.min(...all.map(p => p[1])) - 8, Math.max(...all.map(p => p[1])) + 8];
+let MS = 1, MO = [0, 0], mapBg = null;
+const toMap = (x, z) => [MO[0] + (x - bx[0]) * MS, MO[1] + (z - bz[0]) * MS];
+function drawMap() {
+  const r = mc.getBoundingClientRect(), d = Math.min(devicePixelRatio, 2); if (!r.width) return;
+  mc.width = r.width * d; mc.height = r.height * d;
+  MS = Math.min(mc.width / (bx[1] - bx[0]), mc.height / (bz[1] - bz[0])); MO = [(mc.width - (bx[1] - bx[0]) * MS) / 2, (mc.height - (bz[1] - bz[0]) * MS) / 2];
+  const o = document.createElement('canvas'); o.width = mc.width; o.height = mc.height; const c = o.getContext('2d');
+  const poly = (pts, fill, stroke, w = 1, close = true) => { c.beginPath(); pts.forEach((p, i) => { const [a, b] = toMap(p[0], p[1]); i ? c.lineTo(a, b) : c.moveTo(a, b); }); if (close) c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = w * d; c.stroke(); } };
+  poly(PLAN.clos, '#DCDFC6', null); poly(PLAN.jardin_eau, '#C9D3B0', null);
+  poly(PLAN.route, null, '#C6D0B8', 5, false);
+  poly(PLAN.grande_allee, null, '#F9F6EC', 2.5, false);
+  poly(PLAN.ru, null, '#105666', 2, false); poly(PLAN.bassin, '#105666', null);
+  poly(PLAN.maison, '#E2A59C', null); poly(PLAN.annexe, '#E2A59C', null); poly(PLAN.atelier, '#cfc4b0', null);
+  poly(PLAN.pont_japonais, null, '#839958', 3, false); poly(PLAN.tunnel, null, '#105666', 2, false);
+  for (const e of TOUTES) { const p = B2T(e.pos); const [a, b] = toMap(p[0], p[2]); c.fillStyle = oeuvresDe(e).length ? '#D3968C' : '#F9F6EC'; c.beginPath(); c.arc(a, b, 3.2 * d, 0, 7); c.fill(); }
+  mapBg = o;
+}
+function drawPlayer() {
+  if (!mapBg) return; mx.clearRect(0, 0, mc.width, mc.height); mx.drawImage(mapBg, 0, 0);
+  const d = Math.min(devicePixelRatio, 2), [a, b] = toMap(P.pos.x, P.pos.z);
+  mx.save(); mx.translate(a, b); mx.rotate(-P.yaw);
+  mx.fillStyle = 'rgba(211,150,140,.45)'; mx.beginPath(); mx.moveTo(0, 0); mx.arc(0, 0, 20 * d, -Math.PI / 2 - 0.6, -Math.PI / 2 + 0.6); mx.closePath(); mx.fill();
+  mx.fillStyle = '#D3968C'; mx.strokeStyle = '#F9F6EC'; mx.lineWidth = 2 * d; mx.beginPath(); mx.arc(0, 0, 5 * d, 0, 7); mx.fill(); mx.stroke(); mx.restore();
+}
+$('carte').addEventListener('click', e => {
+  const r = mc.getBoundingClientRect(), d = mc.width / r.width;
+  const x = bx[0] + ((e.clientX - r.left) * d - MO[0]) / MS, z = bz[0] + ((e.clientY - r.top) * d - MO[1]) / MS;
+  const proche = TOUTES.map(s => ({s, d: Math.hypot(B2T(s.pos)[0] - x, B2T(s.pos)[2] - z)})).sort((a, b) => a.d - b.d)[0];
+  if (proche.d < 6) { allerA(proche.s); return; }
+  if (vuePref === 'photo' && photoPossible()) { const n = noeudProche(x, z); if (n) { allerNoeud(n); return; } }
+  for (const rr of [0, 1.5, 3, 5]) for (let k = 0; k < 8; k++) {
+    const xx = x + rr * Math.cos(k * 0.785), zz = z + rr * Math.sin(k * 0.785), g = ground(xx, zz, 30);
+    if (g && !g.eau && g.y < 1) { sortirPhoto(false); P.pos.set(xx, g.y, zz); P.goal = null; started = true; $('aide').hidden = true; return; }
+  }
+});
+
+// ---------- messages
+let toastT = 0;
+function toast(t, ms = 3800) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), ms); }
+
+// ---------- boucle
+const timer = new THREE.Timer(); let last = 0;
+function inPoly(x, z, pts) { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, zi] = pts[i], [xj, zj] = pts[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; }
+let joyT = 0;
+function tick(t) {
+  timer.update(t); const dt0 = timer.getDelta(), dt = Math.min(dt0, 0.05), now0 = performance.now();
+  let f = 0, s = 0, turn = 0;
+  if (keys.has('KeyW') || keys.has('ArrowUp')) f += 1;
+  if (keys.has('KeyS') || keys.has('ArrowDown')) f -= 1;
+  if (keys.has('KeyA')) s -= 1; if (keys.has('KeyD')) s += 1;
+  if (keys.has('ArrowLeft')) turn += 1; if (keys.has('ArrowRight')) turn -= 1;
+  if (keys.has('PageUp')) P.pitch = Math.min(1.25, P.pitch + dt); if (keys.has('PageDown')) P.pitch = Math.max(-1.25, P.pitch - dt);
+  if (J.id !== null) { f -= J.y; s += J.x; }
+  P.yaw += turn * 1.8 * dt;
+  const sp = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 3.4 : 1.7) * dt;
+  const l = Math.hypot(f, s); if (l > 1) { f /= l; s /= l; }
+  if (photo && !photo.sortie) { if (J.id !== null && Math.abs(J.y) > 0.6 && now0 - joyT > 900) { joyT = now0; avancer360(J.y < 0 ? 1 : -1); } f = s = 0; }
+  if (f || s) {
+    started = true; $('aide').hidden = true;
+    const sy = Math.sin(P.yaw), cy = Math.cos(P.yaw);
+    const dx = (-sy * f + cy * s) * sp, dz = (-cy * f - sy * s) * sp;
+    const n = Math.ceil(Math.hypot(dx, dz) / 0.15); for (let i = 0; i < n; i++) tryMove(dx / n, dz / n);
+  } else if (P.goal) { // marche automatique vers le point cliqué
+    const gx = P.goal.x - P.pos.x, gz = P.goal.z - P.pos.z, d = Math.hypot(gx, gz);
+    if (d < 0.25) { P.goal = null; cible.visible = false; }
+    else {
+      const v = Math.min(d, (d > 12 ? 4.2 : 2.4) * dt), n = Math.ceil(v / 0.15); let ok = true;
+      for (let i = 0; i < n && ok; i++) ok = tryMove(gx / d * v / n, gz / d * v / n);
+      if (!ok) { if ((P.stuck += dt) > 0.35) { P.goal = null; cible.visible = false; toast('Passage bloqué : contournez l’obstacle.', 2200); } } else P.stuck = 0;
+    }
+  }
+  if (P.falling !== undefined) { P.vy += 9.8 * dt; P.pos.y = Math.max(P.falling, P.pos.y - P.vy * dt); if (P.pos.y <= P.falling) { P.falling = undefined; P.vy = 0; } }
+  cam.position.set(P.pos.x, P.pos.y + EYE, P.pos.z);
+  if (photo) { cam.position.copy(photo.noeud.v); if (photo.sortie) cam.position.lerp(tmp.set(P.pos.x, P.pos.y + EYE, P.pos.z), 1 - sphMat.opacity); }
+  cam.rotation.set(P.pitch, P.yaw, 0, 'YXZ');
+  tmp2.set(Math.round(cam.position.x / 0.5) * 0.5, Math.round(cam.position.y / 0.5) * 0.5, Math.round(cam.position.z / 0.5) * 0.5);
+  if (!tmp2.equals(ombrePos)) { ombrePos.copy(tmp2); renderer.shadowMap.needsUpdate = true; }
+  sun.position.copy(tmp2).add(SUNOFF); sun.target.position.copy(tmp2); sun.target.updateMatrixWorld();
+  const now = performance.now();
+  if (now - last > 120) { last = now; drawPlayer(); if (R) R.setInterieur(inPoly(P.pos.x, P.pos.z, PLAN.maison) && P.pos.y > 0.5); }
+  majPoints();
+  if (photo && !photo.sortie) {
+    sphere.position.copy(cam.position); sphere2.position.copy(cam.position);
+    if (fondu360) { const k = Math.min(1, (now0 - fondu360.t0) / 520), e = k * k * (3 - 2 * k); sph2Mat.opacity = 1 - e; sphere2.position.addScaledVector(fondu360.dir, -fondu360.L * 4 * e); sphere2.scale.setScalar(1 + 0.25 * e); if (k >= 1) { fondu360 = null; sphere2.visible = false; sphere2.scale.setScalar(1); } }
+    renderer.render(photoScene, cam);
+  }
+  else {
+    if (R) R.update(dt, P.pos);
+    renderer.render(scene, cam); mesurer(dt0);
+    if (photo && photo.sortie) { sphere.position.copy(cam.position); renderer.autoClear = false; renderer.render(photoScene, cam); renderer.autoClear = true; }
+  }
+  if (anneau.visible || cible.visible) { renderer.autoClear = false; renderer.clearDepth(); renderer.render(sceneUI, cam); renderer.autoClear = true; }
+}
+window.GIV = {P, cam, allerA, allerNoeud, NOEUD, voisins, appliquerQualite, get R() { return R; }, TOUTES, get photo() { return photo; }, sortirPhoto, ouvrirFiche, renderer, scene, photoScene};
+</script>
+</body>
+</html>

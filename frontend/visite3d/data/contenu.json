@@ -1,0 +1,655 @@
+{
+ "lieux": [
+  {
+   "id": 1,
+   "slug": "maison",
+   "nom": "La maison",
+   "accroche": "Atelier, salle à manger jaune, cuisine bleue.",
+   "description": "La « maison rose aux volets verts » : le salon-atelier, la salle à manger jaune, la cuisine bleue et les estampes japonaises.",
+   "image": "maison"
+  },
+  {
+   "id": 2,
+   "slug": "clos",
+   "nom": "Le Clos normand",
+   "accroche": "Le jardin de fleurs organisé comme une palette.",
+   "description": "Un hectare de fleurs organisé comme une palette de peintre, et la Grande Allée sous les rosiers grimpants.",
+   "image": "jardin_1900"
+  },
+  {
+   "id": 3,
+   "slug": "eau",
+   "nom": "Le jardin d’eau",
+   "accroche": "Le pont japonais, l’étang et les nymphéas.",
+   "description": "Le pont japonais couvert de glycines, l’étang, les nymphéas et leurs reflets.",
+   "image": "nympheas_1906"
+  }
+ ],
+ "etapes": [
+  {
+   "id": 1,
+   "slug": "atelier",
+   "lieu": 1,
+   "titre": "Le salon-atelier",
+   "pano": "atelier",
+   "pos": [
+    -22.0,
+    62.7,
+    2.45
+   ],
+   "cible": [
+    -26,
+    64.5,
+    2.2
+   ],
+   "texte_debutant": "C’est la première pièce où Monet a peint à Giverny. Plus tard, il en a fait un salon où il recevait ses amis, entouré de ses toiles.",
+   "texte_expert": "Premier atelier de Monet dans la maison, la pièce devient un salon quand le peintre fait construire d’autres ateliers. Les murs couverts de toiles servaient de vitrine : on y voyait des œuvres de toutes les périodes."
+  },
+  {
+   "id": 2,
+   "slug": "salle_a_manger",
+   "lieu": 1,
+   "titre": "La salle à manger jaune",
+   "pano": "salle_a_manger",
+   "pos": [
+    2.2,
+    61.0,
+    2.45
+   ],
+   "cible": [
+    8,
+    64.3,
+    1.9
+   ],
+   "texte_debutant": "Tout est jaune : les murs, les meubles, la vaisselle. Aux murs, Monet a accroché des estampes japonaises qu’il collectionnait.",
+   "texte_expert": "Deux jaunes juxtaposés pour les murs et le mobilier, une rareté à l’époque. La collection d’estampes japonaises (Hokusai, Hiroshige, Utamaro) qui couvre les murs éclaire le goût de Monet pour les cadrages japonais, que l’on retrouve au jardin d’eau."
+  },
+  {
+   "id": 3,
+   "slug": "maison_roses",
+   "lieu": 1,
+   "titre": "La maison vue du jardin aux roses",
+   "pano": "maison_roses",
+   "pos": [
+    0,
+    46,
+    1.65
+   ],
+   "cible": [
+    0,
+    59.8,
+    4
+   ],
+   "texte_debutant": "Depuis l’allée, la façade rose apparaît derrière les fleurs. À la fin de sa vie, Monet a peint cette vue plusieurs fois.",
+   "texte_expert": "Dans la série de 1922-1924, la maison n’est plus qu’un éclat rose dans un tourbillon de couleurs : Monet peint de mémoire autant que d’après le motif, à un moment où sa vue est altérée par la cataracte."
+  },
+  {
+   "id": 4,
+   "slug": "grande_allee",
+   "lieu": 2,
+   "titre": "La Grande Allée",
+   "pano": "grande_allee",
+   "pos": [
+    0,
+    -6,
+    1.65
+   ],
+   "cible": [
+    0,
+    59.8,
+    3
+   ],
+   "texte_debutant": "La grande allée traverse le jardin jusqu’à la maison. Des arceaux de rosiers la couvrent et des capucines débordent sur le gravier.",
+   "texte_expert": "Axe de composition du Clos normand, l’allée centrale relie le portail à la maison. Monet l’a peinte en 1902 dans une composition où la perspective s’efface derrière les massifs de fleurs."
+  },
+  {
+   "id": 5,
+   "slug": "allee_rosiers",
+   "lieu": 2,
+   "titre": "Sous les arceaux de rosiers",
+   "pano": "allee_rosiers",
+   "pos": [
+    0,
+    25,
+    1.65
+   ],
+   "cible": [
+    0,
+    59.8,
+    3
+   ],
+   "texte_debutant": "Ici, les rosiers grimpent sur des arceaux en fer peints en vert. On marche sous un tunnel de fleurs.",
+   "texte_expert": "Les arceaux métalliques, peints du même vert que les volets et le pont, structurent l’allée. Les toiles de l’« Allée des rosiers » (1920-1922) n’ont jamais été montrées du vivant de Monet."
+  },
+  {
+   "id": 6,
+   "slug": "jardin_artiste",
+   "lieu": 2,
+   "titre": "Les massifs d’iris du Clos",
+   "pano": "jardin_artiste",
+   "pos": [
+    -12.8,
+    35,
+    1.65
+   ],
+   "cible": [
+    -10,
+    60,
+    1.5
+   ],
+   "texte_debutant": "Les fleurs sont plantées en rangées, comme des couleurs posées sur une palette. Au printemps, les iris violets dominent.",
+   "texte_expert": "Monet compose le Clos normand en plates-bandes parallèles où les couleurs sont associées comme sur une palette. En 1900, il peint une allée d’iris violets sous les arbres, la maison à peine visible au fond."
+  },
+  {
+   "id": 7,
+   "slug": "passage",
+   "lieu": 2,
+   "titre": "Le passage sous la route",
+   "pano": "passage",
+   "pos": [
+    -60.57,
+    -4.72,
+    1.65
+   ],
+   "cible": [
+    -59.31,
+    -15.65,
+    -1.0
+   ],
+   "texte_debutant": "Une route sépare les deux jardins. Aujourd’hui, on passe dessous par un tunnel pour rejoindre le jardin d’eau.",
+   "texte_expert": "Du temps de Monet, il fallait traverser la route pour passer d’un jardin à l’autre. Aujourd’hui, un passage souterrain relie le Clos normand au jardin d’eau sans croiser la circulation."
+  },
+  {
+   "id": 8,
+   "slug": "pont_1899",
+   "lieu": 3,
+   "titre": "Le pont japonais",
+   "pano": "pont_1899",
+   "pos": [
+    7.6,
+    -40.4,
+    1.65
+   ],
+   "cible": [
+    -5.2,
+    -35.2,
+    1.6
+   ],
+   "texte_debutant": "Monet a fait construire ce petit pont vert « à la japonaise » au-dessus de son étang. Il l’a peint de nombreuses fois.",
+   "texte_expert": "En 1899, Monet consacre une série de toiles au pont vu depuis la rive. Le cadrage serré, sans ciel, fait du pont une simple courbe qui organise une surface entièrement occupée par l’eau, les reflets et les nymphéas."
+  },
+  {
+   "id": 9,
+   "slug": "pont_1918",
+   "lieu": 3,
+   "titre": "Le pont, vu de près",
+   "pano": "pont_1918",
+   "pos": [
+    -5.2,
+    -25,
+    1.65
+   ],
+   "cible": [
+    -5.2,
+    -35,
+    1.8
+   ],
+   "texte_debutant": "Vingt ans plus tard, Monet peint encore le même pont, mais avec des couleurs très vives et des coups de pinceau énergiques.",
+   "texte_expert": "Dans les « Pont japonais » de 1918-1924, la structure se dissout dans la matière : Monet, atteint de cataracte, travaille la lumière et l’air plus que le motif. Ces toiles annoncent l’abstraction."
+  },
+  {
+   "id": 10,
+   "slug": "glycines",
+   "lieu": 3,
+   "titre": "Sous les glycines",
+   "pano": "glycines",
+   "pos": [
+    -5.2,
+    -35,
+    2.85
+   ],
+   "cible": [
+    -5.2,
+    -31,
+    4
+   ],
+   "texte_debutant": "Au-dessus du pont, une treille porte une glycine. Au printemps, ses grappes mauves pendent au-dessus de l’eau.",
+   "texte_expert": "Monet ajoute la treille et la glycine au pont. Vers 1919-1920, il peint des guirlandes de glycines en très grand format, sans doute pour un projet de décoration."
+  },
+  {
+   "id": 11,
+   "slug": "nympheas",
+   "lieu": 3,
+   "titre": "Les nymphéas",
+   "pano": "nympheas",
+   "pos": [
+    29.4,
+    -24.5,
+    1.65
+   ],
+   "cible": [
+    39.75,
+    -39.2,
+    0
+   ],
+   "texte_debutant": "Sur l’étang flottent les nymphéas, des nénuphars à fleurs. Monet en a fait le sujet de quelque 250 toiles.",
+   "texte_expert": "À partir de 1903, Monet supprime la rive et le ciel : il ne reste que la surface de l’eau, ses fleurs et ses reflets. La toile de 1906 (Chicago) organise les massifs de nymphéas autour d’un chemin d’eau."
+  },
+  {
+   "id": 12,
+   "slug": "saule",
+   "lieu": 3,
+   "titre": "Le saule pleureur",
+   "pano": "saule",
+   "pos": [
+    -13.4,
+    -30,
+    1.65
+   ],
+   "cible": [
+    -20,
+    -40,
+    3
+   ],
+   "texte_debutant": "Des saules pleureurs penchent leurs branches au-dessus de l’eau. Leurs reflets se mêlent aux nymphéas.",
+   "texte_expert": "Monet a planté des saules pleureurs autour du bassin ; ils deviennent un motif majeur pendant la Grande Guerre, entre 1916 et 1919, quand le tronc et les reflets occupent toute la toile."
+  },
+  {
+   "id": 13,
+   "slug": "iris",
+   "lieu": 3,
+   "titre": "Les iris au bord de l’eau",
+   "pano": "iris",
+   "pos": [
+    60.3,
+    -26.4,
+    1.65
+   ],
+   "cible": [
+    55,
+    -35,
+    0.5
+   ],
+   "texte_debutant": "Le long des berges, Monet a planté des iris jaunes et mauves qui se reflètent dans l’étang.",
+   "texte_expert": "Les iris des berges sont l’un des derniers motifs de Monet (1924-1925) : la couleur est posée en larges touches, le motif reconnaissable à peine."
+  },
+  {
+   "id": 14,
+   "slug": "reflets",
+   "lieu": 3,
+   "titre": "Les reflets, vers l’Orangerie",
+   "pano": "reflets",
+   "pos": [
+    30,
+    -52,
+    1.65
+   ],
+   "cible": [
+    30,
+    -35,
+    0
+   ],
+   "texte_debutant": "Ici, on voit surtout le ciel et les arbres qui se reflètent dans l’eau. C’est ce que Monet a peint dans ses immenses toiles de l’Orangerie, à Paris.",
+   "texte_expert": "Les « Grandes Décorations » offertes à l’État après l’armistice de 1918 sont installées à l’Orangerie en 1927, après la mort de Monet. Le Matin aux saules mesure 2 mètres sur près de 13 : le visiteur est entouré par l’étang."
+  }
+ ],
+ "oeuvres": [
+  {
+   "id": 1,
+   "slug": "pont_met",
+   "titre": "Le Bassin aux nymphéas",
+   "titre_original": "Bridge over a Pond of Water Lilies",
+   "annee": "1899",
+   "technique": "Huile sur toile",
+   "dimensions": "92,7 × 73,7 cm",
+   "musee": "The Metropolitan Museum of Art, New York",
+   "image": "pont_met",
+   "etape": 8,
+   "description": "Monet peint en 1899 une série de vues de la passerelle japonaise. Le format vertical est rare dans la série : le pont barre l’image, et l’eau, couverte de nymphéas et de reflets, occupe tout le reste.",
+   "source": "https://www.metmuseum.org/art/collection/search/437127",
+   "credit": "The Met, domaine public (Wikimedia Commons)"
+  },
+  {
+   "id": 2,
+   "slug": "pont_rose",
+   "titre": "Le Bassin aux nymphéas, harmonie rose",
+   "annee": "1900",
+   "technique": "Huile sur toile",
+   "dimensions": "90 × 100 cm",
+   "musee": "Musée d’Orsay, Paris",
+   "image": "pont_rose",
+   "etape": 8,
+   "description": "Un an après la série de 1899, Monet reprend le même point de vue. Les tons roses et orangés gagnent la végétation : le motif reste identique, la lumière change tout.",
+   "source": "https://en.wikipedia.org/wiki/Water_Lilies_(Monet_series)",
+   "credit": "Musée d’Orsay, domaine public (Wikimedia Commons)"
+  },
+  {
+   "id": 3,
+   "slug": "pont_1918",
+   "titre": "Le Pont japonais",
+   "annee": "1918-1924",
+   "technique": "Huile sur toile",
+   "dimensions": "89 × 116 cm",
+   "musee": "Musée Marmottan Monet, Paris",
+   "image": "pont_1918",
+   "etape": 9,
+   "description": "Le pont n’est plus qu’une arche de couleur dans un foisonnement de touches. Le musée souligne la rugosité de la matière : ce qui compte ici, c’est la lumière et l’air.",
+   "source": "https://www.marmottan.fr/en/notice/5106",
+   "credit": "Musée Marmottan Monet, domaine public (Wikimedia Commons)"
+  },
+  {
+   "id": 4,
+   "slug": "glycines",
+   "titre": "Glycines",
+   "annee": "1919-1920",
+   "technique": "Huile sur toile",
+   "dimensions": "100 × 300 cm",
+   "musee": "Musée Marmottan Monet, Paris",
+   "image": "glycines",
+   "etape": 10,
+   "description": "Des guirlandes de glycines pendent sur toute la largeur d’une toile de trois mètres. Le musée conserve deux toiles de ce format sur le même motif.",
+   "source": "https://www.marmottan.fr/en/notice/5124",
+   "credit": "Musée Marmottan Monet, domaine public (Wikimedia Commons)"
+  },
+  {
+   "id": 5,
+   "slug": "nympheas_1906",
+   "titre": "Nymphéas",
+   "titre_original": "Water Lilies",
+   "annee": "1906",
+   "technique": "Huile sur toile",
+   "dimensions": "89,9 × 94,1 cm",
+   "musee": "Art Institute of Chicago",
+   "image": "nympheas_1906",
+   "etape": 11,
+   "description": "Format presque carré, ni rive ni ciel : les massifs de nymphéas, en bas à gauche et en haut à droite, encadrent un chemin d’eau où se reflètent les nuages.",
+   "source": "https://www.artic.edu/artworks/16568/water-lilies",
+   "credit": "Art Institute of Chicago, domaine public (Wikimedia Commons)"
+  },
+  {
+   "id": 6,
+   "slug": "saule",
+   "titre": "Saule pleureur",
+   "annee": "1918-1919",
+   "technique": "Huile sur toile",
+   "dimensions": "",
+   "musee": "Musée Marmottan Monet, Paris",
+   "image": "saule",
+   "etape": 12,
+   "description": "Le tronc et la chevelure du saule envahissent la toile. Les saules pleureurs du bassin deviennent un motif majeur de Monet pendant et juste après la Grande Guerre.",
+   "source": "https://commons.wikimedia.org/wiki/File:Saule_Pleureur_(1918-1919)_Claude_Monet_-_Mus%C3%A9e_Marmottan_Monet_(W_1877).jpg",
+   "credit": "Musée Marmottan Monet, domaine public (Wikimedia Commons)"
+  },
+  {
+   "id": 7,
+   "slug": "reflets_saule",
+   "titre": "Nymphéas, reflets de saule",
+   "annee": "1916-1919",
+   "technique": "Huile sur toile",
+   "dimensions": "",
+   "musee": "Musée Marmottan Monet, Paris",
+   "image": "reflets_saule",
+   "etape": 12,
+   "description": "Les repères de la rive disparaissent : le bassin devient une surface plane où flottent les nymphéas et où se reflète la chevelure des saules.",
+   "source": "https://www.marmottan.fr/en/notice/5164/",
+   "credit": "Musée Marmottan Monet, domaine public (Wikimedia Commons)"
+  },
+  {
+   "id": 8,
+   "slug": "iris",
+   "titre": "Iris jaunes et mauves",
+   "annee": "1924-1925",
+   "technique": "Huile sur toile",
+   "dimensions": "",
+   "musee": "Musée Marmottan Monet, Paris",
+   "image": "iris",
+   "etape": 13,
+   "description": "Une des dernières toiles de Monet : les iris des berges sont posés en larges touches de jaune et de mauve.",
+   "source": "https://commons.wikimedia.org/wiki/File:Iris_jaunes_et_mauves_(1924-1925)_Claude_Monet_-_Mus%C3%A9e_Marmottan_Monet_(W_1837).jpg",
+   "credit": "Musée Marmottan Monet, domaine public (Wikimedia Commons)"
+  },
+  {
+   "id": 9,
+   "slug": "orangerie",
+   "titre": "Nymphéas, Le Matin aux saules",
+   "annee": "1914-1926",
+   "technique": "Huile sur toile (trois panneaux)",
+   "dimensions": "200 × 1275 cm",
+   "musee": "Musée de l’Orangerie, Paris",
+   "image": "orangerie",
+   "etape": 14,
+   "description": "Panneau des « Grandes Décorations » installées à l’Orangerie en 1927. Les saules encadrent un étang qui se déroule sur près de treize mètres : le visiteur est au milieu de l’eau.",
+   "source": "https://en.wikipedia.org/wiki/Water_Lilies_(Monet_series)",
+   "credit": "Musée de l’Orangerie, domaine public (Wikimedia Commons)"
+  },
+  {
+   "id": 10,
+   "slug": "allee_1902",
+   "titre": "Allée dans le jardin de Monet à Giverny",
+   "annee": "1902",
+   "technique": "Huile sur toile",
+   "dimensions": "",
+   "musee": "Belvedere, Vienne",
+   "image": "allee_1902",
+   "etape": 4,
+   "description": "L’allée centrale du Clos normand disparaît presque sous les massifs. La maison n’est qu’une touche rose au fond : la perspective est noyée dans la couleur.",
+   "source": "https://www.belvedere.at/en/looking-monet-0",
+   "credit": "Belvedere, domaine public (Wikimedia Commons)"
+  },
+  {
+   "id": 11,
+   "slug": "jardin_1900",
+   "titre": "Le Jardin de l’artiste à Giverny",
+   "annee": "1900",
+   "technique": "Huile sur toile",
+   "dimensions": "89 × 92,1 cm",
+   "musee": "Musée d’Orsay, Paris",
+   "image": "jardin_1900",
+   "etape": 6,
+   "description": "Des rangées d’iris violets et roses traversent la toile en diagonale sous une lumière tachetée ; la maison de Monet se devine au fond, derrière les arbres.",
+   "source": "https://en.wikipedia.org/wiki/The_Artist%27s_Garden_at_Giverny",
+   "credit": "Musée d’Orsay, domaine public (Wikimedia Commons)"
+  },
+  {
+   "id": 12,
+   "slug": "maison",
+   "titre": "La Maison de l’artiste vue du jardin aux roses",
+   "annee": "1922-1924",
+   "technique": "Huile sur toile",
+   "dimensions": "89 × 92 cm",
+   "musee": "Musée Marmottan Monet, Paris",
+   "image": "maison",
+   "etape": 3,
+   "description": "Signée « Claude Monet 22 », la toile montre la façade rose à travers un foisonnement de fleurs. Le musée en conserve plusieurs versions.",
+   "source": "https://www.marmottan.fr/en/notice/5108",
+   "credit": "Musée Marmottan Monet, domaine public (Wikimedia Commons)"
+  }
+ ],
+ "parcours": [
+  {
+   "id": 1,
+   "nom": "Premiers pas à Giverny",
+   "niveau": "debutant",
+   "duree_min": 10,
+   "theme": "jardin_eau",
+   "etapes": [
+    2,
+    4,
+    8,
+    11
+   ]
+  },
+  {
+   "id": 2,
+   "nom": "Le jardin d’eau",
+   "niveau": "intermediaire",
+   "duree_min": 20,
+   "theme": "jardin_eau",
+   "etapes": [
+    7,
+    8,
+    10,
+    11,
+    12,
+    14
+   ]
+  },
+  {
+   "id": 3,
+   "nom": "La vie de Monet",
+   "niveau": "intermediaire",
+   "duree_min": 20,
+   "theme": "vie_monet",
+   "etapes": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+   ]
+  },
+  {
+   "id": 4,
+   "nom": "L’influence japonaise",
+   "niveau": "intermediaire",
+   "duree_min": 20,
+   "theme": "japon",
+   "etapes": [
+    2,
+    8,
+    9,
+    10,
+    13,
+    11
+   ]
+  },
+  {
+   "id": 5,
+   "nom": "Tableau et réalité",
+   "niveau": "expert",
+   "duree_min": 40,
+   "theme": "tableau_realite",
+   "etapes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "id": 6,
+   "nom": "Tableau et réalité, l’essentiel",
+   "niveau": "debutant",
+   "duree_min": 10,
+   "theme": "tableau_realite",
+   "etapes": [
+    3,
+    6,
+    8,
+    11
+   ]
+  }
+ ],
+ "themes": {
+  "jardin_eau": "Le jardin d’eau",
+  "vie_monet": "La vie de Monet",
+  "japon": "L’influence japonaise",
+  "tableau_realite": "Tableau et réalité"
+ },
+ "questions": [
+  {
+   "id": 1,
+   "enonce": "Quel tableau de Monet a donné son nom à l’impressionnisme ?",
+   "choix": [
+    "Impression, soleil levant",
+    "Les Nymphéas",
+    "La Cathédrale de Rouen",
+    "Les Meules"
+   ],
+   "bonne": 0,
+   "explication": "En 1874, un critique se moque de ce tableau du port du Havre dans la brume et appelle le groupe « les impressionnistes ». Le nom est resté.",
+   "image": "impression"
+  },
+  {
+   "id": 2,
+   "enonce": "En quelle année Monet s’installe-t-il à Giverny ?",
+   "choix": [
+    "1874",
+    "1883",
+    "1890",
+    "1926"
+   ],
+   "bonne": 1,
+   "explication": "Monet arrive à Giverny en avril 1883 et loue la maison. Il l’achète en 1890.",
+   "image": "maison"
+  },
+  {
+   "id": 3,
+   "enonce": "De quelle couleur est la salle à manger de la maison ?",
+   "choix": [
+    "Bleue",
+    "Verte",
+    "Jaune",
+    "Rose"
+   ],
+   "bonne": 2,
+   "explication": "Murs, meubles et vaisselle : tout est jaune. La cuisine voisine, elle, est bleue.",
+   "image": "allee_1902"
+  },
+  {
+   "id": 4,
+   "enonce": "Qu’est-ce qui relie aujourd’hui le Clos normand au jardin d’eau ?",
+   "choix": [
+    "Un pont",
+    "Un passage souterrain",
+    "Une barque",
+    "Un escalier"
+   ],
+   "bonne": 1,
+   "explication": "Une route sépare les deux jardins : on passe dessous par un tunnel.",
+   "image": "jardin_1900"
+  },
+  {
+   "id": 5,
+   "enonce": "Quelle plante grimpe sur le pont japonais ?",
+   "choix": [
+    "Le lierre",
+    "La vigne",
+    "La glycine",
+    "Le rosier"
+   ],
+   "bonne": 2,
+   "explication": "La glycine couvre la treille du pont ; Monet l’a peinte en très grand format vers 1919-1920.",
+   "image": "pont_met"
+  }
+ ],
+ "recit": [
+  {
+   "annee": "1883",
+   "texte": "Un jour d’avril, Claude Monet s’installe avec les siens dans une maison louée au bord de la Seine, à Giverny. Il va y créer un jardin… pour le peindre."
+  },
+  {
+   "annee": "1890",
+   "texte": "Monet achète la maison. Il transforme le verger en Clos normand : des massifs de fleurs plantés comme des couleurs sur une palette."
+  },
+  {
+   "annee": "1893",
+   "texte": "De l’autre côté de la route, il achète un terrain et y fait creuser un étang. Bientôt, un pont japonais l’enjambe et les nymphéas s’y installent."
+  },
+  {
+   "annee": "1926",
+   "texte": "Monet meurt à Giverny le 5 décembre 1926. Cent ans plus tard, nous vous invitons à entrer dans son jardin-tableau."
+  }
+ ]
+}
