@@ -1,7 +1,8 @@
 // Scène 3D de Giverny (Joris) : Three.js + modèles GLB exportés de Blender.
 // Carte Trello #79 « Modèles Blender en GLB + première scène Three.js ».
 // Carte Trello #84 : points interactifs des étapes et déplacements de caméra.
-// Carte Trello #92 : saisons (couleurs des végétaux, ciel et lumière).
+// Carte Trello #92 : saisons (couleurs des végétaux, ciel et lumière), filtre d'époque
+//   (objets absents en 1893, style visuel ancien).
 //
 // Utilisation :
 //   import { creerScene } from './scene3d.js';
@@ -192,6 +193,24 @@ export async function creerScene(conteneur, options = {}) {
         demanderRendu();
     }
 
+    // --- Époques (1893, 1926, aujourd'hui) ---
+    // donnees = contenu de assets/3d/epoques.json ; nom = '1893' | '1926' | 'aujourdhui'
+    // On cache les objets qui n'existaient pas encore (ex. le pont japonais, construit en 1895)
+    // et on donne un aspect ancien à l'image avec un filtre CSS (rien à recalculer en 3D).
+    function appliquerEpoque(donnees, nom) {
+        const absents = donnees.absents?.[nom] || [];
+        Object.values(modeles).forEach((racine) => racine.traverse((objet) => {
+            if (!objet.name) return;
+            // Les objets dont le nom commence par un préfixe « absent » sont masqués (et leurs enfants avec).
+            if (Object.values(donnees.absents || {}).flat().some((p) => objet.name.startsWith(p))) {
+                objet.visible = !absents.some((p) => objet.name.startsWith(p));
+            }
+        }));
+        renderer.domElement.style.filter = donnees.filtre?.[nom] || '';
+        renderer.shadowMap.needsUpdate = true;
+        demanderRendu();
+    }
+
     // --- Déplacer la caméra vers un point de vue (vol en douceur) ---
     const reduireAnimations = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -321,6 +340,7 @@ export async function creerScene(conteneur, options = {}) {
 
     return {
         scene, camera, renderer, controls, modeles, demanderRendu,
-        deplacerCamera, vueEnsemble, ajouterPoints, surlignerPoint, appliquerSaison
+        deplacerCamera, vueEnsemble, ajouterPoints, surlignerPoint,
+        appliquerSaison, appliquerEpoque
     };
 }

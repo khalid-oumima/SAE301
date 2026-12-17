@@ -1,0 +1,31 @@
+{
+    "_note": "Filtre d'époque de la visite 3D (carte #92, Joris). Choix d'équipe du sprint 0 : des dates ET un style visuel. absents = débuts de noms d'objets du GLB cachés à cette époque (Eau_Cloture contient aussi les arches du pont japonais) ; filtre = filtre CSS posé sur la 3D ; etapes = remarque affichée quand on arrive sur l'étape (clé = id de l'étape).",
+    "ordre": ["1893", "1926", "aujourdhui"],
+    "noms": {
+        "1893": "1893",
+        "1926": "1926",
+        "aujourdhui": "Aujourd'hui"
+    },
+    "textes": {
+        "1893": "1893 : Monet achète le terrain de l'autre côté de la route et fait creuser un premier bassin. Pas encore de pont japonais ni de nymphéas.",
+        "1926": "1926 : le jardin tel que Monet le laisse à sa mort, après plus de trente ans de travail.",
+        "aujourdhui": "Aujourd'hui : le jardin restauré et ouvert au public."
+    },
+    "absents": {
+        "1893": ["Pont_Japonais", "Pont_Glycine", "Eau_Cloture", "Eau_Nympheas", "Eau_Iris", "Eau_Bambous"],
+        "1926": [],
+        "aujourdhui": []
+    },
+    "filtre": {
+        "1893": "sepia(0.55) saturate(0.7)",
+        "1926": "sepia(0.3) saturate(0.85) contrast(1.05)",
+        "aujourdhui": ""
+    },
+    "etapes": {
+        "1893": {
+            "7": "En 1893, le pont japonais n'existe pas encore : Monet le fait construire en 1895.",
+            "8": "En 1893, le bassin vient d'être creusé : les nymphéas ne sont pas encore plantés.",
+            "9": "En 1893, les saules et les bambous ne sont pas encore plantés au bord de l'eau."
+        }
+    }
+}
