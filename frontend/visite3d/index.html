@@ -297,28 +297,29 @@ const sphere = new THREE.Mesh(sphGeo, sphMat), sphere2 = new THREE.Mesh(sphGeo, 
 const GRADE = {value: 0}, VIEUX = {value: 0}, DEDANS = {value: 0}; // DEDANS : pièces de la maison, la saison n'y change rien (tableaux gardés intacts)
 const INTERIEURS = new Set(['atelier', 'salle_a_manger', 'salon_bleu', 'cuisine']); // GRADE : 0 été, 1 printemps, 2 automne, 3 hiver
 const GLSL_GRADE = `uniform float uGrade; uniform float uVieux; uniform float uDedans;
-vec3 grade(vec3 c, vec2 uv) {
-  c = pow(max(c, 0.), vec3(1. / 2.2));
-  float l = dot(c, vec3(.299, .587, .114));
-  float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)), sat = (mx - mn) / max(mx, 1e-3);
-  float vert = smoothstep(.025, .07, c.g - c.b - .25 * max(c.b - c.r, 0.)) * smoothstep(-.04, .02, c.g - c.r) * smoothstep(.05, .15, sat);
-  float peint = 1. - smoothstep(.72, .9, sat) * smoothstep(.3, .45, l); // fer peint (pont, arceaux) : on n'y touche pas
-  float ciel = smoothstep(.02, .12, c.b - c.r) * smoothstep(.5, .58, uv.y);
-  float sol = 1. - smoothstep(.36, .47, uv.y);
+vec3 grade(vec3 c, vec3 m, vec2 uv) {
+  // c : couleur du pixel ; m : couleur floutée autour (niveau de mipmap plus bas) qui sert à décider des zones,
+  // pour des passages doux et sans faire ressortir les blocs de compression de la photo
+  c = pow(max(c, 0.), vec3(1. / 2.2)); m = pow(max(m, 0.), vec3(1. / 2.2));
+  float l = dot(c, vec3(.299, .587, .114)), lm = dot(m, vec3(.299, .587, .114));
+  float mx = max(m.r, max(m.g, m.b)), mn = min(m.r, min(m.g, m.b)), sat = (mx - mn) / max(mx, 1e-3);
+  float vert = smoothstep(.0, .09, m.g - m.b - .25 * max(m.b - m.r, 0.)) * smoothstep(-.06, .04, m.g - m.r) * smoothstep(.04, .2, sat);
+  float peint = 1. - smoothstep(.65, .9, sat) * smoothstep(.3, .45, lm);
+  float ciel = smoothstep(.0, .14, m.b - m.r) * smoothstep(.5, .6, uv.y);
+  float sol = 1. - smoothstep(.34, .47, uv.y);
+  vert *= peint;
   if (uDedans > .5) {
   } else if (uGrade > .5 && uGrade < 1.5) {
-    c = mix(c, vec3(c.r * .9, min(1., c.g * 1.12 + .03), c.b * .8), vert * peint);
-    float fleur = vert * smoothstep(.35, .6, l) * (.5 + .5 * sin(uv.x * 900.) * sin(uv.y * 700.));
-    c = mix(c, vec3(1., .74, .86), clamp(fleur, 0., 1.) * .35);
+    c = mix(c, vec3(c.r * .92, min(1., c.g * 1.1 + .02), c.b * .84), vert);
   } else if (uGrade > 1.5 && uGrade < 2.5) {
-    vec3 feuille = mix(vec3(l * 1.55 + .06, l * .95, l * .35), vec3(l * 1.6 + .08, l * .7, l * .3), .5 + .5 * sin(uv.x * 300.));
-    c = mix(c, feuille, vert * peint * .85);
-    c *= vec3(1.06, 1., .9);
+    vec3 feuille = vec3(l * 1.5 + .05, l * .9, l * .38);
+    c = mix(c, feuille, vert * .75);
+    c *= vec3(1.04, 1., .93);
   } else if (uGrade > 2.5) {
-    c = mix(c, vec3(l * .95 + .03, l * .88 + .02, l * .8), vert * peint * .95);
-    c = mix(c, vec3(.94, .96, .99), clamp(sol * (vert + .5 * (1. - sat)), 0., 1.) * .85);
-    c = mix(c, vec3(.82, .85, .89) * (.75 + l * .3), ciel * .8);
-    c = mix(c, vec3(l), .25) * vec3(.95, 1., 1.07) + .05;
+    c = mix(c, vec3(l * .95 + .03, l * .9 + .02, l * .84), vert * .85);
+    c = mix(c, vec3(.9, .92, .95) * (.75 + .3 * l), sol * vert * smoothstep(.1, .4, lm) * .8);
+    c = mix(c, vec3(.82, .85, .89) * (.75 + l * .3), ciel * .7);
+    c = mix(c, vec3(l), .22) * vec3(.96, 1., 1.06) + .04;
   }
   if (uVieux > .5) {
     l = dot(c, vec3(.299, .587, .114));
@@ -333,7 +334,7 @@ void main() {`;
 for (const m of [sphMat, sph2Mat]) {
   m.onBeforeCompile = sh => {
     sh.uniforms.uGrade = GRADE; sh.uniforms.uVieux = VIEUX; sh.uniforms.uDedans = DEDANS;
-    sh.fragmentShader = sh.fragmentShader.replace('void main() {', GLSL_GRADE).replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb = grade(diffuseColor.rgb, vMapUv);');
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', GLSL_GRADE).replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb = grade(diffuseColor.rgb, texture2D(map, vMapUv, 3.5).rgb, vMapUv);');
   };
   m.customProgramCacheKey = () => 'pano-saisons';
 }
@@ -514,7 +515,7 @@ let fondu360 = null;
 async function entrerPhoto(n, {depuis = null, instant = false} = {}) {
   if (!n) { sortirPhoto(false); return; }
   try {
-    const t = await panoTex(n.id, false);
+    const t = panoCache.get(n.id)?.t || await panoTex(n.id, false); // HD déjà chargée : pas de passage flou
     const avait = photo && !photo.sortie && sphMat.map && !reduce && !instant;
     if (avait) { // l'ancien panorama glisse vers l'arrière en s'effaçant : impression d'avancer
       sph2Mat.map = sphMat.map; sph2Mat.opacity = 1; sph2Mat.needsUpdate = true; sphere2.visible = true;
@@ -524,7 +525,8 @@ async function entrerPhoto(n, {depuis = null, instant = false} = {}) {
     sphMat.map = t; sphMat.needsUpdate = true; sphMat.opacity = 1;
     photo = {noeud: n}; DEDANS.value = INTERIEURS.has(n.id) ? 1 : 0;
     if (n.hd !== false && (qualiteCur() === 'haut' || (qualiteCur() === 'moyen' && !touch))) panoTex(n.id, true).then(hd => { if (photo && photo.noeud === n) { sphMat.map = hd; sphMat.needsUpdate = true; } }).catch(() => {});
-    voisins(n).slice(0, 4).forEach(m => { const im = new Image(); im.src = `assets/panos/${m.id}_2k.webp`; }); // préchargement
+    const hdOk = qualiteCur() === 'haut' || (qualiteCur() === 'moyen' && !touch);
+    voisins(n).slice(0, 4).forEach((m, i) => { const im = new Image(); im.src = `assets/panos/${m.id}${hdOk && i < 2 && m.hd !== false ? '' : '_2k'}.webp`; }); // préchargement (HD pour les 2 plus proches : moins de flou en arrivant)
     placerAnneaux();
   } catch (err) { console.warn(err); photo = null; for (const q of PAS) q.el.remove(); PAS = []; toast('Cette vue 360° n’a pas pu être chargée : affichage en 3D libre.'); }
   majVues();
