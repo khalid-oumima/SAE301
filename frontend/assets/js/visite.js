@@ -1,10 +1,11 @@
 // Page visite.html (Joris)
 // Carte #79 : lancement de la scène 3D.
 // Carte #84 : V5 chargement narratif + V6 visite 3D (points interactifs, navigation entre étapes).
-// Carte #92 : choix de la saison (printemps, été, automne, hiver).
+// Carte #92 : choix de la saison (printemps, été, automne, hiver) et de l'époque (1893, 1926, aujourd'hui).
 //
 // Données lues : data/etapes.json, data/parcours.json, data/oeuvres.json (Khalid),
-// assets/3d/positions_etapes.json (point de vue 3D de chaque étape), assets/3d/recit.json (récit V5).
+// assets/3d/positions_etapes.json (point de vue 3D de chaque étape), assets/3d/recit.json (récit V5),
+// assets/3d/saisons.json et assets/3d/epoques.json (carte #92).
 // Choix du visiteur lu dans sessionStorage (écrit par parcours.js de Youness) : idParcours, modeVisite.
 //
 // Pour la fiche de l'œuvre (V7, Mélanie) : à chaque arrivée sur une étape, la page émet
@@ -22,6 +23,8 @@ const btnPrecedente = document.querySelector('#etape-precedente');
 const btnSuivante = document.querySelector('#etape-suivante');
 const btnEnsemble = document.querySelector('#vue-ensemble');
 const groupeSaisons = document.querySelector('#saisons');
+const groupeEpoques = document.querySelector('#epoques');
+const texteEpoque = document.querySelector('#texte-epoque');
 const btnFiche = document.querySelector('#voir-fiche');
 
 const reduireAnimations = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -131,7 +134,8 @@ async function demarrer() {
                 lireJSON('data/parcours.json'),
                 lireJSON('data/oeuvres.json'),
                 lireJSON('assets/3d/positions_etapes.json'),
-                lireJSON('assets/3d/saisons.json')
+                lireJSON('assets/3d/saisons.json'),
+                lireJSON('assets/3d/epoques.json')
             ])
         ]);
     } catch (erreur) {
@@ -142,7 +146,8 @@ async function demarrer() {
     afficherProgression(100);
     window.visite3d = visite; // pour tester depuis la console
 
-    const [toutesEtapes, parcours, oeuvres, positions, saisons] = donnees;
+    const [toutesEtapes, parcours, oeuvres, positions, saisons, epoques] = donnees;
+    let epoqueChoisie = 'aujourdhui';
 
     // On ne garde que les étapes qui ont un point de vue dans la 3D.
     const etapes = etapesDuParcours(toutesEtapes, parcours).filter((e) => positions[e.id]);
@@ -194,6 +199,7 @@ async function demarrer() {
         const vue = positions[etape.id];
 
         mettreAJourBarre();
+        afficherTexteEpoque();
         visite.surlignerPoint(etape.id);
         sessionStorage.setItem('etapeCourante', etape.id); // pour « Reprendre » et le bilan
         await visite.deplacerCamera(vue.position, vue.cible);
@@ -211,6 +217,7 @@ async function demarrer() {
     function vueEnsemble() {
         courante = -1;
         mettreAJourBarre();
+        afficherTexteEpoque();
         visite.surlignerPoint(null);
         visite.deplacerCamera(visite.vueEnsemble.position, visite.vueEnsemble.cible);
     }
@@ -259,6 +266,43 @@ async function demarrer() {
         }));
     }
     choisirSaison(sessionStorage.getItem('saison') || 'ete');
+
+    // ---------- Époques (carte #92) ----------
+    // 1893 : le jardin d'eau vient d'être acheté (pas de pont japonais ni de nymphéas).
+    // 1926 : le jardin à la mort de Monet. Aujourd'hui : le jardin restauré.
+    // Texte lu par les lecteurs d'écran (aria-live) : l'époque, et ce qui change à l'étape en cours.
+    function afficherTexteEpoque() {
+        if (!texteEpoque) return;
+        const etape = etapes[courante];
+        const remarque = etape && epoques.etapes?.[epoqueChoisie]?.[etape.id];
+        texteEpoque.textContent = remarque || epoques.textes[epoqueChoisie];
+    }
+
+    function choisirEpoque(nom) {
+        if (!epoques.noms?.[nom]) nom = 'aujourdhui';
+        epoqueChoisie = nom;
+        visite.appliquerEpoque(epoques, nom);
+        sessionStorage.setItem('epoque', nom);
+        groupeEpoques?.querySelectorAll('button').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b.dataset.epoque === nom));
+        });
+        afficherTexteEpoque();
+        document.dispatchEvent(new CustomEvent('visite:epoque', { detail: { epoque: nom } }));
+    }
+
+    if (groupeEpoques) {
+        groupeEpoques.replaceChildren(...epoques.ordre.map((nom) => {
+            const bouton = document.createElement('button');
+            bouton.type = 'button';
+            bouton.className = 'btn-epoque';
+            bouton.dataset.epoque = nom;
+            bouton.textContent = epoques.noms[nom];
+            bouton.setAttribute('aria-pressed', 'false');
+            bouton.addEventListener('click', () => choisirEpoque(nom));
+            return bouton;
+        }));
+    }
+    choisirEpoque(sessionStorage.getItem('epoque') || 'aujourdhui');
 
     // Fin du chargement : le visiteur entre quand il a fini de lire.
     function entrer() {

@@ -1,7 +1,8 @@
 // Scène 3D de Giverny (Joris) : Three.js + modèles GLB exportés de Blender.
 // Carte Trello #79 « Modèles Blender en GLB + première scène Three.js ».
 // Carte Trello #84 : points interactifs des étapes et déplacements de caméra.
-// Carte Trello #92 : saisons (couleurs des végétaux, ciel et lumière).
+// Carte Trello #92 : saisons (couleurs des végétaux, ciel et lumière), filtre d'époque
+//   (objets absents en 1893, style visuel ancien) et clic sur le sol pour placer une étape (admin A4).
 //
 // Utilisation :
 //   import { creerScene } from './scene3d.js';
@@ -192,6 +193,30 @@ export async function creerScene(conteneur, options = {}) {
         demanderRendu();
     }
 
+    // --- Époques (1893, 1926, aujourd'hui) ---
+    // donnees = contenu de assets/3d/epoques.json ; nom = '1893' | '1926' | 'aujourdhui'
+    // On cache les objets qui n'existaient pas encore (ex. le pont japonais, construit en 1895)
+    // et on donne un aspect ancien à l'image avec un filtre CSS (rien à recalculer en 3D).
+    function appliquerEpoque(donnees, nom) {
+        const absents = donnees.absents?.[nom] || [];
+        Object.values(modeles).forEach((racine) => racine.traverse((objet) => {
+            if (!objet.name) return;
+            // Les objets dont le nom commence par un préfixe « absent » sont masqués (et leurs enfants avec).
+            if (Object.values(donnees.absents || {}).flat().some((p) => objet.name.startsWith(p))) {
+                objet.visible = !absents.some((p) => objet.name.startsWith(p));
+            }
+        }));
+        renderer.domElement.style.filter = donnees.filtre?.[nom] || '';
+        renderer.shadowMap.needsUpdate = true;
+        demanderRendu();
+    }
+
+    // Point de vue actuel de la caméra (pour l'admin : « garder cette vue pour l'étape »).
+    function vueActuelle() {
+        const arrondi = (v) => v.toArray().map((n) => Math.round(n * 100) / 100);
+        return { position: arrondi(camera.position), cible: arrondi(controls.target) };
+    }
+
     // --- Déplacer la caméra vers un point de vue (vol en douceur) ---
     const reduireAnimations = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -306,8 +331,22 @@ export async function creerScene(conteneur, options = {}) {
         souris.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
         rayon3d.setFromCamera(souris, camera);
         const touche = rayon3d.intersectObjects(groupePoints.children.filter((s) => s.visible))[0];
-        if (touche && options.surClicPoint) options.surClicPoint(touche.object.userData.id);
+        if (touche && options.surClicPoint) {
+            options.surClicPoint(touche.object.userData.id);
+            return;
+        }
+        // Admin (A4) : clic sur le modèle = endroit où placer le repère d'une étape.
+        if (options.surClicSol) {
+            const sol = rayon3d.intersectObjects(Object.values(modeles), true).find((t) => estVisible(t.object));
+            if (sol) options.surClicSol(sol.point.toArray().map((n) => Math.round(n * 100) / 100));
+        }
     });
+
+    // Un objet caché (ou dont un parent est caché) ne doit pas recevoir de clic.
+    function estVisible(objet) {
+        for (let o = objet; o; o = o.parent) if (!o.visible) return false;
+        return true;
+    }
 
     // Curseur « main » au survol d'un point.
     renderer.domElement.addEventListener('pointermove', (e) => {
@@ -321,6 +360,7 @@ export async function creerScene(conteneur, options = {}) {
 
     return {
         scene, camera, renderer, controls, modeles, demanderRendu,
-        deplacerCamera, vueEnsemble, ajouterPoints, surlignerPoint, appliquerSaison
+        deplacerCamera, vueEnsemble, vueActuelle, ajouterPoints, surlignerPoint,
+        appliquerSaison, appliquerEpoque
     };
 }

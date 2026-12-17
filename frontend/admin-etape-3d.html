@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin · Placer une étape en 3D · Giverny, le jardin-tableau</title>
+    <meta name="description" content="Administration : aperçu 3D pour placer une étape de la visite.">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500&family=Courier+Prime:wght@400;700&display=swap">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+
+    <!-- Fichier CSS unique du site (Antoine) -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header plein">
+        <a class="logo" href="index.html">
+            <img class="logo-symbole" src="assets/img/logo/logo-symbole-clair.svg" alt="" width="30" height="40">
+            <span class="logo-texte">Giverny <span class="logo-baseline">administration</span></span>
+        </a>
+    </header>
+
+    <!-- A4 (carte #92, Joris) : aperçu 3D pour placer une étape.
+         Les champs position_x / position_y / position_z sont ceux de la table `etape` (BDD de Khalid) :
+         le formulaire CRUD de l'admin peut reprendre ce bloc tel quel. -->
+    <main id="contenu" class="admin-etape-3d">
+        <h1>Placer une étape dans la 3D</h1>
+        <p class="aide-visite">Choisissez une étape, puis cliquez dans la 3D à l'endroit où le visiteur doit se
+            placer. Tournez la caméra pour cadrer ce qu'il doit regarder et cliquez sur « Garder cette vue ».</p>
+
+        <form class="form-etape-3d" id="form-etape-3d">
+            <p>
+                <label for="choix-etape">Étape</label>
+                <select id="choix-etape" name="etape_id"></select>
+            </p>
+
+            <div id="scene-3d" class="apercu-3d"></div>
+            <progress id="progression-3d" max="100" value="0">0 %</progress>
+
+            <fieldset>
+                <legend>Repère de l'étape (table etape)</legend>
+                <label>x <input type="number" step="0.01" name="position_x" required></label>
+                <label>y <input type="number" step="0.01" name="position_y" required></label>
+                <label>z <input type="number" step="0.01" name="position_z" required></label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Point regardé par la caméra</legend>
+                <label>x <input type="number" step="0.01" name="cible_x"></label>
+                <label>y <input type="number" step="0.01" name="cible_y"></label>
+                <label>z <input type="number" step="0.01" name="cible_z"></label>
+            </fieldset>
+
+            <p class="actions-etape-3d">
+                <button class="btn btn-outline-dark" type="button" id="garder-vue">Garder cette vue</button>
+                <button class="btn btn-outline-dark" type="button" id="voir-vue">Voir comme le visiteur</button>
+                <button class="btn btn-outline-dark" type="button" id="copier-json">Copier le JSON</button>
+                <button class="btn btn-outline-dark" type="button" id="telecharger-json">Télécharger
+                    positions_etapes.json</button>
+            </p>
+            <p id="message-admin" aria-live="polite"></p>
+            <pre id="sortie-json" tabindex="0" aria-label="Point de vue de l'étape au format JSON"></pre>
+        </form>
+    </main>
+
+    <!-- Three.js copié en local dans assets/vendor, pas de CDN.
+         L'importmap doit être placé avant tous les scripts de type module. -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "./assets/vendor/three/build/three.module.js",
+                "three/addons/": "./assets/vendor/three/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="assets/js/admin-etape-3d.js"></script>
+</body>
+
+</html>
