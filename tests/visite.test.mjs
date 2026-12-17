@@ -276,3 +276,25 @@ describe('T-F7 · Visite version 2 : photos 360° et 3D libre (visite3d/)', () =
         await page.close();
     });
 });
+
+describe('T-F8 · Saisons et 1893 en photo 360° (visite3d/)', () => {
+    test('changer de saison ou passer en 1893 garde la vue photo 360°', async () => {
+        const { page, erreurs } = await ouvrir('visite3d/index.html?etape=pont_1899');
+        await page.waitForFunction(() => document.querySelector('#titreEtape')?.textContent !== 'Chargement', null, { timeout: ATTENTE_3D });
+        const go = page.locator('#go');
+        if (await go.isVisible()) await go.click();
+        const vue = () => page.getAttribute('#vues [aria-pressed="true"]', 'data-v');
+        assert.equal(await vue(), 'photo');
+        for (const s of ['printemps', 'automne', 'hiver']) {
+            await page.click(`#saisons [data-s="${s}"]`);
+            assert.equal(await page.getAttribute(`#saisons [data-s="${s}"]`, 'aria-pressed'), 'true');
+            assert.equal(await vue(), 'photo', `la saison ${s} ne doit pas repasser en 3D libre`);
+        }
+        await page.click('#epoques [data-e="1893"]');
+        assert.equal(await page.getAttribute('#epoques [data-e="1893"]', 'aria-pressed'), 'true');
+        assert.equal(await vue(), 'photo', '1893 ne doit pas repasser en 3D libre');
+        assert.match(await page.textContent('#toast'), /1893/);
+        assert.deepEqual(erreurs, []);
+        await page.close();
+    });
+});

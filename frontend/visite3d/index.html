@@ -293,6 +293,50 @@ const sphGeo = new THREE.SphereGeometry(400, 128, 64); sphGeo.scale(-1, 1, 1);
 const sphMat = new THREE.MeshBasicMaterial({toneMapped: false, depthWrite: false, depthTest: false, transparent: true, opacity: 1});
 const sph2Mat = sphMat.clone();
 const sphere = new THREE.Mesh(sphGeo, sphMat), sphere2 = new THREE.Mesh(sphGeo, sph2Mat);
+// saisons et époque 1893 dans les vues 360° : étalonnage des couleurs de la photo (végétation, sol, ciel)
+const GRADE = {value: 0}, VIEUX = {value: 0}, DEDANS = {value: 0}; // DEDANS : pièces de la maison, la saison n'y change rien (tableaux gardés intacts)
+const INTERIEURS = new Set(['atelier', 'salle_a_manger', 'salon_bleu', 'cuisine']); // GRADE : 0 été, 1 printemps, 2 automne, 3 hiver
+const GLSL_GRADE = `uniform float uGrade; uniform float uVieux; uniform float uDedans;
+vec3 grade(vec3 c, vec2 uv) {
+  c = pow(max(c, 0.), vec3(1. / 2.2));
+  float l = dot(c, vec3(.299, .587, .114));
+  float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)), sat = (mx - mn) / max(mx, 1e-3);
+  float vert = smoothstep(.025, .07, c.g - c.b - .25 * max(c.b - c.r, 0.)) * smoothstep(-.04, .02, c.g - c.r) * smoothstep(.05, .15, sat);
+  float peint = 1. - smoothstep(.72, .9, sat) * smoothstep(.3, .45, l); // fer peint (pont, arceaux) : on n'y touche pas
+  float ciel = smoothstep(.02, .12, c.b - c.r) * smoothstep(.5, .58, uv.y);
+  float sol = 1. - smoothstep(.36, .47, uv.y);
+  if (uDedans > .5) {
+  } else if (uGrade > .5 && uGrade < 1.5) {
+    c = mix(c, vec3(c.r * .9, min(1., c.g * 1.12 + .03), c.b * .8), vert * peint);
+    float fleur = vert * smoothstep(.35, .6, l) * (.5 + .5 * sin(uv.x * 900.) * sin(uv.y * 700.));
+    c = mix(c, vec3(1., .74, .86), clamp(fleur, 0., 1.) * .35);
+  } else if (uGrade > 1.5 && uGrade < 2.5) {
+    vec3 feuille = mix(vec3(l * 1.55 + .06, l * .95, l * .35), vec3(l * 1.6 + .08, l * .7, l * .3), .5 + .5 * sin(uv.x * 300.));
+    c = mix(c, feuille, vert * peint * .85);
+    c *= vec3(1.06, 1., .9);
+  } else if (uGrade > 2.5) {
+    c = mix(c, vec3(l * .95 + .03, l * .88 + .02, l * .8), vert * peint * .95);
+    c = mix(c, vec3(.94, .96, .99), clamp(sol * (vert + .5 * (1. - sat)), 0., 1.) * .85);
+    c = mix(c, vec3(.82, .85, .89) * (.75 + l * .3), ciel * .8);
+    c = mix(c, vec3(l), .25) * vec3(.95, 1., 1.07) + .05;
+  }
+  if (uVieux > .5) {
+    l = dot(c, vec3(.299, .587, .114));
+    c = mix(c, vec3(l * 1.08 + .03, l * .94, l * .74), .92);
+    c = (c - .5) * 1.06 + .5;
+    float d = abs(uv.y - .5) * 2.;
+    c *= 1. - d * d * .25;
+  }
+  return pow(max(c, 0.), vec3(2.2));
+}
+void main() {`;
+for (const m of [sphMat, sph2Mat]) {
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uGrade = GRADE; sh.uniforms.uVieux = VIEUX; sh.uniforms.uDedans = DEDANS;
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', GLSL_GRADE).replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb = grade(diffuseColor.rgb, vMapUv);');
+  };
+  m.customProgramCacheKey = () => 'pano-saisons';
+}
 sphere.rotation.y = sphere2.rotation.y = -Math.PI / 2; sphere2.renderOrder = 1; sphere2.visible = false; photoScene.add(sphere, sphere2);
 const texLoader = new THREE.TextureLoader(); const panoCache = new Map(); // LRU : on garde peu de panoramas en mémoire vidéo
 const MAXANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -406,7 +450,7 @@ $('replier').addEventListener('click', () => { const p = $('panneau'); const r =
 if (touch) $('replier').textContent = 'Déplier';
 $('suivante').addEventListener('click', () => { const i = courante ? ordre(courante) : -1; allerA(ETAPES[(i + 1) % ETAPES.length]); });
 let enCours = false;
-const photoPossible = () => EPOQUE !== '1893';
+const photoPossible = () => true; // les saisons et 1893 s'affichent aussi en 360° (étalonnage de la photo)
 async function allerA(e, {fondu = true, vue = null} = {}) {
   if (!e || enCours) return; enCours = true;
   try {
@@ -478,7 +522,7 @@ async function entrerPhoto(n, {depuis = null, instant = false} = {}) {
       fondu360 = {t0: performance.now(), dir, L};
     }
     sphMat.map = t; sphMat.needsUpdate = true; sphMat.opacity = 1;
-    photo = {noeud: n};
+    photo = {noeud: n}; DEDANS.value = INTERIEURS.has(n.id) ? 1 : 0;
     if (n.hd !== false && (qualiteCur() === 'haut' || (qualiteCur() === 'moyen' && !touch))) panoTex(n.id, true).then(hd => { if (photo && photo.noeud === n) { sphMat.map = hd; sphMat.needsUpdate = true; } }).catch(() => {});
     voisins(n).slice(0, 4).forEach(m => { const im = new Image(); im.src = `assets/panos/${m.id}_2k.webp`; }); // préchargement
     placerAnneaux();
@@ -551,8 +595,6 @@ const noeudProche = (x, z) => Object.values(NOEUD).map(m => ({m, d: Math.hypot(m
 $('vues').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; vuePref = b.dataset.v;
   if (vuePref === 'photo') {
-    if (EPOQUE === '1893') { toast('Les vues 360° montrent le jardin d’aujourd’hui.'); setEpoque('auj'); }
-    if (SAISON !== 'ete') { saison('ete'); toast('Les vues 360° sont rendues en été.'); }
     const n = noeudProche(P.pos.x, P.pos.z);
     if (n) allerNoeud(n); else { const e2 = TOUTES.filter(x => x.pano).map(x => ({x, d: dist(x)})).sort((a, b) => a.d - b.d)[0]; if (e2) allerA(e2.x, {vue: 'photo'}); }
   } else sortirPhoto();
@@ -676,15 +718,16 @@ function saison(s) {
   scene.background.set(s === 'hiver' ? '#D9DEE1' : s === 'automne' ? '#D8DCD6' : '#CFE0E8'); scene.fog.color.copy(scene.background);
   for (const b of $('saisons').children) b.setAttribute('aria-pressed', b.dataset.s === s);
   if (R) R.afterSaison(s); renderer.shadowMap.needsUpdate = true;
+  GRADE.value = {printemps: 1, automne: 2, hiver: 3}[s] || 0;
 }
-$('saisons').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; saison(b.dataset.s); if (photo && b.dataset.s !== 'ete') { sortirPhoto(); vuePref = '3d'; toast('Les vues photo sont rendues en été : vous voyez la saison en 3D libre.'); } });
+$('saisons').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; saison(b.dataset.s); if (photo && !photo.sortie) toast(DEDANS.value ? 'Dans la maison, la saison ne change pas les couleurs des tableaux.' : b.dataset.s === 'ete' ? 'Vue 360° en été.' : 'Vue 360° : la photo est recolorée pour montrer la saison.', 2200); });
 const EPO = {'1893': 'En 1893, Monet vient d’acheter le terrain du jardin d’eau : pas encore d’étang fleuri ni de pont japonais.', '1926': 'Décembre 1926 : le jardin tel que Monet le laisse à sa mort.', auj: 'Le jardin d’aujourd’hui, restauré et ouvert au public.'};
 function setEpoque(v) {
   EPOQUE = v; for (const b of $('epoques').children) b.setAttribute('aria-pressed', b.dataset.e === v);
   for (const o of epoque1893) o.visible = v !== '1893'; renderer.shadowMap.needsUpdate = true;
   cv.style.filter = v === '1926' ? 'sepia(.35) saturate(.85) contrast(1.05)' : '';
-  if (v === '1893' && photo) sortirPhoto();
-  toast(EPO[v]);
+  VIEUX.value = v === '1893' ? 1 : 0;
+  toast(EPO[v] + (v === '1893' && photo && !photo.sortie ? ' En vue 360°, la photo est d’aujourd’hui : passez en 3D libre pour voir le jardin sans l’étang ni le pont.' : ''), v === '1893' && photo ? 5000 : undefined);
 }
 $('epoques').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setEpoque(b.dataset.e); });
 
@@ -786,7 +829,7 @@ $('carte').addEventListener('click', e => {
   const x = bx[0] + ((e.clientX - r.left) * d - MO[0]) / MS, z = bz[0] + ((e.clientY - r.top) * d - MO[1]) / MS;
   const proche = TOUTES.map(s => ({s, d: Math.hypot(B2T(s.pos)[0] - x, B2T(s.pos)[2] - z)})).sort((a, b) => a.d - b.d)[0];
   if (proche.d < 6) { allerA(proche.s); return; }
-  if (vuePref === 'photo' && photoPossible() && SAISON === 'ete') { const n = noeudProche(x, z); if (n) { allerNoeud(n); return; } }
+  if (vuePref === 'photo' && photoPossible()) { const n = noeudProche(x, z); if (n) { allerNoeud(n); return; } }
   for (const rr of [0, 1.5, 3, 5]) for (let k = 0; k < 8; k++) {
     const xx = x + rr * Math.cos(k * 0.785), zz = z + rr * Math.sin(k * 0.785), g = ground(xx, zz, 30);
     if (g && !g.eau && g.y < 1) { sortirPhoto(false); P.pos.set(xx, g.y, zz); P.goal = null; started = true; $('aide').hidden = true; return; }

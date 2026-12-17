@@ -15,7 +15,7 @@ Recette faite le 17/12/2026 sur la branche `feature/tests-recette` (base : `feat
 
 ## 2. Tests automatiques
 
-Lancement et détails : `tests/LISEZMOI.md`. Résultat du 17/12 : **35 tests : 34 réussis, 0 échec, 1 « à faire »** (images de `data/`, voir B2).
+Lancement et détails : `tests/LISEZMOI.md`. Résultat du 17/12 : **36 tests : 35 réussis, 0 échec, 1 « à faire »** (images de `data/`, voir B2).
 
 ### Tests des données (`donnees.test.mjs`)
 
@@ -32,7 +32,7 @@ Lancement et détails : `tests/LISEZMOI.md`. Résultat du 17/12 : **35 tests : 3
 
 ### Tests dans le navigateur (`visite.test.mjs`)
 
-Depuis la mise à niveau, `visite.html` ouvre la visite version 2 (`visite3d/`, testée en T-F7). La première version, en 3D simple, reste dans `visite-legere.html`, et les tests T-F1 à T-T3 portent sur elle.
+Depuis la mise à niveau, `visite.html` ouvre la visite version 2 (`visite3d/`, testée en T-F7 et T-F8). La première version, en 3D simple, reste dans `visite-legere.html`, et les tests T-F1 à T-T3 portent sur elle.
 
 | ID | Scénario | Résultat attendu | Résultat |
 |---|---|---|---|
@@ -55,6 +55,7 @@ Depuis la mise à niveau, `visite.html` ouvre la visite version 2 (`visite3d/`, 
 | T-F7 | Parcours n° 3 choisi, puis `visite.html` | La visite 360° s'ouvre sur « Le jardin d'eau », avec 6 étapes dans le panneau | Réussi |
 | T-F7 | Lien du plan `visite.html?lieu=3` | La visite commence au jardin d'eau | Réussi |
 | T-F7 | Lien de la frise `visite.html?etape=7` | La visite s'ouvre sur le pont japonais | Réussi |
+| T-F8 | En photo 360°, clic sur printemps, automne, hiver puis 1893 | On reste en photo 360° (la photo est recolorée), le bouton choisi est enfoncé, le message de 1893 s'affiche | Réussi |
 
 ## 3. Recette manuelle
 
