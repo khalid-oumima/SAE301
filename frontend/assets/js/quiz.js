@@ -1,63 +1,9 @@
+
 // === Quiz d'arrivée · Youness ===
 
-// Questions provisoires en attendant le JSON de Khalid
-const questions = [
-    {
-        question: "Quel peintre a créé les jardins de Giverny ?",
-        reponses: [
-            "Vincent van Gogh",
-            "Claude Monet",
-            "Pablo Picasso",
-            "Paul Cézanne"
-        ],
-        bonneReponse: 1,
-        explication: "Claude Monet a vécu à Giverny de 1883 à 1926."
-    },
-    {
-        question: "À quel mouvement artistique appartient Claude Monet ?",
-        reponses: [
-            "Le cubisme",
-            "Le surréalisme",
-            "L'impressionnisme",
-            "Le romantisme"
-        ],
-        bonneReponse: 2,
-        explication: "Claude Monet est l'un des principaux représentants de l'impressionnisme."
-    },
-    {
-        question: "Quelles fleurs Monet a-t-il souvent peintes dans son jardin d'eau ?",
-        reponses: [
-            "Les nymphéas",
-            "Les roses",
-            "Les tulipes",
-            "Les tournesols"
-        ],
-        bonneReponse: 0,
-        explication: "Les nymphéas sont au cœur de nombreuses œuvres de Claude Monet."
-    },
-    {
-        question: "Quelle culture a inspiré le célèbre pont du jardin de Monet ?",
-        reponses: [
-            "La culture italienne",
-            "La culture grecque",
-            "La culture égyptienne",
-            "La culture japonaise"
-        ],
-        bonneReponse: 3,
-        explication: "Le pont japonais témoigne de l'intérêt de Monet pour l'art japonais."
-    },
-    {
-        question: "En quelle année Claude Monet est-il décédé ?",
-        reponses: [
-            "1900",
-            "1926",
-            "1945",
-            "1883"
-        ],
-        bonneReponse: 1,
-        explication: "Claude Monet est décédé en 1926 à Giverny."
-    }
-];
+// Données récupérées depuis les fichiers JSON
+let questions = [];
+let oeuvres = [];
 
 // État du quiz
 let questionActuelle = 0;
@@ -73,6 +19,79 @@ const explication = document.getElementById("quiz-explication");
 const scoreElement = document.getElementById("quiz-score");
 const suivant = document.getElementById("quiz-suivant");
 const passer = document.getElementById("passer-quiz");
+const image = document.getElementById("quiz-image");
+const credit = document.getElementById("quiz-credit");
+
+// Chargement des données JSON
+async function chargerQuiz() {
+    try {
+        const [repQuestions, repOeuvres] = await Promise.all([
+            fetch("data/questions.json"),
+            fetch("data/oeuvres.json")
+        ]);
+
+        if (!repQuestions.ok || !repOeuvres.ok) {
+            throw new Error("Impossible de charger les fichiers JSON.");
+        }
+
+        questions = await repQuestions.json();
+        oeuvres = await repOeuvres.json();
+
+        questions = questions
+            .filter(q =>
+                q.type === "qcm" &&
+                Array.isArray(q.options) &&
+                q.options.length === 4 &&
+                q.options.includes(q.bonne_reponse)
+            )
+            .slice(0, 5);
+
+        if (questions.length === 0) {
+            throw new Error("Aucune question disponible.");
+        }
+
+        scoreElement.textContent = `Score : 0/${questions.length}`;
+
+        afficherQuestion();
+
+    } catch (erreur) {
+        console.error(erreur);
+
+        question.textContent = "Le quiz est momentanément indisponible.";
+        explication.textContent =
+            "Vous pouvez passer directement à la visite.";
+        suivant.disabled = true;
+    }
+}
+
+// Affichage de l'œuvre associée à la question
+function afficherIllustration(q) {
+
+    const oeuvre = oeuvres.find(
+        element => element.etape_id === q.etape_id
+    );
+
+    image.hidden = true;
+    image.removeAttribute("src");
+    credit.textContent = "";
+
+    if (!oeuvre || !oeuvre.image_url) return;
+
+    image.alt = oeuvre.title;
+
+    image.onload = () => {
+        image.hidden = false;
+        credit.textContent =
+            `${oeuvre.title} · ${oeuvre.artist}, ${oeuvre.year_created}`;
+    };
+
+    image.onerror = () => {
+        image.hidden = true;
+        credit.textContent = "";
+    };
+
+    image.src = oeuvre.image_url;
+}
 
 // Affichage de la question actuelle
 function afficherQuestion() {
@@ -99,8 +118,10 @@ function afficherQuestion() {
         ? "Voir mon résultat →"
         : "Question suivante →";
 
+    afficherIllustration(q);
+
     // Création des quatre boutons de réponse
-    q.reponses.forEach((texte, index) => {
+    q.options.forEach((texte, index) => {
 
         const bouton = document.createElement("button");
 
@@ -130,20 +151,23 @@ function verifierReponse(index) {
     const q = questions[questionActuelle];
     const boutons = reponses.querySelectorAll("button");
 
+    const reponseCorrecte =
+        q.options[index] === q.bonne_reponse;
+
     boutons.forEach((bouton, i) => {
 
         bouton.disabled = true;
 
-        if (i === q.bonneReponse) {
+        if (q.options[i] === q.bonne_reponse) {
             bouton.classList.add("correcte");
         }
 
-        if (i === index && index !== q.bonneReponse) {
+        if (i === index && !reponseCorrecte) {
             bouton.classList.add("incorrecte");
         }
     });
 
-    if (index === q.bonneReponse) {
+    if (reponseCorrecte) {
 
         score++;
 
@@ -154,7 +178,7 @@ function verifierReponse(index) {
 
         explication.textContent =
             "Bonne réponse : " +
-            q.reponses[q.bonneReponse] +
+            q.bonne_reponse +
             ". " + q.explication;
     }
 
@@ -165,14 +189,16 @@ function verifierReponse(index) {
     suivant.focus();
 }
 
-// Calcul du niveau
+// Calcul du niveau selon le taux de réussite
 function calculerNiveau(score) {
 
-    if (score <= 2) {
+    const taux = score / questions.length;
+
+    if (taux <= 0.4) {
         return "debutant";
     }
 
-    if (score <= 4) {
+    if (taux < 1) {
         return "intermediaire";
     }
 
@@ -184,7 +210,8 @@ function terminerQuiz() {
 
     const niveau = calculerNiveau(score);
 
-    sessionStorage.setItem("score", score);
+    sessionStorage.setItem("score", String(score));
+    sessionStorage.setItem("totalQuestions", String(questions.length));
     sessionStorage.setItem("niveau", niveau);
 
     window.location.href = "parcours.html";
@@ -208,10 +235,11 @@ suivant.addEventListener("click", () => {
 passer.addEventListener("click", () => {
 
     sessionStorage.setItem("score", "0");
+    sessionStorage.setItem("totalQuestions", String(questions.length));
     sessionStorage.setItem("niveau", "debutant");
 
     window.location.href = "parcours.html";
 });
 
 // Initialisation du quiz
-afficherQuestion();
+chargerQuiz();
