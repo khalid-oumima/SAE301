@@ -2523,3 +2523,154 @@ body.fiche-ouverte {
         padding: 20px;
     }
 }
+
+/* V9 : bilan de la visite */
+.page-bilan h1,
+.page-bilan h2 {
+  font-family: var(--f-titre);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.bilan-hero {
+  background: var(--vert);
+  color: var(--ivoire);
+  padding: 72px 0;
+}
+
+.page-bilan h1 {
+  font-size: clamp(40px, 6vw, 72px);
+}
+
+.bilan {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 32px 0 0;
+}
+
+.bilan-carte {
+  padding: 22px 24px;
+  background: rgba(249, 246, 236, .08);
+  border: 1px solid rgba(249, 246, 236, .2);
+  border-top: 3px solid var(--rose);
+}
+
+.bilan-carte-large {
+  grid-column: span 3;
+}
+
+
+.bilan dt {
+  font: 400 13px/1.2 var(--f-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+.bilan dd {
+  margin: 10px 0 0;
+  font: 500 28px/1.2 var(--f-titre);
+}
+
+.bilan dd.bilan-titre {
+  font-size: 36px;
+}
+
+.bilan-carte-large:last-child dd {
+  font: 400 17px/1.5 var(--f-texte);
+}
+
+.bilan-section {
+  padding: 72px 0 0;
+}
+
+.bilan-code {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px 48px;
+  align-items: center;
+  padding: 40px;
+  background: #fff;
+  border-left: 6px solid var(--mousse);
+  box-shadow: 0 6px 24px rgba(10, 51, 35, .08);
+}
+
+.page-bilan h2 {
+  font-size: 34px;
+}
+
+.bilan-code p {
+  margin: 10px 0 0;
+}
+
+.bilan-code .code-sauvegarde {
+  display: block;
+  margin: 0 0 16px;
+  padding: 18px 24px;
+  text-align: center;
+  background: var(--ivoire);
+  border: 2px dashed var(--bleu);
+  font: 700 34px/1.1 var(--f-mono);
+  letter-spacing: .14em;
+  user-select: all;
+}
+
+.bilan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.bilan-suite {
+  padding-bottom: 96px;
+}
+
+.bilan-choix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.bilan-choix-carte {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 28px 64px 28px 28px;
+  color: var(--vert);
+  text-decoration: none;
+  background: #efeadb;
+  border: 1.5px solid var(--vert);
+  transition: background-color .2s, transform .2s;
+}
+
+.bilan-choix-carte:hover {
+  background: #e6e0cc;
+  transform: translateY(-2px);
+}
+
+.bilan-choix-titre {
+  font: 500 26px/1.2 var(--f-titre);
+}
+
+.bilan-fleche {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 28px;
+  color: var(--bleu);
+}
+
+@media (max-width: 800px) {
+  .bilan-hero { padding: 48px 0; }
+  .bilan { grid-template-columns: 1fr 1fr; }
+  .bilan-carte-large,
+  .bilan-carte:nth-child(4) { grid-column: span 2; }
+  .bilan-code { grid-template-columns: 1fr; padding: 28px 22px; }
+  .bilan-choix { grid-template-columns: 1fr; }
+  .bilan-code .code-sauvegarde { font-size: 26px; }
+  .bilan-actions .btn { flex: 1 1 100%; }
+}
