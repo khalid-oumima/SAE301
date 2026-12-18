@@ -28,7 +28,9 @@ if (!isset($pdo)) {
 }
 
 // --------------------------------------------------
-// GET : récupérer les contributions
+// GET : récupérer les contributions publiées
+// Seules les contributions validées par l'administrateur (modération A2)
+// sont renvoyées : le site public n'affiche jamais les autres.
 // --------------------------------------------------
 
 if ($_SERVER["REQUEST_METHOD"] === "GET") {
@@ -49,6 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET") {
                 author_certified,
                 created_at
             FROM contribution
+            WHERE status = 'approuvee'
             ORDER BY created_at DESC
         ";
 

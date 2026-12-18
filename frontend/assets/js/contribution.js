@@ -278,11 +278,11 @@ function afficherContributions(contributions, etapes) {
   }
 
   liste.replaceChildren(...validees.map((c) => {
-    const estImage = ['creation', 'image'].includes(champ(c, 'type'));
+    const estImage = ['creation', 'image', 'photo'].includes(champ(c, 'type'));
     const carte = document.getElementById(estImage ? 'tpl-creation' : 'tpl-contribution').content.firstElementChild.cloneNode(true);
     if (estImage) {
       const img = carte.querySelector('[data-champ="image"]');
-      img.src = champ(c, 'image', 'contenu', 'content');
+      img.src = champ(c, 'image_path', 'image', 'contenu', 'content');
       img.alt = champ(c, 'legende', 'titre', 'title') || 'Création d’un visiteur';
       carte.querySelector('[data-champ="titre"]').textContent = champ(c, 'titre', 'title') || '';
     } else {
