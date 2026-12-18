@@ -1,131 +1,108 @@
+
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Le quiz · Giverny, le jardin-tableau</title>
-    <meta name="description" content="Cinq questions sur Monet et l'impressionnisme pour adapter votre visite.">
+
+    <title>Quiz d'arrivée · Giverny</title>
     <meta name="robots" content="noindex, nofollow">
 
-    <!-- Polices de la charte (Google Fonts) -->
+    <link rel="icon" href="assets/img/favicon.svg">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500&family=Courier+Prime:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500&family=Courier+Prime:wght@400;700&display=swap">
 
-    <!-- Icônes du site -->
-    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="assets/img/favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-
-    <!-- Fichier CSS unique du site (Antoine) -->
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
-<body>
+<body class="page-quiz">
+
     <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-    <header class="site-header plein">
-        <a class="logo" href="index.html">
-            <img class="logo-symbole" src="assets/img/logo/logo-symbole-clair.svg" alt="" width="30" height="40">
-            <span class="logo-texte">Giverny <span class="logo-baseline">le jardin-tableau</span></span>
-        </a>
+    <main id="contenu" class="quiz-conteneur">
 
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-principale">Menu</button>
-        <nav class="nav-principale" id="nav-principale" aria-label="Navigation principale">
-            <ul>
-                <li><a href="visite.html">La visite</a></li>
-                <li><a href="monet.html">Claude Monet</a></li>
-                <li><a href="oeuvres.html">Les œuvres</a></li>
-                <li><a href="contributions.html">Contributions</a></li>
-                <li><a href="reprendre.html">Reprendre</a></li>
-            </ul>
-        </nav>
+        <!-- Illustration de la question -->
+        <section class="quiz-illustration"
+                 aria-label="Illustration">
 
-        <a class="btn btn-ivoire" href="quiz.html">Visiter <span aria-hidden="true">→</span></a>
-    </header>
+            <img id="quiz-image" alt="" hidden>
 
-    <main id="contenu">
+            <a class="quiz-logo" href="index.html">
+                Giverny
+            </a>
 
-        <!-- V2 : quiz d'arrivée -->
-        <section class="section" aria-labelledby="titre-quiz">
-            <div class="conteneur">
-                <h1 id="titre-quiz">Quelques questions avant d'entrer</h1>
-                <p>Répondez à 5 questions sur Monet : on vous proposera une visite à votre niveau.</p>
+            <p id="quiz-credit"></p>
 
-                <form id="quiz">
-                    <p class="quiz-progression">Question <span data-champ="numero">1</span> sur 5</p>
-                    <div data-liste="questions"></div>
-                    <p class="quiz-explication" aria-live="polite" hidden></p>
-                    <button class="btn btn-ivoire" type="button" id="question-suivante">Question suivante</button>
-                </form>
+        </section>
 
-                <p><a href="parcours.html">Passer le quiz</a></p>
+        <!-- Contenu interactif -->
+        <section class="quiz-contenu">
+
+            <header class="quiz-entete">
+
+                <p class="quiz-label">
+                    Avant de commencer
+                </p>
+
+                <button type="button" id="passer-quiz">
+                    Passer le quiz ×
+                </button>
+
+            </header>
+
+            <div class="quiz-progression">
+
+                <div class="quiz-indicateurs">
+
+                    <p id="quiz-compteur">
+                        Question 1 sur 5
+                    </p>
+
+                    <p id="quiz-score" aria-live="polite">
+                        Score : 0/5
+                    </p>
+
+                </div>
+
+                <progress id="quiz-progression"
+                          aria-label="Progression du quiz"
+                          value="0" max="5">
+                </progress>
+
+                <div id="quiz-segments"
+                     aria-hidden="true"></div>
+
             </div>
+
+            <h1 id="quiz-question" tabindex="-1">
+                Chargement de la question...
+            </h1>
+
+            <div id="quiz-reponses"
+                 class="quiz-reponses"></div>
+
+            <div id="quiz-explication"
+                 class="quiz-explication"
+                 aria-live="polite"></div>
+
+            <div class="quiz-actions">
+
+                <button type="button"
+                        id="quiz-suivant"
+                        class="btn btn-dark"
+                        disabled>
+                    Question suivante →
+                </button>
+
+            </div>
+
         </section>
 
     </main>
 
-    <!-- Moules remplis par le JS -->
-    <template id="tpl-question">
-        <fieldset class="question">
-            <legend data-champ="intitule"></legend>
-            <div data-liste="reponses"></div>
-        </fieldset>
-    </template>
+    <script type="module" src="assets/js/quiz.js"></script>
 
-    <template id="tpl-reponse">
-        <label class="reponse">
-            <input type="radio" name="reponse" value="">
-            <span data-champ="libelle"></span>
-        </label>
-    </template>
-
-    <footer class="site-footer">
-        <div class="conteneur">
-            <div class="colonnes">
-                <div>
-                    <a class="logo logo-empile" href="index.html">
-                        <img class="logo-symbole" src="assets/img/logo/logo-symbole-clair.svg" alt="" width="30"
-                            height="40">
-                        <span class="logo-texte">Giverny <span class="logo-baseline">le jardin-tableau</span></span>
-                    </a>
-                    <p>Une visite virtuelle de la maison et des jardins de Claude Monet, pour le centenaire de sa mort
-                        (1926-2026).</p>
-                </div>
-                <nav aria-labelledby="pied-visite">
-                    <h2 id="pied-visite">La visite</h2>
-                    <ul>
-                        <li><a href="quiz.html">Commencer</a></li>
-                        <li><a href="parcours.html">Les parcours</a></li>
-                        <li><a href="plan.html">Plan du domaine</a></li>
-                    </ul>
-                </nav>
-                <nav aria-labelledby="pied-decouvrir">
-                    <h2 id="pied-decouvrir">Découvrir</h2>
-                    <ul>
-                        <li><a href="monet.html">Claude Monet</a></li>
-                        <li><a href="oeuvres.html">Les œuvres</a></li>
-                        <li><a href="contributions.html">Regards des visiteurs</a></li>
-                    </ul>
-                </nav>
-                <nav aria-labelledby="pied-site">
-                    <h2 id="pied-site">Le site</h2>
-                    <ul>
-                        <li><a href="accessibilite.html">Accessibilité</a></li>
-                        <li><a href="mentions-legales.html">Mentions légales</a></li>
-                        <li><a href="credits.html">Crédits des images</a></li>
-                        <li><a href="admin/">Administration</a></li>
-                    </ul>
-                </nav>
-            </div>
-            <p class="bas">Projet étudiant · SAÉ 301 · BUT MMI Le Puy-en-Velay · Œuvres de Claude Monet, domaine public
-            </p>
-        </div>
-    </footer>
-
-    <script src="assets/js/main.js" defer></script>
 </body>
-
 </html>

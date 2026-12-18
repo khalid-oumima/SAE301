@@ -98,6 +98,31 @@ document.addEventListener('etape-vue', (e) => {
     mettreAJourZones();
 });
 
+// Parcours choisi sur la page parcours (Youness) : ses étapes, dans l'ordre du parcours
+function parcoursChoisi() {
+    try {
+        return JSON.parse(sessionStorage.getItem('parcours'));
+    } catch {
+        return null;
+    }
+}
+
+function afficherParcours(parcours) {
+    const ids = parcours.etape_ids || [];
+    const vues = etapesVues();
+    titreEtapes.textContent = `Votre parcours : ${parcours.nom || parcours.name}`;
+    listeEtapes.replaceChildren();
+    ids.map((id) => etapes.find((e) => e.id === Number(id))).filter(Boolean).forEach((etape) => {
+        const copie = modeleEtape.content.cloneNode(true);
+        copie.querySelector('button').dataset.etape = etape.id;
+        copie.querySelector('[data-champ="name"]').textContent = etape.name;
+        copie.querySelector('.etape-vue').hidden = !vues.includes(etape.id);
+        listeEtapes.append(copie);
+    });
+    lien3d.href = `visite.html?parcours=${parcours.id}`;
+    sectionEtapes.hidden = false;
+}
+
 // Démarrage : chargement des données (JSON d'exemple, puis API)
 async function init() {
     [lieux, etapes] = await Promise.all([
@@ -106,9 +131,12 @@ async function init() {
     ]);
     mettreAJourZones();
 
-    // plan.html?lieu=2 ouvre directement les étapes du Clos normand
+    // plan.html?lieu=2 ouvre directement les étapes du Clos normand ;
+    // sinon, on affiche les étapes du parcours choisi, s'il y en a un
     const lieuDansUrl = Number(new URLSearchParams(location.search).get('lieu'));
+    const parcours = parcoursChoisi();
     if (lieuDansUrl) choisirLieu(lieuDansUrl, false);
+    else if (parcours) afficherParcours(parcours);
 }
 
 init();
