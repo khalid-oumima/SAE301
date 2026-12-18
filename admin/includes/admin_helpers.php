@@ -46,6 +46,7 @@ function adminHeader(string $title, string $active): void
         <?php foreach ($nav as $url => [$label, $key]): ?>
             <a href="<?= h($url) ?>" class="<?= $active === $key ? 'active' : '' ?>"><?= h($label) ?></a>
         <?php endforeach; ?>
+        <a href="../frontend/index.html">Voir le site ↗</a>
     </nav>
     <main class="admin-main">
         <div class="page-heading"><div><p class="eyebrow">Gestion des contenus</p><h2><?= h($title) ?></h2></div></div>

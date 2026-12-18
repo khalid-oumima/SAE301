@@ -7,6 +7,18 @@ if (isAdmin()) {
     exit;
 }
 
+// Aucun compte administrateur encore créé : on passe par la première installation
+try {
+    $nbAdmins = (int) Database::getInstance()->getConnection()
+        ->query('SELECT COUNT(*) FROM administrateur')->fetchColumn();
+} catch (Throwable $e) {
+    $nbAdmins = 0;
+}
+if ($nbAdmins === 0) {
+    header('Location: installation.php');
+    exit;
+}
+
 $erreur = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -60,6 +72,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <h1>Connexion</h1>
     <p class="muted">Connectez-vous pour accéder à l'espace d'administration.</p>
 
+    <?php if (isset($_GET['installe'])): ?>
+        <p class="notice notice-success" role="status">Compte créé. Vous pouvez vous connecter.</p>
+    <?php endif; ?>
+
     <?php if ($erreur !== ''): ?>
         <p class="alert" role="alert"><?= htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8') ?></p>
     <?php endif; ?>
@@ -74,6 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <button type="submit">Se connecter</button>
     </form>
+    <p><a href="../frontend/index.html">← Retour au site</a></p>
 </main>
 </body>
 </html>

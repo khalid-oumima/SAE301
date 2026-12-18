@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : jeu. 17 déc. 2026 à 14:04
+-- Généré le : jeu. 17 déc. 2026 à 19:53
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.0.30
 
@@ -25,6 +25,7 @@ CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
 
 USE sae301;
+
 -- --------------------------------------------------------
 
 --
@@ -33,14 +34,17 @@ USE sae301;
 
 CREATE TABLE `contribution` (
   `id` int(11) NOT NULL,
-  `user_id` int(11) NOT NULL,
+  `user_id` int(11) DEFAULT NULL,
   `lieu_id` int(11) NOT NULL,
   `etape_id` int(11) NOT NULL,
   `title` varchar(200) NOT NULL,
   `content` text NOT NULL,
   `type` varchar(50) DEFAULT NULL,
   `status` varchar(30) DEFAULT 'en_attente',
-  `created_at` datetime DEFAULT current_timestamp()
+  `created_at` datetime DEFAULT current_timestamp(),
+  `pseudo` varchar(80) DEFAULT NULL,
+  `image_path` varchar(255) DEFAULT NULL,
+  `author_certified` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -231,7 +235,7 @@ CREATE TABLE `utilisateur` (
 --
 
 INSERT INTO `utilisateur` (`id`, `username`, `email`, `password_hash`) VALUES
-(1, 'test_user', 'test@example.com', '$2y$10$JMdTmFhfZAHUrqA37svLue4YI6a/YIt566zxsye2DkWH8oS1soqHq');
+(1, 'test_user', 'test@example.com', 'HASH_A_REMPLACER_AVEC_PASSWORD_HASH');
 
 --
 -- Index pour les tables déchargées
@@ -325,7 +329,7 @@ ALTER TABLE `question`
 -- AUTO_INCREMENT pour la table `utilisateur`
 --
 ALTER TABLE `utilisateur`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Contraintes pour les tables déchargées
