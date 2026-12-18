@@ -10,21 +10,21 @@ const SOURCES = {
   etapes: 'data/etapes.json',
   lieux: 'data/lieux.json',
   contributions: 'data/contributions.json', // GET : liste (JSON d'exemple)
-  envoi: 'api/contributions.php',            // POST : route de Khalid
+  envoi: '../backend/api/contributions.php', // POST : route de Khalid
 };
 
-// Tant que la route POST n'existe pas, on simule la réponse du serveur.
-// Passer à false quand api/contributions.php répond.
-const SIMULER_ENVOI = true;
+// Sans serveur PHP (Live Server), la route ne répond pas en JSON : on simule alors la réponse.
+const SIMULER_SI_PAS_D_API = true;
 
 // Noms des champs envoyés à l'API : un seul endroit à modifier si Khalid choisit d'autres noms
 const CHAMPS_API = {
   pseudo: 'pseudo',
   type: 'type',
-  etape: 'id_etape',
-  contenu: 'contenu',
+  etape: 'etape_id',
+  lieu: 'lieu_id',
+  contenu: 'content',
   image: 'image',
-  titre: 'titre',
+  titre: 'title',
   legende: 'legende',
 };
 
@@ -162,25 +162,39 @@ function montrerApercu() {
 // ----- Envoi --------------------------------------------------------------------------------
 function construireDonnees() {
   const d = new FormData();
-  d.append(CHAMPS_API.pseudo, form.elements.pseudo.value.trim());
-  d.append(CHAMPS_API.type, typeChoisi());
+  const pseudo = form.elements.pseudo.value.trim();
+  d.append(CHAMPS_API.pseudo, pseudo);
+  // L'API accepte « commentaire » et « photo » (pour une création)
+  d.append(CHAMPS_API.type, typeChoisi() === 'commentaire' ? 'commentaire' : 'photo');
   d.append(CHAMPS_API.etape, selectEtape.value);
+  d.append(CHAMPS_API.lieu, selectEtape.selectedOptions[0]?.dataset.lieu || '');
   if (typeChoisi() === 'commentaire') {
+    d.append(CHAMPS_API.titre, `Commentaire de ${pseudo}`);
     d.append(CHAMPS_API.contenu, champCommentaire.value.trim());
   } else {
+    const titre = form.elements.titre.value.trim();
+    const legende = form.elements.legende.value.trim();
     d.append(CHAMPS_API.image, champImage.files[0]);
-    d.append(CHAMPS_API.titre, form.elements.titre.value.trim());
-    d.append(CHAMPS_API.legende, form.elements.legende.value.trim());
+    d.append(CHAMPS_API.titre, titre);
+    d.append(CHAMPS_API.legende, legende);
+    d.append(CHAMPS_API.contenu, legende || titre);
   }
   return d;
 }
 
 async function envoyer(donnees) {
-  if (SIMULER_ENVOI) {
+  const reponse = await fetch(SOURCES.envoi, { method: 'POST', body: donnees });
+  const estJSON = (reponse.headers.get('content-type') || '').includes('json');
+
+  if (!estJSON && SIMULER_SI_PAS_D_API) {
+    // Pas de PHP sur ce serveur : réponse simulée pour pouvoir tester le formulaire
     await new Promise((r) => setTimeout(r, 600));
     return { succes: true, statut: 'en_attente' };
   }
-  return fetchAPI(SOURCES.envoi, { method: 'POST', body: donnees });
+
+  const resultat = await reponse.json();
+  if (!reponse.ok) return { succes: false, message: resultat.error };
+  return resultat;
 }
 
 function afficherMessage(texte, type) {
@@ -237,7 +251,11 @@ function remplirEtapes(etapes, lieux) {
   groupes.forEach((liste, lieu) => {
     const groupe = document.createElement('optgroup');
     groupe.label = nomLieu(lieu);
-    liste.forEach((etape) => groupe.append(new Option(champ(etape, 'titre', 'name', 'nom'), champ(etape, 'id', 'id_etape'))));
+    liste.forEach((etape) => {
+      const option = new Option(champ(etape, 'titre', 'name', 'nom'), champ(etape, 'id', 'id_etape'));
+      option.dataset.lieu = lieu;
+      groupe.append(option);
+    });
     selectEtape.append(groupe);
   });
 
