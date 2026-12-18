@@ -6,31 +6,10 @@
  * et des contributions. Accessible une fois connecté (A0).
  */
 require_once __DIR__ . '/includes/admin_helpers.php';
+require_once __DIR__ . '/includes/stats.php';
 
-const PERIODES = [
-    '7'   => '7 derniers jours',
-    '30'  => '30 derniers jours',
-    '90'  => '90 derniers jours',
-    'tout' => 'Depuis le début',
-];
-
-$periode = $_GET['periode'] ?? '30';
-if (!isset(PERIODES[$periode])) {
-    $periode = '30';
-}
-$jours = $periode === 'tout' ? 0 : (int) $periode;
-$debut = $jours > 0 ? date('Y-m-d 00:00:00', strtotime('-' . ($jours - 1) . ' days')) : '1970-01-01 00:00:00';
+[$periode, $jours, $debut] = periodeDemandee();
 $debutPrecedent = $jours > 0 ? date('Y-m-d 00:00:00', strtotime('-' . (2 * $jours - 1) . ' days')) : null;
-
-function nombre(int $n): string
-{
-    return number_format($n, 0, ',', "\u{00A0}");
-}
-
-function pourcent(float $part, float $total): int
-{
-    return $total > 0 ? (int) round($part * 100 / $total) : 0;
-}
 
 function ilYa(?string $date): string
 {
@@ -39,11 +18,6 @@ function ilYa(?string $date): string
     }
     $jours = (int) floor((time() - strtotime($date)) / 86400);
     return $jours <= 0 ? 'aujourd’hui' : 'il y a ' . $jours . ' j';
-}
-
-function estCreation(array $c): bool
-{
-    return in_array($c['type'] ?? '', ['photo', 'creation', 'image'], true) || !empty($c['image_path']);
 }
 
 $erreur = '';
@@ -154,25 +128,7 @@ $niveauxTotal = array_sum($d['niveaux']);
 </head>
 <body class="tableau-de-bord">
 <div class="admin-grille">
-    <aside class="menu">
-        <p class="menu-logo">Giverny <span>Administration</span></p>
-        <nav aria-label="Navigation administration">
-            <ul>
-                <li><a href="index.php" aria-current="page">Tableau de bord</a></li>
-                <li><a href="moderation.php">Contributions<?php if ($d['a_moderer'] > 0): ?> <span class="pastille"><?= $d['a_moderer'] ?></span><?php endif; ?></a></li>
-                <li><a href="lieux.php">Lieux et étapes</a></li>
-                <li><a href="oeuvres.php">Œuvres</a></li>
-                <li><a href="parcours.php">Parcours</a></li>
-            </ul>
-        </nav>
-        <div class="menu-bas">
-            <a href="../frontend/index.html">Voir le site <span aria-hidden="true">↗</span></a>
-            <form method="post" action="logout.php">
-                <?= csrfField() ?>
-                <button type="submit">Déconnexion</button>
-            </form>
-        </div>
-    </aside>
+    <?php menuAdmin('accueil', $d['a_moderer']); ?>
 
     <main class="contenu">
         <header class="entete">
