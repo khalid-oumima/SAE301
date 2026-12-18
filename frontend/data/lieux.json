@@ -6,7 +6,7 @@
     "description": "Découvrez la maison rose de Claude Monet, son salon-atelier, sa cuisine bleue et sa salle à manger jaune.",
     "location": "Giverny, France",
     "model_3d": "models/maison.glb",
-    "image_url": "images/maison.jpg",
+    "image_url": "assets/img/lieux/maison.webp",
     "etapes_ids": [1, 2, 3]
   },
   {
@@ -15,7 +15,7 @@
     "description": "Explorez le jardin de fleurs imaginé par Claude Monet, avec sa grande allée et ses nombreuses variétés florales.",
     "location": "Giverny, France",
     "model_3d": "models/clos_normand.glb",
-    "image_url": "images/clos_normand.jpg",
+    "image_url": "assets/img/lieux/clos-normand.webp",
     "etapes_ids": [4, 5, 6]
   },
   {
@@ -24,7 +24,7 @@
     "description": "Découvrez le pont japonais, les nymphéas, les saules pleureurs et l'étang qui a inspiré Monet.",
     "location": "Giverny, France",
     "model_3d": "models/jardin_eau.glb",
-    "image_url": "images/jardin_eau.jpg",
+    "image_url": "assets/img/lieux/jardin-eau.webp",
     "etapes_ids": [7, 8, 9]
   }
 ]

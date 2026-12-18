@@ -9,7 +9,7 @@
     "year_created": 1906,
     "description_debutant": "Une peinture représentant des nénuphars flottant sur l'eau. Monet cherche à représenter les couleurs et les reflets de son jardin.",
     "description_expert": "Cette série explore la dissolution des formes dans la lumière et les variations chromatiques des surfaces aquatiques. Monet développe une approche immersive de la perception, qui annonce certaines recherches de la peinture moderne.",
-    "image_url": "images/oeuvres/nympheas.jpg"
+    "image_url": "assets/img/oeuvres/nympheas.webp"
   },
   {
     "id": 2,
@@ -20,7 +20,7 @@
     "year_created": 1900,
     "description_debutant": "Cette œuvre montre le jardin coloré de Monet avec ses fleurs et ses chemins.",
     "description_expert": "La composition témoigne de l'intérêt de Monet pour les variations lumineuses, les rythmes végétaux et la construction spatiale par la couleur.",
-    "image_url": "images/oeuvres/jardin_giverny.jpg"
+    "image_url": "assets/img/oeuvres/jardin-giverny.webp"
   },
   {
     "id": 3,
@@ -31,6 +31,6 @@
     "year_created": 1899,
     "description_debutant": "Monet représente le pont vert qui traverse son jardin d'eau.",
     "description_expert": "Cette composition illustre l'influence des estampes japonaises et le travail sériel de Monet sur les variations atmosphériques d'un même motif.",
-    "image_url": "images/oeuvres/pont_japonais.jpg"
+    "image_url": "assets/img/oeuvres/pont-japonais.webp"
   }
 ]

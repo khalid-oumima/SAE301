@@ -62,11 +62,12 @@
     <!-- Moules remplis par le JS -->
     <template id="tpl-oeuvre">
         <article class="carte-oeuvre">
-            <img data-champ="image" src="" alt="">
-            <h2 data-champ="titre"></h2>
-            <p data-champ="annee"></p>
+            <img data-champ="image_url" src="" alt="" width="400" height="300" loading="lazy" decoding="async">
+            <h2 data-champ="title"></h2>
+            <p class="carte-oeuvre-annee"><span data-champ="artist"></span>, <span data-champ="year_created"></span></p>
             <p data-champ="description"></p>
             <p class="credit" data-champ="credit"></p>
+            <a class="btn btn-outline-dark" data-champ="lien" href="plan.html">Voir ce lieu</a>
         </article>
     </template>
 
@@ -104,7 +105,7 @@
                         <li><a href="accessibilite.html">Accessibilité</a></li>
                         <li><a href="mentions-legales.html">Mentions légales</a></li>
                         <li><a href="credits.html">Crédits des images</a></li>
-                        <li><a href="admin/">Administration</a></li>
+                        <li><a href="../admin/">Administration</a></li>
                     </ul>
                 </nav>
             </div>
@@ -113,7 +114,8 @@
         </div>
     </footer>
 
-    <script src="assets/js/main.js" defer></script>
+    <script type="module" src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/oeuvres.js"></script>
 </body>
 
 </html>
