@@ -87,6 +87,8 @@ button {
   height: var(--logo-h);
   width: auto;
   aspect-ratio: 3 / 4;
+  transition: transform .3s ease;
+  transform-origin: 50% 90%;
 }
 
 .logo-texte {
@@ -104,11 +106,6 @@ button {
 
 .logo:hover .logo-symbole {
   transform: rotate(-4deg);
-}
-
-.logo-symbole {
-  transition: transform .3s ease;
-  transform-origin: 50% 90%;
 }
 
 .logo:focus-visible {
@@ -278,12 +275,6 @@ button {
 :focus-visible {
   outline: 2px solid var(--bleu);
   outline-offset: 3px;
-}
-
-.panel :focus-visible,
-.intro :focus-visible,
-.hotspot:focus-visible {
-  outline-color: var(--ivoire);
 }
 
 /* ==========================================================================
@@ -558,13 +549,6 @@ button {
   font: 400 12px/1 var(--f-mono);
 }
 
-@media (max-width: 600px) {
-  .hero-credit {
-    left: 20px;
-    right: 20px;
-  }
-}
-
 /* ===== Accueil · section parcours · Mélanie ===== */
 #parcours {
   position: relative;
@@ -674,19 +658,22 @@ button {
 }
 
 /* Trois lieux */
-.grille-lieux {
+.grille-lieux,
+.grille-oeuvres {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 24px;
 }
 
-.carte-lieu {
+.carte-lieu,
+.carte-oeuvre {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
-.carte-lieu img {
+.carte-lieu img,
+.carte-oeuvre img {
   width: 100%;
   height: auto;
   aspect-ratio: 388 / 300;
@@ -699,23 +686,27 @@ button {
   margin: 0 0 8px;
 }
 
-.carte-lieu h3 {
+.carte-lieu h3,
+.carte-oeuvre h2 {
   margin: 0 0 8px;
   font: 500 34px/1.2 var(--f-titre);
 }
 
-.carte-lieu p[data-champ="description"] {
+.carte-lieu p[data-champ="description"],
+.carte-oeuvre p[data-champ="description"] {
   margin: 0 0 24px;
   max-width: 37ch;
 }
 
-.carte-lieu .btn {
+.carte-lieu .btn,
+.carte-oeuvre .btn {
   margin-top: auto;
   min-height: 44px;
   padding: 10px 18px;
 }
 
-.carte-lieu .btn:hover {
+.carte-lieu .btn:hover,
+.carte-oeuvre .btn:hover {
   background: var(--vert);
   color: var(--ivoire);
 }
@@ -833,6 +824,8 @@ button {
   }
 
   .hero-credit {
+    left: 20px;
+    right: 20px;
     font-size: 10px;
   }
 
@@ -954,13 +947,13 @@ body.fiche-ouverte {
   text-align: center;
 }
 
-.comparateur {
+.fiche-oeuvre .comparateur {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
 }
 
-.comparateur img {
+.fiche-oeuvre .comparateur img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -968,11 +961,11 @@ body.fiche-ouverte {
   object-fit: cover;
 }
 
-.comparateur-tableau {
+.fiche-oeuvre .comparateur-tableau {
   clip-path: inset(0 calc(100% - var(--position, 50%)) 0 0);
 }
 
-.comparateur::after {
+.fiche-oeuvre .comparateur::after {
   content: "";
   position: absolute;
   top: 0;
@@ -983,7 +976,7 @@ body.fiche-ouverte {
   pointer-events: none;
 }
 
-.comparateur-curseur {
+.fiche-oeuvre .comparateur-curseur {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -993,7 +986,7 @@ body.fiche-ouverte {
   cursor: ew-resize;
 }
 
-.comparateur:has(.comparateur-curseur:focus-visible) {
+.fiche-oeuvre .comparateur:has(.comparateur-curseur:focus-visible) {
   outline: 3px solid var(--rose);
   outline-offset: 3px;
 }
@@ -1639,4 +1632,894 @@ body.fiche-ouverte {
   .plan-grille {
     grid-template-columns: 3fr 2fr;
   }
+}
+
+/* === Quiz + parcours · Youness === */
+
+/* Page du quiz */
+
+.page-quiz {
+    margin: 0;
+    background: var(--ivoire);
+    color: var(--vert);
+    min-height: 100vh;
+}
+
+/* En-tête */
+
+#passer-quiz {
+    background: transparent;
+    border: none;
+    font-family: var(--f-mono);
+    cursor: pointer;
+}
+
+#passer-quiz:hover {
+    color: var(--rose);
+}
+
+/* Disposition principale */
+
+/* Illustration à gauche */
+
+.quiz-illustration {
+    min-width: 0;
+}
+
+/* Contenu du quiz */
+
+.quiz-label {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Barre de progression */
+
+#quiz-progression {
+    appearance: none;
+    border: none;
+    background: #e2e4d7;
+}
+
+#quiz-progression::-webkit-progress-bar {
+    background: #e2e4d7;
+}
+
+#quiz-progression::-webkit-progress-value {
+    background: var(--mousse);
+}
+
+#quiz-progression::-moz-progress-bar {
+    background: var(--mousse);
+}
+
+/* Question */
+
+/* Réponses */
+
+.quiz-reponses {
+    flex-direction: column;
+}
+
+.quiz-reponse {
+    cursor: pointer;
+}
+
+.quiz-reponse:not(:disabled):hover {
+    background: rgba(131, 153, 88, 0.15);
+    border-color: var(--vert);
+}
+
+/* Bonne réponse */
+
+/* Mauvaise réponse */
+
+.quiz-reponse:disabled {
+    cursor: default;
+}
+
+/* Correction et explication */
+
+.quiz-explication {
+    margin-top: 20px;
+}
+
+/* Score et bouton suivant */
+
+.quiz-actions {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+#quiz-suivant:disabled {
+    transform: none;
+}
+
+/* Version mobile — M2 */
+
+@media (max-width: 768px) {
+
+    .quiz-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    #quiz-score {
+        margin: 0;
+    }
+
+}
+/* --- Résultat et choix du parcours (V3) --- */
+
+.page-parcours {
+    background: var(--ivoire);
+    color: var(--vert);
+    min-height: 100vh;
+}
+
+/* Conteneur principal */
+
+/* Résultat du quiz */
+
+#resultat-score {
+    color: var(--vert);
+}
+
+/* Disposition en deux colonnes */
+
+.parcours-grille h2 {
+    font-family: var(--f-titre);
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+/* Parcours recommandé */
+
+#parcours-recommande {
+    margin-bottom: 32px;
+}
+
+#parcours-recommande h3 {
+    color: var(--ivoire);
+    font-family: var(--f-titre);
+}
+
+/* Liste des parcours */
+
+.carte-parcours {
+    border: 1px solid var(--mousse);
+    border-radius: 3px;
+    background: var(--ivoire);
+}
+
+.carte-parcours h3 {
+    font-family: var(--f-titre);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.carte-parcours.selectionne {
+    border: 2px solid var(--vert);
+    background: #e1ead5;
+}
+
+.parcours-infos {
+    font-family: var(--f-mono);
+    margin: 12px 0;
+}
+
+/* Bouton de sélection */
+
+.choisir-parcours {
+    min-height: 44px;
+    padding: 12px 20px;
+    border: 1px solid var(--vert);
+    background: transparent;
+    color: var(--vert);
+    cursor: pointer;
+}
+
+.choisir-parcours:hover,
+.choisir-parcours[aria-pressed="true"] {
+    background: var(--vert);
+    color: var(--ivoire);
+}
+
+#parcours-recommande .choisir-parcours {
+    border-color: var(--ivoire);
+}
+
+#parcours-recommande .choisir-parcours:hover,
+#parcours-recommande .choisir-parcours[aria-pressed="true"] {
+    background: var(--ivoire);
+    color: var(--vert);
+}
+
+/* Panneau des filtres */
+
+.filtre-groupe {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filtre-groupe label {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.filtre-groupe select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    border: 1px solid var(--mousse);
+    background: var(--ivoire);
+    color: var(--vert);
+    font-family: var(--f-texte);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Mode de visite */
+
+.parcours-mode {
+    border: none;
+    padding: 0;
+    margin: 24px 0;
+}
+
+.parcours-mode legend {
+    font-family: var(--f-mono);
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.parcours-mode label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.parcours-mode input {
+    accent-color: var(--vert);
+    width: 18px;
+    height: 18px;
+}
+
+/* Lancement de la visite */
+
+#lancer-visite {
+    width: 100%;
+    min-height: 48px;
+    background: var(--vert);
+    color: var(--ivoire);
+    cursor: pointer;
+}
+
+#lancer-visite:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#parcours-message {
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+/* Version responsive */
+
+@media (max-width: 768px) {
+
+    .parcours-grille {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .parcours-resultat {
+        margin-bottom: 24px;
+    }
+
+    .parcours-resultat h1 {
+        font-size: 36px;
+    }
+
+    #parcours-recommande {
+        padding: 20px;
+    }
+
+    .carte-parcours {
+        padding: 18px;
+    }
+
+    .choisir-parcours {
+        width: 100%;
+    }
+}
+
+/* === V2 et M2 : mise en page du quiz · Youness === */
+
+
+.page-quiz .quiz-conteneur {
+    display: grid;
+    grid-template-columns: minmax(0, 39fr) minmax(0, 61fr);
+    min-height: 100vh;
+}
+
+.page-quiz .quiz-illustration {
+    position: relative;
+    min-height: 100%;
+    overflow: hidden;
+    background: var(--vert);
+}
+
+.page-quiz .quiz-illustration img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.page-quiz .quiz-illustration img[hidden] {
+    display: none;
+}
+
+.page-quiz .quiz-logo {
+    position: absolute;
+    z-index: 2;
+    top: 28px;
+    left: 32px;
+    font-family: var(--f-main, "Homemade Apple", cursive);
+    font-size: 32px;
+    color: var(--ivoire);
+    text-decoration: none;
+    text-shadow: 0 2px 8px #0008;
+}
+
+.page-quiz #quiz-credit {
+    position: absolute;
+    z-index: 2;
+    bottom: 20px;
+    left: 24px;
+    right: 24px;
+    padding: 8px 12px;
+    margin: 0;
+    background: rgba(10, 51, 35, .85);
+    color: var(--ivoire);
+    font-family: var(--f-mono);
+    font-size: 12px;
+}
+
+.page-quiz #quiz-credit:empty {
+    display: none;
+}
+
+.page-quiz .quiz-contenu {
+    padding: 28px clamp(28px, 5vw, 72px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.page-quiz .quiz-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.page-quiz .quiz-label {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.page-quiz #passer-quiz {
+    color: var(--vert);
+    font-size: 13px;
+    min-height: 44px;
+}
+
+.page-quiz #passer-quiz:hover {
+    text-decoration: underline;
+}
+
+.page-quiz .quiz-indicateurs {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.page-quiz #quiz-compteur,
+.page-quiz #quiz-score {
+    margin: 0;
+    font-size: 13px;
+    font-family: var(--f-mono);
+}
+
+.page-quiz .quiz-progression {
+    margin-bottom: 24px;
+}
+
+/* Progression accessible */
+.page-quiz #quiz-progression {
+    width: 100%;
+    height: 5px;
+}
+
+.page-quiz #quiz-segments {
+    display: none;
+}
+
+.page-quiz #quiz-segments:not(:empty) {
+    display: flex;
+    gap: 8px;
+}
+
+.page-quiz .quiz-progression:has(#quiz-segments:not(:empty))
+#quiz-progression {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+}
+
+.page-quiz .quiz-segment {
+    flex: 1;
+    height: 5px;
+    background: #dce0d4;
+    border-radius: 2px;
+}
+
+.page-quiz .quiz-segment.actif {
+    background: var(--vert);
+}
+
+.page-quiz #quiz-question {
+    font-family: var(--f-titre);
+    font-size: clamp(29px, 3vw, 42px);
+    line-height: 1.15;
+    font-weight: 600;
+    margin: 0 0 24px;
+}
+
+.page-quiz .quiz-reponses {
+    display: grid;
+    gap: 10px;
+}
+
+.page-quiz .quiz-reponse {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 18px;
+    border: 1px solid #c9cdbf;
+    border-radius: 3px;
+    background: #fff;
+    color: var(--vert);
+    font-family: var(--f-texte);
+    font-size: 15px;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.page-quiz .quiz-reponse.correcte {
+    background: var(--vert);
+    border-color: var(--vert);
+    color: var(--ivoire);
+    opacity: 1;
+}
+
+.page-quiz .quiz-reponse.incorrecte {
+    background: #f3ded9;
+    border-color: #9c5145;
+    color: #713e35;
+    opacity: 1;
+}
+
+.page-quiz .quiz-explication {
+    margin: 16px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.page-quiz .quiz-explication:empty {
+    display: none;
+}
+
+.page-quiz .quiz-explication:not(:empty) {
+    padding: 14px 18px;
+    background: #e4ead9;
+    border-left: 3px solid var(--mousse);
+}
+
+.page-quiz .quiz-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+.page-quiz #quiz-suivant {
+    min-height: 48px;
+    padding: 12px 22px;
+    background: var(--vert);
+    color: var(--ivoire);
+    cursor: pointer;
+}
+
+.page-quiz #quiz-suivant:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+/* M2 — Quiz mobile */
+
+@media (max-width: 768px) {
+
+    .page-quiz .quiz-conteneur {
+        grid-template-columns: 1fr;
+    }
+
+    .page-quiz .quiz-illustration {
+        min-height: 180px;
+        height: 180px;
+    }
+
+    .page-quiz .quiz-logo {
+        top: 16px;
+        left: 20px;
+        font-size: 25px;
+    }
+
+    .page-quiz #quiz-credit {
+        bottom: 8px;
+        left: 16px;
+        right: 16px;
+        font-size: 11px;
+    }
+
+    .page-quiz .quiz-contenu {
+        padding: 16px 20px 110px;
+        justify-content: flex-start;
+    }
+
+    .page-quiz .quiz-entete {
+        margin-bottom: 12px;
+    }
+
+    .page-quiz .quiz-label {
+        font-size: 11px;
+    }
+
+    .page-quiz .quiz-progression {
+        margin-bottom: 20px;
+    }
+
+    .page-quiz #quiz-question {
+        font-size: 30px;
+        margin-bottom: 18px;
+    }
+
+    .page-quiz .quiz-reponse {
+        min-height: 48px;
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+
+    .page-quiz .quiz-actions {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        padding: 12px 20px;
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+        margin: 0;
+        background: var(--ivoire);
+        border-top: 1px solid #c9cdbf;
+    }
+
+    .page-quiz #quiz-suivant {
+        width: 100%;
+    }
+}
+
+/* === V3 : résultat et personnalisation du parcours · Youness === */
+
+.page-parcours .parcours-conteneur {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 48px 40px;
+}
+
+.page-parcours .parcours-grille {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.page-parcours .parcours-principal {
+    min-width: 0;
+}
+
+.page-parcours .parcours-resultat {
+    margin-bottom: 32px;
+}
+
+.page-parcours .parcours-resultat h1 {
+    font-family: var(--f-titre);
+    font-size: clamp(32px, 4vw, 48px);
+    margin: 16px 0;
+}
+
+.page-parcours #resultat-niveau {
+    font-family: var(--f-main, "Homemade Apple", cursive);
+    font-weight: 400;
+}
+
+.page-parcours #resultat-score {
+    font-family: var(--f-mono);
+    font-size: 13px;
+}
+
+.page-parcours #resultat-description {
+    font-size: 15px;
+}
+
+/* Carte du parcours recommandé */
+
+.page-parcours #parcours-recommande {
+    padding: 0;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--vert);
+    color: var(--ivoire);
+}
+
+.page-parcours .parcours-carte-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+}
+
+.page-parcours .parcours-visuel {
+    position: relative;
+    min-height: 340px;
+    overflow: hidden;
+}
+
+.page-parcours .parcours-visuel img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+}
+
+.page-parcours .parcours-carte-contenu {
+    padding: 26px;
+    min-width: 0;
+}
+
+.page-parcours .parcours-suggestion {
+    font-family: var(--f-mono);
+    text-transform: uppercase;
+    color: var(--rose);
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin: 0 0 12px;
+}
+
+.page-parcours #parcours-recommande h3 {
+    font-size: 30px;
+    margin: 0 0 12px;
+    line-height: 1.2;
+}
+
+.page-parcours .parcours-infos {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.page-parcours .parcours-etapes {
+    list-style: none;
+    counter-reset: etapes;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.page-parcours .parcours-etapes li {
+    counter-increment: etapes;
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    padding: 7px 0;
+    font-size: 14px;
+}
+
+.page-parcours .parcours-etapes li::before {
+    content: counter(etapes, decimal-leading-zero);
+    font-family: var(--f-mono);
+    color: var(--rose);
+    font-size: 12px;
+}
+
+.page-parcours #parcours-recommande .choisir-parcours {
+    background: var(--rose);
+    color: var(--vert);
+    border: 0;
+    min-height: 44px;
+    font-size: 13px;
+    width: 100%;
+}
+
+/* Panneau de personnalisation */
+
+.page-parcours .parcours-filtres {
+    background: #fff;
+    border: 1px solid #dedfd5;
+    padding: 26px;
+    border-radius: 4px;
+}
+
+.page-parcours .parcours-filtres h2 {
+    font-family: var(--f-titre);
+    font-size: 28px;
+    line-height: 1.2;
+    margin: 0 0 26px;
+}
+
+.page-parcours .filtre-groupe {
+    margin-bottom: 24px;
+}
+
+.page-parcours .filtre-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.page-parcours .filtre-groupe:has(.filtre-options:not(:empty)) select {
+    display: none;
+}
+
+.page-parcours .filtre-option {
+    border: 1px solid #b9c3af;
+    border-radius: 24px;
+    background: transparent;
+    color: var(--vert);
+    font-family: var(--f-texte);
+    font-size: 12px;
+    min-height: 44px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.page-parcours .filtre-option[aria-pressed="true"] {
+    background: var(--vert);
+    border-color: var(--vert);
+    color: var(--ivoire);
+}
+
+.page-parcours .filtre-option:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+}
+
+.page-parcours .filtres-pied {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid #dedfd5;
+    padding-top: 16px;
+}
+
+.page-parcours #nombre-parcours {
+    font-size: 12px;
+}
+
+.page-parcours #reinitialiser-filtres {
+    background: transparent;
+    color: var(--vert);
+    border: 0;
+    text-decoration: underline;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+/* Modes de visite */
+
+.page-parcours .parcours-modes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.page-parcours .mode-carte {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #b9c3af;
+    background: #fff;
+    border-radius: 4px;
+}
+
+.page-parcours .mode-carte:has(input:checked) {
+    border-color: var(--vert);
+    background: #e4ead9;
+}
+
+.page-parcours .mode-carte strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.page-parcours .mode-carte small {
+    display: block;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Autres parcours */
+
+.page-parcours #liste-parcours {
+    display: grid;
+    gap: 12px;
+}
+
+.page-parcours .carte-parcours {
+    padding: 18px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+
+    .page-parcours .parcours-grille {
+        grid-template-columns: 1fr;
+    }
+
+    .page-parcours .parcours-filtres {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .page-parcours .parcours-conteneur {
+        padding: 24px 20px 40px;
+    }
+
+    .page-parcours .parcours-carte-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .page-parcours .parcours-visuel {
+        min-height: 200px;
+    }
+
+    .page-parcours .parcours-carte-contenu {
+        padding: 20px;
+    }
+
+    .page-parcours .parcours-modes {
+        grid-template-columns: 1fr;
+    }
+
+    .page-parcours .parcours-filtres {
+        padding: 20px;
+    }
 }
