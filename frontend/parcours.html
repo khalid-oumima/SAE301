@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Votre parcours · Giverny</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" href="assets/img/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500&family=Courier+Prime:wght@400;700&display=swap">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="page-parcours">
+
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <!-- Navigation commune du site -->
+    <header class="site-header plein">
+
+        <a class="logo" href="index.html">
+            <img class="logo-symbole"
+                 src="assets/img/logo/logo-symbole.svg"
+                 alt="" width="30" height="40">
+
+            <span class="logo-texte">
+                Giverny
+                <span class="logo-baseline">le jardin-tableau</span>
+            </span>
+        </a>
+
+        <button class="menu-btn" type="button"
+                aria-expanded="false"
+                aria-controls="nav-principale">
+            Menu
+        </button>
+
+        <nav class="nav-principale"
+             id="nav-principale"
+             aria-label="Navigation principale">
+            <ul>
+                <li><a href="visite.html">La visite</a></li>
+                <li><a href="monet.html">Claude Monet</a></li>
+                <li><a href="oeuvres.html">Les œuvres</a></li>
+                <li><a href="contributions.html">Contributions</a></li>
+                <li><a href="reprendre.html">Reprendre</a></li>
+            </ul>
+        </nav>
+
+        <a class="btn btn-dark" href="quiz.html">
+            Visiter →
+        </a>
+
+    </header>
+
+    <main id="contenu" class="parcours-conteneur">
+
+        <div class="parcours-grille">
+
+            <div class="parcours-principal">
+
+                <!-- Résultat du quiz -->
+                <section class="parcours-resultat">
+
+                    <p id="resultat-score" class="quiz-label">
+                        Chargement du résultat...
+                    </p>
+
+                    <h1>
+                        Niveau
+                        <span id="resultat-niveau">Débutant</span>
+                    </h1>
+
+                    <p id="resultat-description">
+                        Découvrez un parcours adapté à votre niveau
+                        et à vos envies.
+                    </p>
+
+                </section>
+
+                <!-- Parcours recommandé -->
+                <section class="parcours-recommandation"
+                         aria-label="Parcours proposés">
+
+                    <div id="parcours-recommande"
+                         aria-live="polite">
+                        Chargement du parcours...
+                    </div>
+
+                    <div id="liste-parcours"
+                         aria-live="polite"></div>
+
+                </section>
+
+                <!-- Mode de visite -->
+                <fieldset class="parcours-mode">
+
+                    <legend>Mode de visite</legend>
+
+                    <div class="parcours-modes">
+
+                        <label class="mode-carte">
+                            <input type="radio"
+                                   name="mode-visite"
+                                   value="3d" checked>
+
+                            <span>
+                                <strong>Visite en 3D</strong>
+                                <small>
+                                    Se déplacer librement dans la
+                                    maison et les jardins.
+                                </small>
+                            </span>
+                        </label>
+
+                        <label class="mode-carte">
+                            <input type="radio"
+                                   name="mode-visite"
+                                   value="2d">
+
+                            <span>
+                                <strong>Mode 2D</strong>
+                                <small>
+                                    Un plan cliquable des étapes,
+                                    plus léger et accessible.
+                                </small>
+                            </span>
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+                <button type="button"
+                        id="lancer-visite"
+                        class="btn btn-dark"
+                        disabled>
+                    Commencer ma visite →
+                </button>
+
+                <p id="parcours-message"
+                   aria-live="polite"></p>
+
+            </div>
+
+            <!-- Personnalisation du parcours -->
+            <aside class="parcours-filtres">
+
+                <h2>Modifier mon parcours</h2>
+
+                <div class="filtre-groupe">
+
+                    <label for="filtre-niveau">Niveau</label>
+
+                    <select id="filtre-niveau">
+                        <option value="debutant">Débutant</option>
+                        <option value="intermediaire">Intermédiaire</option>
+                        <option value="expert">Expert</option>
+                    </select>
+
+                    <div class="filtre-options"
+                         id="options-niveau"></div>
+
+                </div>
+
+                <div class="filtre-groupe">
+
+                    <label for="filtre-duree">Durée</label>
+
+                    <select id="filtre-duree">
+                        <option value="">Toutes les durées</option>
+                        <option value="10">10 min</option>
+                        <option value="20">20 min</option>
+                        <option value="40">40 min</option>
+                    </select>
+
+                    <div class="filtre-options"
+                         id="options-duree"></div>
+
+                </div>
+
+                <div class="filtre-groupe">
+
+                    <label for="filtre-theme">Thème</label>
+
+                    <select id="filtre-theme">
+                        <option value="">Tous les thèmes</option>
+                        <option value="jardin-eau">Le jardin d'eau</option>
+                        <option value="vie-monet">La vie de Monet</option>
+                        <option value="japon">L'influence japonaise</option>
+                        <option value="tableau-realite">Tableau et réalité</option>
+                    </select>
+
+                    <div class="filtre-options"
+                         id="options-theme"></div>
+
+                </div>
+
+                <div class="filtres-pied">
+
+                    <p id="nombre-parcours"
+                       aria-live="polite"></p>
+
+                    <button type="button"
+                            id="reinitialiser-filtres">
+                        Réinitialiser
+                    </button>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <script type="module" src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/parcours.js"></script>
+
+</body>
+</html>

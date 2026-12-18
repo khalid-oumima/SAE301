@@ -1,0 +1,14 @@
+{
+    "name": "sae301-tests-visite-3d",
+    "private": true,
+    "description": "Tests de la visite 3D de Giverny (Joris, carte Tests et recette)",
+    "type": "module",
+    "scripts": {
+        "test": "node --test donnees.test.mjs",
+        "test:visite": "node --test --test-concurrency=1 visite.test.mjs",
+        "test:tout": "node --test --test-concurrency=1 donnees.test.mjs visite.test.mjs"
+    },
+    "devDependencies": {
+        "playwright-core": "^1.49.0"
+    }
+}

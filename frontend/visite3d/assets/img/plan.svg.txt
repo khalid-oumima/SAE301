@@ -1,0 +1,26 @@
+<svg viewBox="0 0 700 640" role="img" aria-labelledby="planT"><title id="planT">Plan simplifié du domaine : la maison au nord, le Clos normand, la route et le passage souterrain, puis le jardin d’eau au sud.</title>
+<text x="40" y="34" font-family="Courier Prime" font-size="11" letter-spacing="2" fill="#0A3323">NORD ↑</text>
+<text x="200" y="74" font-family="Courier Prime" font-size="10" letter-spacing="2" fill="#0A3323">LA MAISON</text>
+<rect x="190" y="84" width="290" height="50" fill="#E2A59C"/>
+<g fill="#839958"><rect x="204" y="100" width="12" height="16"/><rect x="232" y="100" width="12" height="16"/><rect x="260" y="100" width="12" height="16"/><rect x="288" y="100" width="12" height="16"/><rect x="316" y="100" width="12" height="16"/><rect x="344" y="100" width="12" height="16"/><rect x="372" y="100" width="12" height="16"/><rect x="400" y="100" width="12" height="16"/><rect x="428" y="100" width="12" height="16"/><rect x="456" y="100" width="12" height="16"/></g>
+<g><rect x="116" y="160" width="46" height="30" fill="#D99D90"/><rect x="116" y="196" width="46" height="30" fill="#839958"/><rect x="116" y="232" width="46" height="30" fill="#E8CFC8"/><rect x="116" y="268" width="46" height="30" fill="#C4CFA0"/><rect x="168" y="160" width="46" height="30" fill="#839958"/><rect x="168" y="196" width="46" height="30" fill="#E8CFC8"/><rect x="168" y="232" width="46" height="30" fill="#C4CFA0"/><rect x="168" y="268" width="46" height="30" fill="#D99D90"/><rect x="220" y="160" width="46" height="30" fill="#E8CFC8"/><rect x="220" y="196" width="46" height="30" fill="#C4CFA0"/><rect x="220" y="232" width="46" height="30" fill="#D99D90"/><rect x="220" y="268" width="46" height="30" fill="#839958"/><rect x="380" y="160" width="46" height="30" fill="#C4CFA0"/><rect x="380" y="196" width="46" height="30" fill="#D99D90"/><rect x="380" y="232" width="46" height="30" fill="#839958"/><rect x="380" y="268" width="46" height="30" fill="#E8CFC8"/><rect x="432" y="160" width="46" height="30" fill="#D99D90"/><rect x="432" y="196" width="46" height="30" fill="#839958"/><rect x="432" y="232" width="46" height="30" fill="#E8CFC8"/><rect x="432" y="268" width="46" height="30" fill="#C4CFA0"/><rect x="484" y="160" width="46" height="30" fill="#839958"/><rect x="484" y="196" width="46" height="30" fill="#E8CFC8"/><rect x="484" y="232" width="46" height="30" fill="#C4CFA0"/><rect x="484" y="268" width="46" height="30" fill="#D99D90"/></g>
+<rect x="276" y="152" width="96" height="150" fill="#F9F6EC"/>
+<g stroke="#D3968C" stroke-width="2"><line x1="286" x2="362" y1="162" y2="162"/><line x1="286" x2="362" y1="192" y2="192"/><line x1="286" x2="362" y1="222" y2="222"/><line x1="286" x2="362" y1="252" y2="252"/><line x1="286" x2="362" y1="282" y2="282"/></g>
+<text x="116" y="322" font-family="Courier Prime" font-size="10" letter-spacing="2" fill="#0A3323">LE CLOS NORMAND</text>
+<rect x="0" y="350" width="700" height="30" fill="#C6D0B8"/>
+<text x="560" y="369" font-family="Courier Prime" font-size="9" letter-spacing="2" fill="#0A3323">LA ROUTE</text>
+<line x1="0" x2="700" y1="398" y2="398" stroke="#839958" stroke-width="2" stroke-dasharray="14 8"/>
+<text x="514" y="414" font-family="Courier Prime" font-size="9" letter-spacing="2" fill="#0A3323">ANCIENNE VOIE FERRÉE</text>
+<line x1="332" x2="332" y1="330" y2="420" stroke="#105666" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="342" y="340" font-family="Courier Prime" font-size="9" letter-spacing="2" fill="#105666">PASSAGE SOUTERRAIN</text>
+<circle cx="150" cy="458" r="26" fill="#A9B985"/><circle cx="552" cy="455" r="24" fill="#A9B985"/><circle cx="578" cy="516" r="26" fill="#A9B985"/><circle cx="520" cy="606" r="24" fill="#A9B985"/>
+<ellipse cx="345" cy="530" rx="175" ry="70" fill="#105666"/>
+<path d="M140 505 L200 482" stroke="#5f8f3e" stroke-width="12" stroke-linecap="round"/>
+<g fill="#839958"><ellipse cx="240" cy="512" rx="12" ry="7"/><ellipse cx="288" cy="552" rx="12" ry="7"/><ellipse cx="332" cy="506" rx="12" ry="7"/><ellipse cx="392" cy="550" rx="12" ry="7"/><ellipse cx="436" cy="508" rx="12" ry="7"/><ellipse cx="468" cy="545" rx="12" ry="7"/><ellipse cx="266" cy="572" rx="12" ry="7"/></g>
+<text x="90" y="562" font-family="Courier Prime" font-size="9" letter-spacing="2" fill="#0A3323">PONT JAPONAIS</text>
+<text x="440" y="622" font-family="Courier Prime" font-size="9" letter-spacing="2" fill="#0A3323">LE JARDIN D’EAU</text>
+<g class="pins" font-family="Courier Prime" font-weight="700" font-size="14" text-anchor="middle">
+<a href="#" data-lieu="maison" aria-label="La maison"><circle cx="338" cy="110" r="18" fill="#F9F6EC" stroke="#D3968C" stroke-width="4"/><text x="338" y="115" fill="#0A3323">1</text></a>
+<a href="#" data-lieu="clos" aria-label="Le Clos normand"><circle cx="279" cy="230" r="18" fill="#F9F6EC" stroke="#D3968C" stroke-width="4"/><text x="279" y="235" fill="#0A3323">2</text></a>
+<a href="#" data-lieu="eau" aria-label="Le jardin d’eau"><circle cx="358" cy="530" r="18" fill="#0A3323" stroke="#F9F6EC" stroke-width="4"/><text x="358" y="535" fill="#F9F6EC">3</text></a>
+</g></svg>

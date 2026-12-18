@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>La visite 3D · Giverny, le jardin-tableau</title>
+    <meta name="description" content="Visite virtuelle en 3D de la maison et des jardins de Claude Monet à Giverny.">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Polices de la charte (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500&family=Courier+Prime:wght@400;700&display=swap">
+
+    <!-- Icônes du site -->
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <!-- Fichier CSS unique du site (Antoine) -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header plein">
+        <a class="logo" href="index.html">
+            <img class="logo-symbole" src="assets/img/logo/logo-symbole-clair.svg" alt="" width="30" height="40">
+            <span class="logo-texte">Giverny <span class="logo-baseline">le jardin-tableau</span></span>
+        </a>
+
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-principale">Menu</button>
+        <nav class="nav-principale" id="nav-principale" aria-label="Navigation principale">
+            <ul>
+                <li><a href="visite.html" aria-current="page">La visite</a></li>
+                <li><a href="monet.html">Claude Monet</a></li>
+                <li><a href="oeuvres.html">Les œuvres</a></li>
+                <li><a href="contributions.html">Contributions</a></li>
+                <li><a href="reprendre.html">Reprendre</a></li>
+            </ul>
+        </nav>
+
+        <a class="btn btn-ivoire" href="quiz.html">Visiter <span aria-hidden="true">→</span></a>
+    </header>
+
+    <main id="contenu">
+
+        <!-- V5 : chargement narratif (Joris) -->
+        <section class="chargement" id="chargement" aria-labelledby="titre-chargement">
+            <h1 id="titre-chargement">La visite se prépare…</h1>
+            <div class="recit" data-liste="recit" aria-live="polite"></div>
+            <progress id="progression-3d" max="100" value="0">0 %</progress>
+            <button class="btn btn-ivoire" type="button" id="passer-chargement" hidden>Passer</button>
+        </section>
+
+        <!-- V6 : scène 3D (Joris) -->
+        <section class="visite" aria-label="Visite en 3D">
+            <div id="scene-3d"></div>
+            <div class="barre-visite">
+                <p aria-live="polite">Étape <span data-champ="numero_etape"></span> / <span data-champ="nb_etapes"></span> :
+                    <strong data-champ="titre_etape"></strong></p>
+                <button class="btn btn-outline-dark" type="button" id="etape-precedente">
+                    <span aria-hidden="true">←</span> Étape précédente</button>
+                <button class="btn btn-outline-dark" type="button" id="etape-suivante">
+                    Étape suivante <span aria-hidden="true">→</span></button>
+                <button class="btn btn-outline-dark" type="button" id="vue-ensemble">Vue d'ensemble</button>
+                <!-- Ouvre la fiche V7 de Mélanie pour l'étape en cours -->
+                <button class="btn btn-outline-dark" type="button" id="voir-fiche" hidden>Voir la fiche</button>
+                <!-- Saisons (carte #92) : boutons créés par le JS depuis assets/3d/saisons.json -->
+                <div class="saisons" id="saisons" role="group" aria-label="Saison"></div>
+                <!-- Époques (carte #92) : boutons créés par le JS depuis assets/3d/epoques.json -->
+                <div class="epoques" id="epoques" role="group" aria-label="Époque du jardin"></div>
+                <p class="texte-epoque" id="texte-epoque" aria-live="polite"></p>
+                <a href="plan.html">Passer en mode 2D</a>
+                <a href="bilan.html">Terminer la visite</a>
+            </div>
+            <!-- Liste des étapes du parcours (remplie par le JS) : accès au clavier aux points de la 3D -->
+            <nav class="etapes-visite" aria-label="Étapes du parcours">
+                <ol data-liste="etapes"></ol>
+            </nav>
+            <p class="aide-visite">Glisser pour regarder autour, molette ou pincement pour zoomer.
+                Cliquez sur un repère numéroté pour vous y rendre (ou flèches ← → du clavier).</p>
+        </section>
+
+        <!-- V7 : fiche de l'œuvre (panneau latéral) -->
+        <div class="fiche-voile" hidden></div>
+        <aside class="fiche-oeuvre" id="fiche-oeuvre" role="dialog" aria-modal="true" aria-labelledby="fiche-titre"
+            hidden>
+            <button class="fiche-fermer" type="button" aria-label="Fermer la fiche">×</button>
+            <p class="fiche-etape" data-champ="etape"></p>
+            <h2 id="fiche-titre" data-champ="title"></h2>
+
+            <div class="fiche-onglets" role="tablist" aria-label="Contenu de l'étape">
+                <button role="tab" id="onglet-oeuvre" aria-controls="panneau-oeuvre"
+                    aria-selected="true">L'œuvre</button>
+                <button role="tab" id="onglet-comparer" aria-controls="panneau-comparer" aria-selected="false"
+                    tabindex="-1">Le lieu ⇄ le tableau</button>
+                <button role="tab" id="onglet-regards" aria-controls="panneau-regards" aria-selected="false"
+                    tabindex="-1">Regards</button>
+            </div>
+
+            <section role="tabpanel" id="panneau-oeuvre" aria-labelledby="onglet-oeuvre">
+                <figure>
+                    <img data-champ="image_url" src="" alt="">
+                    <figcaption><span data-champ="artist"></span>, <span data-champ="year_created"></span></figcaption>
+                </figure>
+                <p data-champ="description"></p>
+            </section>
+
+            <section role="tabpanel" id="panneau-comparer" aria-labelledby="onglet-comparer" hidden>
+                <div class="comparateur" data-comparateur>
+                    <img class="comparateur-lieu" src="" alt="">
+                    <img class="comparateur-tableau" src="" alt="">
+                    <input class="comparateur-curseur" type="range" min="0" max="100" value="50"
+                        aria-label="Glisser pour passer du lieu au tableau">
+                </div>
+            </section>
+
+            <section role="tabpanel" id="panneau-regards" aria-labelledby="onglet-regards" hidden>
+                <div class="liste-regards" data-liste="regards"></div>
+                <p class="regards-vide" hidden>Aucun regard pour l'instant. Soyez le premier !</p>
+                <a class="btn btn-ivoire fiche-contribuer" href="contributions.html">Ajouter mon regard</a>
+            </section>
+        </aside>
+
+    </main>
+
+    <!-- Moules remplis par le JS -->
+    <template id="tpl-carte-recit">
+        <article class="carte-recit">
+            <p class="recit-annee" data-champ="annee"></p>
+            <p data-champ="texte"></p>
+        </article>
+    </template>
+
+    <template id="tpl-etape">
+        <li><button type="button" class="btn-etape" data-champ="nom"></button></li>
+    </template>
+
+    <template id="tpl-regard">
+        <article class="carte-regard">
+            <h3 data-champ="title"></h3>
+            <p data-champ="content"></p>
+        </article>
+    </template>
+
+    <footer class="site-footer">
+        <div class="conteneur">
+            <div class="colonnes">
+                <div>
+                    <a class="logo logo-empile" href="index.html">
+                        <img class="logo-symbole" src="assets/img/logo/logo-symbole-clair.svg" alt="" width="30"
+                            height="40">
+                        <span class="logo-texte">Giverny <span class="logo-baseline">le jardin-tableau</span></span>
+                    </a>
+                    <p>Une visite virtuelle de la maison et des jardins de Claude Monet, pour le centenaire de sa mort
+                        (1926-2026).</p>
+                </div>
+                <nav aria-labelledby="pied-visite">
+                    <h2 id="pied-visite">La visite</h2>
+                    <ul>
+                        <li><a href="quiz.html">Commencer</a></li>
+                        <li><a href="parcours.html">Les parcours</a></li>
+                        <li><a href="plan.html">Plan du domaine</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="pied-decouvrir">
+                    <h2 id="pied-decouvrir">Découvrir</h2>
+                    <ul>
+                        <li><a href="monet.html">Claude Monet</a></li>
+                        <li><a href="oeuvres.html">Les œuvres</a></li>
+                        <li><a href="contributions.html">Regards des visiteurs</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="pied-site">
+                    <h2 id="pied-site">Le site</h2>
+                    <ul>
+                        <li><a href="accessibilite.html">Accessibilité</a></li>
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="credits.html">Crédits des images</a></li>
+                        <li><a href="../admin/">Administration</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <p class="bas">Projet étudiant · SAÉ 301 · BUT MMI Le Puy-en-Velay · Œuvres de Claude Monet, domaine public
+            </p>
+        </div>
+    </footer>
+
+    <!-- Three.js copié en local dans assets/vendor, pas de CDN.
+         L'importmap doit être placé avant tous les scripts de type module. -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "./assets/vendor/three/build/three.module.js",
+                "three/addons/": "./assets/vendor/three/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="assets/js/main.js"></script>
+    <!-- Fiche de l'œuvre V7 + comparateur (Mélanie) -->
+    <script type="module" src="assets/js/comparateur.js"></script>
+    <script type="module" src="assets/js/fiche.js"></script>
+    <!-- Scène 3D, chargement narratif, saisons (Joris) -->
+    <script type="module" src="assets/js/visite.js"></script>
+</body>
+
+</html>

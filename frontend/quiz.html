@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Quiz d'arrivée · Giverny</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" href="assets/img/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500&family=Courier+Prime:wght@400;700&display=swap">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="page-quiz">
+
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <main id="contenu" class="quiz-conteneur">
+
+        <!-- Illustration de la question -->
+        <section class="quiz-illustration"
+                 aria-label="Illustration">
+
+            <img id="quiz-image" alt="" hidden>
+
+            <a class="quiz-logo" href="index.html">
+                Giverny
+            </a>
+
+            <p id="quiz-credit"></p>
+
+        </section>
+
+        <!-- Contenu interactif -->
+        <section class="quiz-contenu">
+
+            <header class="quiz-entete">
+
+                <p class="quiz-label">
+                    Avant de commencer
+                </p>
+
+                <button type="button" id="passer-quiz">
+                    Passer le quiz ×
+                </button>
+
+            </header>
+
+            <div class="quiz-progression">
+
+                <div class="quiz-indicateurs">
+
+                    <p id="quiz-compteur">
+                        Question 1 sur 5
+                    </p>
+
+                    <p id="quiz-score" aria-live="polite">
+                        Score : 0/5
+                    </p>
+
+                </div>
+
+                <progress id="quiz-progression"
+                          aria-label="Progression du quiz"
+                          value="0" max="5">
+                </progress>
+
+                <div id="quiz-segments"
+                     aria-hidden="true"></div>
+
+            </div>
+
+            <h1 id="quiz-question" tabindex="-1">
+                Chargement de la question...
+            </h1>
+
+            <div id="quiz-reponses"
+                 class="quiz-reponses"></div>
+
+            <div id="quiz-explication"
+                 class="quiz-explication"
+                 aria-live="polite"></div>
+
+            <div class="quiz-actions">
+
+                <button type="button"
+                        id="quiz-suivant"
+                        class="btn btn-dark"
+                        disabled>
+                    Question suivante →
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="assets/js/quiz.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Claude Monet · Giverny, le jardin-tableau</title>
+    <meta name="description" content="La vie de Claude Monet et ses années à Giverny, de 1883 à 1926.">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Polices de la charte (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500&family=Courier+Prime:wght@400;700&display=swap">
+
+    <!-- Icônes du site -->
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <!-- Fichier CSS unique du site (Antoine) -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header plein">
+        <a class="logo" href="index.html">
+            <img class="logo-symbole" src="assets/img/logo/logo-symbole-clair.svg" alt="" width="30" height="40">
+            <span class="logo-texte">Giverny <span class="logo-baseline">le jardin-tableau</span></span>
+        </a>
+
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-principale">Menu</button>
+        <nav class="nav-principale" id="nav-principale" aria-label="Navigation principale">
+            <ul>
+                <li><a href="visite.html">La visite</a></li>
+                <li><a href="monet.html" aria-current="page">Claude Monet</a></li>
+                <li><a href="oeuvres.html">Les œuvres</a></li>
+                <li><a href="contributions.html">Contributions</a></li>
+                <li><a href="reprendre.html">Reprendre</a></li>
+            </ul>
+        </nav>
+
+        <a class="btn btn-ivoire" href="quiz.html">Visiter <span aria-hidden="true">→</span></a>
+    </header>
+
+    <main id="contenu">
+
+        <!-- ===================== V10 · PAGE CLAUDE MONET (Antoine) =====================
+             La biographie est écrite ici, en HTML (lisible sans JS et sans 3D).
+             La frise est construite par assets/js/frise.js à partir de data/frise.json. -->
+        <section class="section monet-intro" aria-labelledby="titre-monet">
+            <div class="conteneur monet-intro-grille">
+                <div class="monet-bio">
+                    <p class="label label-rose">Le peintre de Giverny</p>
+                    <h1 id="titre-monet">Claude Monet <span class="monet-dates">(1840–1926)</span></h1>
+                    <p class="monet-sous-titre">Le chef de file de l'impressionnisme</p>
+
+                    <p>Né à Paris en 1840, Claude Monet grandit au Havre, en Normandie. Adolescent, il vend des caricatures. Le peintre Eugène Boudin lui apprend alors à peindre <strong>en plein air</strong>, face au paysage plutôt qu'en atelier : cette idée guidera toute sa carrière.</p>
+                    <p>Avec Renoir, Pissarro, Sisley, Degas ou Berthe Morisot, il refuse les scènes historiques au fini lisse. Ils peignent <strong>ce que l'œil perçoit à un instant précis</strong> : la lumière qui change, les reflets, la brume, par petites touches visibles et en couleurs vives.</p>
+                    <p>En 1883, il s'installe à <strong>Giverny</strong>. Il y crée deux jardins, le Clos normand et le jardin d'eau, qu'il conçoit comme des tableaux avant d'en faire ses principaux modèles. Pendant plus de quarante ans, le lieu et la peinture se répondent : c'est ce dialogue que notre visite vous invite à parcourir.</p>
+                </div>
+                <figure class="monet-portrait">
+                    <img src="assets/img/oeuvres/autoportrait-beret-1886.webp" alt="Claude Monet de trois quarts, barbe sombre et béret noir" width="400" height="500">
+                    <figcaption>Claude Monet, Autoportrait au béret, 1886, collection particulière</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section section-claire" aria-labelledby="titre-frise">
+            <div class="conteneur">
+                <h2 class="titre-duo" id="titre-frise"><span class="petit">Les</span> <span class="grand">dates clés</span></h2>
+                <p class="chapo">Choisissez une date pour découvrir la toile qui lui est liée, puis voyez le lieu en 3D.</p>
+
+                <ol class="frise" data-frise aria-label="Dates clés de la vie de Claude Monet"></ol>
+
+                <article class="frise-panneau" id="frise-panneau" aria-labelledby="frise-panneau-titre" hidden>
+                    <figure class="frise-toile">
+                        <img src="" alt="" width="560" height="420">
+                        <figcaption class="frise-credit"></figcaption>
+                    </figure>
+                    <div class="frise-texte">
+                        <h3 id="frise-panneau-titre"></h3>
+                        <p></p>
+                        <a class="btn btn-dark" href="visite.html">Voir ce lieu en 3D <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+
+                <noscript><p>La frise interactive a besoin de JavaScript. Les grandes dates sont aussi racontées dans la biographie ci-dessus.</p></noscript>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="conteneur">
+            <div class="colonnes">
+                <div>
+                    <a class="logo logo-empile" href="index.html">
+                        <img class="logo-symbole" src="assets/img/logo/logo-symbole-clair.svg" alt="" width="30"
+                            height="40">
+                        <span class="logo-texte">Giverny <span class="logo-baseline">le jardin-tableau</span></span>
+                    </a>
+                    <p>Une visite virtuelle de la maison et des jardins de Claude Monet, pour le centenaire de sa mort
+                        (1926-2026).</p>
+                </div>
+                <nav aria-labelledby="pied-visite">
+                    <h2 id="pied-visite">La visite</h2>
+                    <ul>
+                        <li><a href="quiz.html">Commencer</a></li>
+                        <li><a href="parcours.html">Les parcours</a></li>
+                        <li><a href="plan.html">Plan du domaine</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="pied-decouvrir">
+                    <h2 id="pied-decouvrir">Découvrir</h2>
+                    <ul>
+                        <li><a href="monet.html">Claude Monet</a></li>
+                        <li><a href="oeuvres.html">Les œuvres</a></li>
+                        <li><a href="contributions.html">Regards des visiteurs</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="pied-site">
+                    <h2 id="pied-site">Le site</h2>
+                    <ul>
+                        <li><a href="accessibilite.html">Accessibilité</a></li>
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="credits.html">Crédits des images</a></li>
+                        <li><a href="../admin/">Administration</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <p class="bas">Projet étudiant · SAÉ 301 · BUT MMI Le Puy-en-Velay · Œuvres de Claude Monet, domaine public
+            </p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js" defer></script>
+    <script type="module" src="assets/js/frise.js"></script>
+</body>
+
+</html>

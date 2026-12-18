@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Regards des visiteurs · Giverny, le jardin-tableau</title>
+    <meta name="description" content="Commentaires et créations des visiteurs de la visite virtuelle de Giverny.">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Polices de la charte (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500&family=Courier+Prime:wght@400;700&display=swap">
+
+    <!-- Icônes du site -->
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <!-- Fichier CSS unique du site (Antoine) -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header plein">
+        <a class="logo" href="index.html">
+            <img class="logo-symbole" src="assets/img/logo/logo-symbole-clair.svg" alt="" width="30" height="40">
+            <span class="logo-texte">Giverny <span class="logo-baseline">le jardin-tableau</span></span>
+        </a>
+
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-principale">Menu</button>
+        <nav class="nav-principale" id="nav-principale" aria-label="Navigation principale">
+            <ul>
+                <li><a href="visite.html">La visite</a></li>
+                <li><a href="monet.html">Claude Monet</a></li>
+                <li><a href="oeuvres.html">Les œuvres</a></li>
+                <li><a href="contributions.html" aria-current="page">Contributions</a></li>
+                <li><a href="reprendre.html">Reprendre</a></li>
+            </ul>
+        </nav>
+
+        <a class="btn btn-ivoire" href="quiz.html">Visiter <span aria-hidden="true">→</span></a>
+    </header>
+
+    <main id="contenu">
+
+        <!-- ===================== V8 · CONTRIBUER (Antoine) =====================
+             Le formulaire est géré par assets/js/contribution.js.
+             Il peut aussi s'ouvrir sur une étape précise : contributions.html?etape=ID
+             (bouton « Contribuer » de la fiche de l'œuvre). -->
+        <section class="section contribuer" aria-labelledby="titre-contribuer">
+            <div class="conteneur conteneur-etroit">
+                <h1 class="titre-duo" id="titre-contribuer"><span class="petit">Partagez</span> <span class="grand">votre regard</span></h1>
+                <p class="chapo">Un commentaire sur une œuvre, ou une image de votre création inspirée du lieu. Seul un pseudo vous est demandé, et votre contribution est publiée après validation.</p>
+
+                <form id="form-contribution" class="form-contribution" novalidate>
+                    <p class="form-erreurs" id="form-erreurs" role="alert" tabindex="-1" hidden></p>
+
+                    <div class="champ">
+                        <label for="etape">Étape concernée</label>
+                        <select id="etape" name="etape" required aria-describedby="etape-erreur">
+                            <option value="">Choisir une étape…</option>
+                        </select>
+                        <p class="champ-erreur" id="etape-erreur" hidden></p>
+                    </div>
+
+                    <div class="champ">
+                        <label for="pseudo">Pseudo</label>
+                        <input type="text" id="pseudo" name="pseudo" required minlength="2" maxlength="30" autocomplete="nickname" aria-describedby="pseudo-aide pseudo-erreur">
+                        <p class="champ-aide" id="pseudo-aide">Pas votre vrai nom : un pseudo suffit (2 à 30 caractères).</p>
+                        <p class="champ-erreur" id="pseudo-erreur" hidden></p>
+                    </div>
+
+                    <fieldset class="champ choix-type">
+                        <legend>Type de contribution</legend>
+                        <div class="pastilles">
+                            <input type="radio" id="type-commentaire" name="type" value="commentaire" checked>
+                            <label for="type-commentaire">Commentaire</label>
+                            <input type="radio" id="type-creation" name="type" value="creation">
+                            <label for="type-creation">Ma création (image)</label>
+                        </div>
+                    </fieldset>
+
+                    <div class="champ champ-commentaire">
+                        <label for="commentaire">Votre commentaire</label>
+                        <textarea id="commentaire" name="commentaire" rows="5" maxlength="500" aria-describedby="commentaire-compteur commentaire-erreur"></textarea>
+                        <p class="compteur" id="commentaire-compteur" aria-live="polite"><span data-compteur>0</span> / 500</p>
+                        <p class="champ-erreur" id="commentaire-erreur" hidden></p>
+                    </div>
+
+                    <div class="champ-creation" hidden>
+                        <div class="champ">
+                            <label for="image">Votre image</label>
+                            <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp" aria-describedby="image-aide image-erreur">
+                            <p class="champ-aide" id="image-aide">JPG, PNG ou WebP, 2 Mo maximum.</p>
+                            <p class="champ-erreur" id="image-erreur" hidden></p>
+                            <figure class="apercu" hidden>
+                                <img src="" alt="Aperçu de votre image">
+                                <figcaption class="label label-meta" data-apercu-info></figcaption>
+                            </figure>
+                        </div>
+                        <div class="champ">
+                            <label for="titre-creation">Titre</label>
+                            <input type="text" id="titre-creation" name="titre" maxlength="80" aria-describedby="titre-creation-erreur">
+                            <p class="champ-erreur" id="titre-creation-erreur" hidden></p>
+                        </div>
+                        <div class="champ">
+                            <label for="legende">Courte légende <span class="facultatif">(facultatif)</span></label>
+                            <input type="text" id="legende" name="legende" maxlength="150">
+                        </div>
+                        <div class="champ champ-case">
+                            <input type="checkbox" id="auteur" name="auteur" value="1" aria-describedby="auteur-erreur">
+                            <label for="auteur">Je certifie être l'auteur de cette image et j'autorise sa diffusion sur le site.</label>
+                            <p class="champ-erreur" id="auteur-erreur" hidden></p>
+                        </div>
+                    </div>
+
+                    <div class="champ champ-case">
+                        <input type="checkbox" id="charte" name="charte" value="1" required aria-describedby="charte-erreur">
+                        <label for="charte">J'accepte la charte de participation. Ma contribution sera visible après validation par l'administrateur.</label>
+                        <p class="champ-erreur" id="charte-erreur" hidden></p>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn btn-outline-dark" type="reset">Effacer</button>
+                        <button class="btn btn-rose" type="submit">Envoyer <span aria-hidden="true">→</span></button>
+                    </div>
+                </form>
+
+                <div class="message-formulaire" role="status" tabindex="-1" hidden></div>
+            </div>
+        </section>
+
+        <!-- ===================== CONTRIBUTIONS VALIDÉES ===================== -->
+        <section class="section section-claire" aria-labelledby="titre-regards">
+            <div class="conteneur">
+                <h2 class="titre-duo" id="titre-regards"><span class="petit">Regards des</span> <span class="grand">visiteurs</span></h2>
+                <div class="liste-contributions" data-liste="contributions" aria-live="polite"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Moules remplis par le JS -->
+    <template id="tpl-contribution">
+        <article class="carte-contribution">
+            <blockquote data-champ="contenu"></blockquote>
+            <p><strong data-champ="pseudo"></strong> · <span data-champ="etape"></span></p>
+        </article>
+    </template>
+
+    <footer class="site-footer">
+        <div class="conteneur">
+            <div class="colonnes">
+                <div>
+                    <a class="logo logo-empile" href="index.html">
+                        <img class="logo-symbole" src="assets/img/logo/logo-symbole-clair.svg" alt="" width="30"
+                            height="40">
+                        <span class="logo-texte">Giverny <span class="logo-baseline">le jardin-tableau</span></span>
+                    </a>
+                    <p>Une visite virtuelle de la maison et des jardins de Claude Monet, pour le centenaire de sa mort
+                        (1926-2026).</p>
+                </div>
+                <nav aria-labelledby="pied-visite">
+                    <h2 id="pied-visite">La visite</h2>
+                    <ul>
+                        <li><a href="quiz.html">Commencer</a></li>
+                        <li><a href="parcours.html">Les parcours</a></li>
+                        <li><a href="plan.html">Plan du domaine</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="pied-decouvrir">
+                    <h2 id="pied-decouvrir">Découvrir</h2>
+                    <ul>
+                        <li><a href="monet.html">Claude Monet</a></li>
+                        <li><a href="oeuvres.html">Les œuvres</a></li>
+                        <li><a href="contributions.html">Regards des visiteurs</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="pied-site">
+                    <h2 id="pied-site">Le site</h2>
+                    <ul>
+                        <li><a href="accessibilite.html">Accessibilité</a></li>
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="credits.html">Crédits des images</a></li>
+                        <li><a href="../admin/">Administration</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <p class="bas">Projet étudiant · SAÉ 301 · BUT MMI Le Puy-en-Velay · Œuvres de Claude Monet, domaine public
+            </p>
+        </div>
+    </footer>
+
+    <!-- Gabarits : copie de #tpl-contribution d'index.html, plus #tpl-creation pour les images -->
+    <template id="tpl-contribution">
+        <article class="carte-contribution">
+            <blockquote data-champ="contenu"></blockquote>
+            <p><strong data-champ="pseudo"></strong> · <span data-champ="etape"></span></p>
+        </article>
+    </template>
+
+    <template id="tpl-creation">
+        <article class="carte-contribution carte-creation">
+            <figure>
+                <img data-champ="image" src="" alt="" loading="lazy">
+                <figcaption data-champ="titre"></figcaption>
+            </figure>
+            <p><strong data-champ="pseudo"></strong> · <span data-champ="etape"></span></p>
+        </article>
+    </template>
+
+    <script src="assets/js/main.js" defer></script>
+    <script type="module" src="assets/js/contribution.js"></script>
+</body>
+
+</html>
