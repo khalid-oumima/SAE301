@@ -33,11 +33,11 @@ function ecrire(nom, texte) {
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 
 // Enregistrement anonyme : seuls les identifiants des étapes sont envoyés.
-async function enregistrer(etapesIds, parcoursId) {
+async function enregistrer(donnees) {
     const reponse = await fetch('../backend/api/visites.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ etapes_ids: etapesIds, parcours_id: parcoursId })
+        body: JSON.stringify(donnees)
     });
     if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
     return (await reponse.json()).code_sauvegarde;
@@ -95,7 +95,14 @@ async function demarrer() {
         return;
     }
     try {
-        const code = await enregistrer(vues, Number(parcours?.id) || null);
+        const courante = Number(lire(sessionStorage, 'etapeCourante')) || vues[vues.length - 1];
+        const code = await enregistrer({
+            etapes_ids: vues,
+            parcours_id: Number(parcours?.id) || null,
+            niveau: Object.keys(NIVEAUX).includes(niveau) ? niveau : null,
+            saison: Object.keys(SAISONS).includes(saison) ? saison : null,
+            etape_courante_id: courante
+        });
         sessionStorage.setItem('bilanVisite', JSON.stringify({ signature, code }));
         afficherCode(code);
     } catch {
