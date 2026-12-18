@@ -1,0 +1,9 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Réglages de connexion propres à chaque poste (voir backend/config/config.local.exemple.php)
+backend/config/config.local.php
+
+# Dépendances des tests
+node_modules/
