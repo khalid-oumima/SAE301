@@ -333,3 +333,44 @@ progress::-moz-progress-bar { background: var(--mousse); }
   .classement progress { grid-column: 1 / -1; grid-row: 2; }
   .classement strong { grid-row: 1; grid-column: 2; }
 }
+
+/* ----- A6 · Statistiques ----- */
+.colonne { display: grid; gap: 20px; align-content: start; }
+
+.chiffres {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+  margin: 0;
+}
+
+.chiffres div { margin: 0; }
+
+.chiffres dt {
+  font: 400 12px/1.2 var(--f-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.chiffres dd {
+  margin: 6px 0 0;
+  font: 500 36px/1.1 var(--f-titre);
+}
+
+.export { margin: 0; }
+
+.bouton-export {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  font: 700 13px/1 var(--f-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ivoire);
+  text-decoration: none;
+  background: var(--vert);
+}
+
+.bouton-export:hover { background: #0e4a34; }
