@@ -1,0 +1,376 @@
+/* A1 · Tableau de bord de l'administration (charte Giverny) */
+:root {
+  --vert: #0a3323;
+  --mousse: #839958;
+  --ivoire: #f9f6ec;
+  --rose: #d3968c;
+  --bleu: #105666;
+  --f-titre: 'Cormorant Garamond', Garamond, Georgia, serif;
+  --f-texte: 'Work Sans', system-ui, sans-serif;
+  --f-mono: 'Courier Prime', 'Courier New', monospace;
+  --f-main: 'Homemade Apple', cursive;
+}
+
+* { box-sizing: border-box; }
+
+body.tableau-de-bord {
+  margin: 0;
+  font: 400 15px/1.5 var(--f-texte);
+  color: var(--vert);
+  background: var(--ivoire);
+}
+
+.admin-grille {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  min-height: 100vh;
+}
+
+/* ----- menu latéral ----- */
+.menu {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 18px;
+  background: var(--vert);
+  color: var(--ivoire);
+}
+
+.menu-logo {
+  margin: 0 0 40px 8px;
+  font: 400 34px/1 var(--f-main);
+}
+
+.menu-logo span {
+  display: block;
+  margin-top: 14px;
+  font: 400 11px/1 var(--f-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+.menu ul { margin: 0; padding: 0; list-style: none; }
+
+.menu a,
+.menu-bas button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 10px;
+  color: var(--ivoire);
+  font: 400 16px/1 var(--f-texte);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.menu a:hover,
+.menu-bas button:hover { background: rgba(249, 246, 236, .08); }
+
+.menu a[aria-current="page"] {
+  font-weight: 600;
+  background: rgba(249, 246, 236, .16);
+  border-left: 3px solid var(--rose);
+}
+
+.pastille {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  font: 700 12px/1 var(--f-mono);
+  color: var(--vert);
+  background: var(--rose);
+  border-radius: 13px;
+}
+
+.menu-bas { margin-top: auto; }
+.menu-bas form { margin: 0; }
+.menu-bas button { width: 100%; justify-content: flex-start; opacity: .85; }
+
+.menu :focus-visible,
+.contenu :focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+
+/* ----- contenu ----- */
+.contenu {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  padding: 32px 40px 48px;
+  min-width: 0;
+}
+
+.entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.entete h1 {
+  margin: 0;
+  font: 500 clamp(36px, 4vw, 52px)/1.1 var(--f-titre);
+}
+
+.filtre-periode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font: 400 12px/1 var(--f-mono);
+  letter-spacing: .05em;
+}
+
+.filtre-periode select {
+  min-height: 36px;
+  padding: 4px 10px;
+  font: 400 13px/1 var(--f-mono);
+  color: var(--vert);
+  background: #fff;
+  border: 1px solid rgba(10, 51, 35, .35);
+  border-radius: 2px;
+}
+
+.compte {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  font: 700 12px/1 var(--f-mono);
+  background: var(--mousse);
+  border-radius: 50%;
+}
+
+.alerte {
+  margin: 0;
+  padding: 14px 18px;
+  color: #7a2a20;
+  background: #f8e6e2;
+  border-left: 4px solid #a3372b;
+}
+
+/* ----- cartes ----- */
+.carte {
+  display: block;
+  padding: 22px 24px;
+  color: inherit;
+  text-decoration: none;
+  background: #fff;
+}
+
+.carte h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 18px;
+  font: 400 12px/1.2 var(--f-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.indicateurs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.indicateurs .carte { min-height: 150px; }
+.indicateurs h2 { margin-bottom: 10px; }
+
+.valeur {
+  margin: 0;
+  font: 500 52px/1.1 var(--f-titre);
+}
+
+.detail {
+  margin: 6px 0 0;
+  font-size: 14px;
+  opacity: .8;
+}
+
+.carte-sombre {
+  color: var(--ivoire);
+  background: var(--vert);
+  transition: transform .2s;
+}
+
+.carte-sombre:hover { transform: translateY(-2px); }
+.carte-sombre h2 { color: var(--rose); }
+
+.rangee { display: grid; gap: 20px; }
+.rangee-graphiques { grid-template-columns: 2fr 1fr; }
+.rangee-listes { grid-template-columns: 1fr 1fr; }
+
+.vide { margin: 0; opacity: .7; }
+
+/* ----- graphique : visites par jour ----- */
+.legende {
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: none;
+}
+
+.legende i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 4px 0 12px;
+}
+
+.semaine { background: var(--mousse); }
+.weekend { background: var(--bleu); }
+
+.barres {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 260px;
+  border-bottom: 1px solid rgba(10, 51, 35, .25);
+}
+
+.barre { flex: 1; min-width: 2px; }
+
+/* ----- jauges et classements ----- */
+progress {
+  width: 100%;
+  height: 12px;
+  appearance: none;
+  border: 0;
+  background: var(--ivoire);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+progress::-webkit-progress-bar { background: var(--ivoire); }
+progress::-webkit-progress-value { background: var(--mousse); border-radius: 6px; }
+progress::-moz-progress-bar { background: var(--mousse); }
+
+.jauges,
+.classement,
+.en-attente { margin: 0; padding: 0; list-style: none; }
+
+.jauges li { margin-bottom: 20px; }
+
+.jauges li div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.niveau-debutant progress::-webkit-progress-value { background: var(--vert); }
+.niveau-debutant progress::-moz-progress-bar { background: var(--vert); }
+.niveau-intermediaire progress::-webkit-progress-value { background: var(--bleu); }
+.niveau-intermediaire progress::-moz-progress-bar { background: var(--bleu); }
+.niveau-expert progress::-webkit-progress-value { background: var(--rose); }
+.niveau-expert progress::-moz-progress-bar { background: var(--rose); }
+
+.classement li {
+  display: grid;
+  grid-template-columns: minmax(120px, 1.1fr) 1.4fr 48px;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+}
+
+.classement strong { text-align: right; font-weight: 500; }
+
+/* ----- contributions à modérer ----- */
+.tout-voir {
+  color: var(--vert);
+  text-decoration: none;
+}
+
+.tout-voir:hover { text-decoration: underline; }
+
+.en-attente li + li { border-top: 1px solid rgba(10, 51, 35, .12); }
+
+.en-attente a {
+  display: grid;
+  gap: 2px;
+  padding: 14px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.en-attente a:hover strong { text-decoration: underline; }
+.en-attente span { opacity: .85; }
+
+/* ----- tablette et mobile ----- */
+@media (max-width: 1100px) {
+  .indicateurs { grid-template-columns: repeat(2, 1fr); }
+  .rangee-graphiques,
+  .rangee-listes { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .admin-grille { grid-template-columns: 1fr; }
+  .menu { padding: 16px; }
+  .menu-logo { margin-bottom: 16px; }
+  .menu ul { display: flex; flex-wrap: wrap; gap: 4px; }
+  .menu-bas { display: flex; gap: 8px; margin-top: 8px; }
+  .menu-bas button { width: auto; }
+  .contenu { padding: 24px 16px 40px; }
+  .entete { flex-direction: column; }
+}
+
+@media (max-width: 600px) {
+  .indicateurs { grid-template-columns: 1fr; }
+  .barres { height: 180px; gap: 2px; }
+  .classement li { grid-template-columns: 1fr 48px; }
+  .classement progress { grid-column: 1 / -1; grid-row: 2; }
+  .classement strong { grid-row: 1; grid-column: 2; }
+}
+
+/* ----- A6 · Statistiques ----- */
+.colonne { display: grid; gap: 20px; align-content: start; }
+
+.chiffres {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+  margin: 0;
+}
+
+.chiffres div { margin: 0; }
+
+.chiffres dt {
+  font: 400 12px/1.2 var(--f-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.chiffres dd {
+  margin: 6px 0 0;
+  font: 500 36px/1.1 var(--f-titre);
+}
+
+.export { margin: 0; }
+
+.bouton-export {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  font: 700 13px/1 var(--f-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ivoire);
+  text-decoration: none;
+  background: var(--vert);
+}
+
+.bouton-export:hover { background: #0e4a34; }

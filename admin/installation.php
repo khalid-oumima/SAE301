@@ -50,6 +50,11 @@ function mettreBaseANiveau(PDO $pdo): void
 
     // Visites enregistrées (bilan, reprise par code, statistiques)
     executerFichier($pdo, '2026_12_18_visites.sql');
+
+    // V11 : niveau, saison et étape courante gardés pour reprendre la visite
+    if (!colonneExiste($pdo, 'visite', 'niveau')) {
+        executerFichier($pdo, '2026_12_18_v11_reprise.sql');
+    }
 }
 
 $erreur = '';

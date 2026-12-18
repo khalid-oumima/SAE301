@@ -46,42 +46,71 @@
         <a class="btn btn-ivoire" href="quiz.html">Visiter <span aria-hidden="true">→</span></a>
     </header>
 
-    <main id="contenu">
+    <main id="contenu" class="page-bilan">
 
         <!-- V9 : bilan de la visite -->
-        <section class="section" aria-labelledby="titre-bilan">
+        <section class="bilan-hero" aria-labelledby="titre-bilan">
             <div class="conteneur">
                 <h1 id="titre-bilan">Merci pour votre visite</h1>
 
                 <dl class="bilan">
-                    <dt>Parcours suivi</dt>
-                    <dd data-champ="parcours"></dd>
-                    <dt>Niveau</dt>
-                    <dd data-champ="niveau"></dd>
-                    <dt>Étapes vues</dt>
-                    <dd data-champ="etapes_vues"></dd>
-                    <dt>Œuvres découvertes</dt>
-                    <dd data-champ="oeuvres_decouvertes"></dd>
-                    <dt>Saison choisie</dt>
-                    <dd data-champ="saison"></dd>
+                    <div class="bilan-carte bilan-carte-large">
+                        <dt>Parcours suivi</dt>
+                        <dd class="bilan-titre" data-champ="parcours"></dd>
+                    </div>
+                    <div class="bilan-carte">
+                        <dt>Niveau</dt>
+                        <dd data-champ="niveau"></dd>
+                    </div>
+                    <div class="bilan-carte">
+                        <dt>Étapes vues</dt>
+                        <dd data-champ="etapes_vues"></dd>
+                    </div>
+                    <div class="bilan-carte">
+                        <dt>Saison choisie</dt>
+                        <dd data-champ="saison"></dd>
+                    </div>
+                    <div class="bilan-carte bilan-carte-large">
+                        <dt>Œuvres découvertes</dt>
+                        <dd data-champ="oeuvres_decouvertes"></dd>
+                    </div>
                 </dl>
             </div>
         </section>
 
-        <section class="section" aria-labelledby="titre-code">
+        <section class="bilan-section" aria-labelledby="titre-code">
             <div class="conteneur">
-                <h2 id="titre-code">Votre code de sauvegarde</h2>
-                <p>Notez-le pour reprendre votre visite plus tard.</p>
-                <p class="code-sauvegarde" data-champ="code"></p>
-                <a class="btn btn-outline-dark" href="reprendre.html">Reprendre une visite</a>
+                <div class="bilan-code">
+                    <div>
+                        <h2 id="titre-code">Votre code de sauvegarde</h2>
+                        <p>Notez-le pour reprendre votre visite plus tard.</p>
+                    </div>
+                    <div class="bilan-code-zone">
+                        <p class="code-sauvegarde" data-champ="code" aria-live="polite" hidden></p>
+                        <p class="message-formulaire message-erreur" data-champ="etat-code" role="status">Enregistrement de votre visite…</p>
+                        <div class="bilan-actions">
+                            <a class="btn btn-outline-dark" href="reprendre.html">Reprendre une visite</a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="section" aria-labelledby="titre-suite">
+        <section class="bilan-section bilan-suite" aria-labelledby="titre-suite">
             <div class="conteneur">
                 <h2 id="titre-suite">Et maintenant ?</h2>
-                <p><a href="parcours.html">Essayer un parcours plus long ou un autre thème</a></p>
-                <p>Le domaine de Giverny se visite en vrai d'avril à novembre.</p>
+                <div class="bilan-choix">
+                    <a class="bilan-choix-carte" href="parcours.html">
+                        <span class="bilan-choix-titre">Aller plus loin</span>
+                        <span>Essayer un parcours plus long ou un autre thème.</span>
+                        <span class="bilan-fleche" aria-hidden="true">→</span>
+                    </a>
+                    <a class="bilan-choix-carte" href="https://fondation-monet.com" target="_blank" rel="noopener">
+                        <span class="bilan-choix-titre">Préparer une vraie visite</span>
+                        <span>Infos pratiques : le domaine de Giverny se visite d'avril à novembre.</span>
+                        <span class="bilan-fleche" aria-hidden="true">↗</span>
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -131,6 +160,7 @@
     </footer>
 
     <script src="assets/js/main.js" defer></script>
+    <script type="module" src="assets/js/bilan.js"></script>
 </body>
 
 </html>
