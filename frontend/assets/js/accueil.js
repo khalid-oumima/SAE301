@@ -74,7 +74,7 @@ function remplirContributions(contributions, etapes) {
 
   const validees = contributions
     .filter((c) => STATUTS_VALIDES.includes(String(champ(c, 'statut', 'status')).toLowerCase()))
-    .filter((c) => champ(c, 'type') !== 'creation' && champ(c, 'type') !== 'image')
+    .filter((c) => !['creation', 'image', 'photo'].includes(champ(c, 'type')))
     .sort((a, b) => String(champ(b, 'date_creation', 'created_at')).localeCompare(String(champ(a, 'date_creation', 'created_at'))))
     .slice(0, 3);
 

@@ -114,6 +114,7 @@ $maxJour = max(1, ...array_column($d['jours'] ?: [['n' => 0]], 'n'));
 $niveauxLibelles = ['debutant' => 'Débutant', 'intermediaire' => 'Intermédiaire', 'expert' => 'Expert'];
 $niveauxTotal = array_sum($d['niveaux']);
 ?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>

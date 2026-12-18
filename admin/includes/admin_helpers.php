@@ -15,7 +15,8 @@ function h($value): string
     return htmlspecialchars((string) ($value ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-function adminHeader(string $title, string $active): void
+/** $styles : feuilles de style propres à la page (chemins relatifs à admin/). */
+function adminHeader(string $title, string $active, array $styles = []): void
 {
     $nav = [
         'index.php' => ['Accueil', 'accueil'],
@@ -23,6 +24,7 @@ function adminHeader(string $title, string $active): void
         'etapes.php' => ['Étapes', 'etapes'],
         'oeuvres.php' => ['Œuvres', 'oeuvres'],
         'parcours.php' => ['Parcours', 'parcours'],
+        'moderation.php' => ['Modération', 'moderation'],
     ];
     ?>
     <!DOCTYPE html>
@@ -33,6 +35,9 @@ function adminHeader(string $title, string $active): void
         <title><?= h($title) ?> · Administration SAE 3.01</title>
         <link rel="stylesheet" href="assets/admin.css">
         <link rel="stylesheet" href="assets/crud.css">
+        <?php foreach ($styles as $style): ?>
+            <link rel="stylesheet" href="<?= h($style) ?>">
+        <?php endforeach; ?>
     </head>
     <body>
     <header class="admin-header">
