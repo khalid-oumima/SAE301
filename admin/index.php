@@ -10,6 +10,7 @@ adminHeader('Tableau de bord', 'accueil');
         <a href="etapes.php"><strong>Étapes</strong><span>Consulter et filtrer les étapes</span></a>
         <a href="oeuvres.php"><strong>Œuvres</strong><span>Consulter les œuvres</span></a>
         <a href="parcours.php"><strong>Parcours</strong><span>Consulter les parcours</span></a>
+        <a href="moderation.php"><strong>Modération</strong><span>Valider ou refuser les contributions</span></a>
     </div>
 </section>
 <?php adminFooter(); ?>
