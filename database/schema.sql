@@ -41,6 +41,7 @@ CREATE TABLE `contribution` (
   `content` text NOT NULL,
   `type` varchar(50) DEFAULT NULL,
   `status` varchar(30) DEFAULT 'en_attente',
+  `refusal_reason` varchar(100) DEFAULT NULL,
   `created_at` datetime DEFAULT current_timestamp(),
   `pseudo` varchar(80) DEFAULT NULL,
   `image_path` varchar(255) DEFAULT NULL,
@@ -242,6 +243,13 @@ INSERT INTO `utilisateur` (`id`, `username`, `email`, `password_hash`) VALUES
 --
 
 --
+-- Index pour la table `contribution`
+--
+ALTER TABLE `contribution`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_contribution_status` (`status`);
+
+--
 -- Index pour la table `etape`
 --
 ALTER TABLE `etape`
@@ -294,6 +302,12 @@ ALTER TABLE `utilisateur`
 --
 -- AUTO_INCREMENT pour les tables déchargées
 --
+
+--
+-- AUTO_INCREMENT pour la table `contribution`
+--
+ALTER TABLE `contribution`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `etape`
